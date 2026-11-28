@@ -4905,5 +4905,76 @@
       "https://openrouter.ai/prism-ml/ternary-bonsai-2-27b"
     ],
     "TODO": "Capability ratings needed. Parameters are the 27.36B the card states, 24.35B of language backbone over 64 blocks plus 2.54B of embedding and LM head plus a 0.47B vision tower over 27 blocks; the base checkpoint's safetensors index comes to 27.78B, and the 0.42B of difference is the multi-token-prediction head the three base files do not carry and the -mtp variants add. Weights are Ternary-Bonsai-2.5-27B-Q2_0.gguf, 7,673,194,848 bytes, 2.28 bits a parameter against the 26,895,998,464 parameters the file holds, read 2026-11-27; it is the only one of the repository's three low-bit files stock llama.cpp loads, from release b11556 onwards, and the README says the other two are rejected as unknown types without PrismML's fork. PQ2_0 is 7,253,354,848 bytes and PTQ1_0 5,993,834,848, each with an -mtp variant that carries a draft head. The cache geometry is the Q2_0 file's own GGUF metadata, read the same day: block_count 64, attention.head_count 24, attention.head_count_kv 4, key_length and value_length 256, full_attention_interval 4, rope.dimension_count 64 and context_length 262144, with the ssm fields of the other 48 blocks beside them."
+  },
+  {
+    "id": "exaone-4.5-33b-q4",
+    "display_name": "EXAONE 4.5 33B",
+    "family": "EXAONE",
+    "generation": "current",
+    "params_b": 33.0,
+    "active_params_b": 33.0,
+    "quantisation": "Q4_K_M",
+    "weights_gb": 20.05,
+    "kv_cache_gb_per_8k": 1.342,
+    "architecture": {
+      "n_layers": 64,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "full_attention_layers": 16,
+      "sliding_window_layers": 48,
+      "sliding_window": 4096,
+      "note": "Attention in groups of four: three layers that stop at a 4,096-token window, then one that holds the whole conversation. Eight key-value heads by 128 wide, so a token costs 4,096 bytes a layer and 65,536 bytes across the model in the sixteen layers that grow, while the 48 windowed layers stop adding at 0.81 GB between them. The cache is 1.34 GB at 8k, and the full 256k window costs about 18 GB against 20 GB of weights. The window is the 4,096 tokens the model's config and the downloaded file both state; the table on the publisher's GGUF page prints 128."
+    },
+    "vision": {
+      "reads_images": true,
+      "projector_gb": 2.58,
+      "projector_bytes": 2579038816,
+      "projector_file": "mmproj-EXAONE-4.5-33B-BF16.gguf",
+      "projector_source_url": "https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B-GGUF",
+      "source_url": "https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B",
+      "checked": "2026-11-28"
+    },
+    "capabilities": {
+      "summarisation": "unknown",
+      "translation": "unknown",
+      "everyday_coding": "unknown",
+      "complex_reasoning": "unknown",
+      "agentic": "unknown"
+    },
+    "capability_note": "Not yet rated: released after our last ratings pass. This is LG AI Research's first open-weight vision language model: the EXAONE 4.0 language model with a 1.29B vision encoder added, 33B in total and dense, so every parameter is read for every token where a mixture of experts of the same size reads a tenth of its own. LG's own figures put it level with GPT-5 mini on the vision benchmarks it publishes, 78.7 against 79.0 on MMMU and 85.0 against 79.1 on MathVista, and ahead of models of its size at document reading and Korean reasoning. Those are the publisher's measurements; Artificial Analysis lists the model and has not scored it. It answers in two modes, reasoning on by default and switched off per request. The licence is the thing to settle before buying a machine for it: EXAONE AI Model License 1.2 - NC allows research, teaching and personal study and prohibits commercial use outright, so anything that earns money needs a separate agreement with LG. llama.cpp has loaded it since build b9453, and LG publishes the four-bit file and the vision projector itself rather than leaving them to a quantiser.",
+    "cloud_equivalent": {
+      "name": "Gemma 4 31B it",
+      "input_price_per_mtok": 0.1,
+      "output_price_per_mtok": 0.34,
+      "source": "OpenRouter, cheapest active endpoint",
+      "source_url": "https://openrouter.ai/google/gemma-4-31b-it",
+      "is_exact_match": false,
+      "checked": "2026-11-28",
+      "stand_in": true,
+      "stand_in_for": "gemma-4-31b-q4",
+      "stand_in_basis": "nearest_size",
+      "note": "Nobody rents EXAONE 4.5, and nobody rents any EXAONE: no endpoint for one among OpenRouter's 476 models today, and Artificial Analysis lists no provider for it either. Priced as Gemma 4 31B it, the closest hosted model of the same shape, dense and multimodal at 31.27B against 33B, where every parameter runs for every token. That is $0.10 and $0.34 per million tokens, the pair this site already holds for Gemma, re-read today and unchanged."
+    },
+    "license": "EXAONE AI Model License 1.2 - NC (non-commercial)",
+    "max_context_tokens": 262144,
+    "max_context_note": "256k",
+    "frontier_equivalent": {
+      "tier": null,
+      "score": null,
+      "score_note": null,
+      "estimated": null,
+      "basis": "Artificial Analysis lists it and has not scored it.",
+      "url": "https://artificialanalysis.ai/models/exaone-4-5-33b",
+      "checked": "2026-11-28",
+      "index_version": "v4.3"
+    },
+    "sources": [
+      "https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B",
+      "https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B/raw/main/config.json",
+      "https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B-GGUF",
+      "https://artificialanalysis.ai/models/exaone-4-5-33b",
+      "https://openrouter.ai/google/gemma-4-31b-it"
+    ],
+    "TODO": "Capability ratings needed. Parameters are the 33B the card states, 31.7B of language model plus a 1.29B vision encoder; the four-bit file's own metadata counts 33,063,614,784 parameters, which includes the shared multi-token-prediction block and leaves out the vision tower the separate projector carries. Weights are LG's own EXAONE-4.5-33B-Q4_K_M.gguf, 20,047,839,424 bytes, 4.85 bits a parameter against that count, read 2026-11-28, with IQ4_XS at 18,029,955,264 bytes, Q5_K_M at 23,482,253,504, Q6_K at 27,131,318,464, Q8_0 at 35,138,742,464 and the BF16 conversion at 66,135,222,464 beside it. The cache geometry is that file's own GGUF metadata, read the same day: block_count 65 with nextn_predict_layers 1, so 64 layers run, attention.head_count 40 and attention.head_count_kv 8, embedding_length 5120 for a head width of 128, attention.sliding_window 4096, and a 65-entry attention.sliding_window_pattern whose 16 false entries are the layers that cache the whole context; context_length 262144, which the card and config.json both agree on. The configuration table on the GGUF card gives that sliding window as 128, where the file, config.json and the base model's own card all say 4,096."
   }
 ]

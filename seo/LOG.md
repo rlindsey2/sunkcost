@@ -53,10 +53,20 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       row comes from**: Mistral Medium 3.5 128B went in on 2026-11-23 having been addable for seven months, because
       this watch looks for what came out yesterday. Models this site should price and never looked at are worth a
       pass of their own, family by family against `data/models.json`, before a run falls back to a guard below.
-      **GigaChat4-37B-A4B is the candidate named next**, with Raon-1-mini behind it: Sber's 37B-and-4B-active mixture of
-      experts, read up in the watch entry of 2026-11-27 with its own publisher's GGUF sizes and its config, and the open
-      field is the one that blocked DeepSeek V4.1-Flash — whether its sparse-attention indexer holds keys of its own, which
-      decides the cache figure. Raon-1-mini is read up on 2026-11-25 and wants an active-parameter count and a price.
+      **GigaChat4-37B-A4B is out**: llama.cpp's support for it is an open draft pull request and master has no `gigachat4`
+      architecture, so the publisher's own four-bit file loads in nothing you can install, and the indexer question that
+      looked like the blocker never came up. **The family pass is the queue now**: it names
+      **Apriel-1.6-15b-Thinker** as the candidate next, with **Hermes-4.3-36B** behind it, and records
+      Trinity-Large-Thinking (398B on `afmoe`, four-bit 241.85 GB, inside the 384 GB here) and Solar-Open2-250B (no GGUF of
+      its own yet) for later; all four are read up in the watch entry of 2026-11-28. Raon-1-mini stays queued from
+      2026-11-25, wanting an active-parameter count and a price.
+
+- [ ] **Two rows give their licence as "other (see repo)", which is the one field on a model page that answers a
+      question of law.** Devstral 2 123B and MiniMax M2.7 print that string in their own specifics and in every
+      head-to-head table they appear in, beside rows that name Apache 2.0 or MIT, and a reader comparing them cannot
+      tell whether either may be used at work. Both repositories publish terms; EXAONE 4.5 33B went in on 2026-11-28
+      with a licence that forbids commercial use, so the distinction now matters on this site. Read the two texts and
+      name them.
 
 - [ ] **Bonsai 2 should be `legacy` and the flag alone will not do it.** Ternary Bonsai 2.5 27B supersedes it, and
       setting `generation: legacy` fails the build: 56 machine pages name every superseded model they hold and send a
@@ -143,6 +153,19 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       to 6.89 and 8.29. 67 rows to fill, so several runs; the field and the guard are one change.
 
 ## Runs
+
+### 2026-11-28 — EXAONE 4.5 33B is priced here, and its own GGUF card understates the window the file carries
+`exaone-4.5-33b-q4` is in `data/models.json`: LG AI Research's first open-weight vision language model, dense 33B with a 1.29B vision encoder, 256k of context, 20.05 GB at
+LG's own `Q4_K_M` (20,047,839,424 bytes, 4.85 bits a parameter, stock llama.cpp from b9453) with a 2.58 GB projector beside it. It came from the family-by-family pass the top
+backlog item asks for rather than from this week's feed: 82 rows here and not one EXAONE. The cache is the file's own GGUF metadata rather than the config alone: `block_count`
+65 with `nextn_predict_layers` 1, so llama.cpp runs 64 layers, 16 of them caching the whole context at 4,096 bytes a token and 48 stopping at a 4,096-token window, which is
+1.342 GB per 8k and 17.99 GB at the full 256k against 20.05 GB of weights. The page's point is that window: LG's GGUF card prints it as 128, where `config.json`, the base
+model's card and the file itself all say 4,096, and the row says so. Nobody rents it, no EXAONE among OpenRouter's 476 models, so the price stands in on Gemma 4 31B it at
+$0.10 and $0.34, re-read today and unchanged; Artificial Analysis lists the model with no score, so the score is null and the basis says which. The licence is research and
+education only, with commercial use prohibited. Straight to main. Verified: 487 tests, typecheck and validate clean, the whole build including build:functions, 386 pages
+every guard passing, 3 added and 1 retired with a 301 (Qwen3.6 35B-A3B against Gemma 4 31B it, displaced at 23.00 GB), the model page and both head-to-heads read rendered;
+12 mutations of the row, 10 caught and the control clean, the misses `params_b` and `active_params_b`, both backlog lines already. Watch done: GigaChat4-37B-A4B is out, its
+llama.cpp support an open draft pull request with no `gigachat4` on master. Next: Apriel-1.6-15b-Thinker, read up in the watch today.
 
 ### 2026-11-27 — Ternary Bonsai 2.5 27B is priced here, and it rents at the price of the release before it
 `ternary-bonsai-2.5-27b-q2` is in `data/models.json`: PrismML's agentic release of the ternary Qwen3.8-27B line, Apache 2.0, 27.36B at 1.76 bits a weight, packed for this row

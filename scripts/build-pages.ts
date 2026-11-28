@@ -7824,6 +7824,10 @@ const RETIRED_PAGES: [from: string, to: string][] = [
   // 78.06 and Ling 3.2 air's 80.65, so it is the nearest model of their own family to
   // each of them and the page that paired the two of them directly has come down.
   ['/compare/ling-3-0-flash-q4-vs-ling-3-2-air-q4/', '/models/ling-3.0-flash-q4/'],
+  // 2026-11-28: EXAONE 4.5 33B needs 23.00 GB at 32k, between Qwen3.6 35B-A3B's 22.80 and
+  // Gemma 4 31B's 23.12, so it is the nearest model of another family to each of them and
+  // the page that paired those two directly has come down.
+  ['/compare/qwen3-6-35b-a3b-q4-vs-gemma-4-31b-q4/', '/models/qwen3.6-35b-a3b-q4/'],
 ];
 const redirectLines = ([from, to]: [string, string]) => `${from.replace(/\/$/, '')} ${to} 301\n${from} ${to} 301`;
 const redirectsTxt = `${[...PARENT_REDIRECTS, ...RETIRED_PAGES].map(redirectLines).join('\n')}\n`;

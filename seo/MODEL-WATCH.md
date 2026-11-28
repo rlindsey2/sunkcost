@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-11-27
+Last checked: 2026-11-28
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,67 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-11-28 · EXAONE 4.5 33B is a row, and GigaChat 4's llama.cpp support is still a draft
+
+**`exaone-4.5-33b-q4` is in `data/models.json`.** [EXAONE 4.5 33B](https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B)
+(2026-04-04, 194 likes, 25,136 downloads) is LG AI Research's first open-weight vision language model, and it comes from
+the pass the 2026-11-23 entry asked for rather than from this week's feed: 82 rows here and not one EXAONE. Dense **33B**
+by the card, 31.7B of language model and a 1.29B vision encoder, 64 layers plus one multi-token-prediction block,
+**262,144 tokens** of context, two answering modes with reasoning on by default. LG publishes its own
+[GGUFs](https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B-GGUF): `Q4_K_M` **20,047,839,424 bytes**, 4.85 bits against the
+33,063,614,784 parameters the file counts, with `IQ4_XS` 18,029,955,264, `Q5_K_M` 23,482,253,504, `Q6_K` 27,131,318,464,
+`Q8_0` 35,138,742,464, the `BF16` conversion 66,135,222,464, and the `mmproj-EXAONE-4.5-33B-BF16.gguf` projector its own
+launch command loads at **2,579,038,816**. **The cache geometry is that file's own GGUF metadata, read today**:
+`block_count` 65 with `nextn_predict_layers` 1, so 64 layers run, since llama.cpp's working count is
+`n_layer_all - n_layer_nextn` in [llama-hparams.cpp](https://github.com/ggml-org/llama.cpp/blob/master/src/llama-hparams.cpp);
+`attention.head_count` 40 and `head_count_kv` 8 over `embedding_length` 5120 for a 128-wide head; `attention.sliding_window`
+**4096**; and a 65-entry `attention.sliding_window_pattern` with 16 false entries. So 16 layers grow at 4,096 bytes a token
+and 48 stop at the window: **1.342 GB per 8k**, 17.99 GB at the full 256k against 20.05 GB of weights. **The GGUF card's
+own configuration table gives that window as 128**, where the file,
+[config.json](https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B/raw/main/config.json) and the base model's card all say
+4,096; the row states 4,096 and its page says the card disagrees. Stock llama.cpp loads it from **b9453** by the
+publisher's own card, projector included. Nobody rents it: no EXAONE among OpenRouter's 476 models today, and its
+[Artificial Analysis page](https://artificialanalysis.ai/models/exaone-4-5-33b) lists the model with no index score and no
+provider, so the price stands in on Gemma 4 31B it, $0.10 and $0.34 re-read today and unchanged, and the score is null.
+The licence is **EXAONE AI Model License 1.2 - NC**: research, teaching and personal study, with commercial use
+prohibited outright and anything that earns money needing a separate agreement with LG. No other row here states that,
+though two say only "other (see repo)" and so state nothing at all.
+
+**[GigaChat4-37B-A4B](https://huggingface.co/ai-sage/GigaChat4-37B-A4B) is blocked, and not on the indexer question.**
+Yesterday's entry left three fields open; the runtime settles it before any of them. The GGUF repository's README points at
+[llama.cpp PR #32767](https://github.com/ggml-org/llama.cpp/pull/32767) and tells you to check out commit `0541e50e2f` to
+build, and that pull request is still an **open draft**, opened 2026-11-21 and read today; `src/llama-arch.cpp` on master
+carries `exaone4`, `glm-dsa` and 200-odd others and no `gigachat4`. The publisher's own four-bit file therefore loads in
+nothing you can install, which is the ruling Maxwell-V1-Flash and Tencent Hy4-flash already hold. The licence is read now
+too, and it is the strictest seen here: `LICENSE.txt` is a "Noncommercial License for individuals 1.0" that allows personal
+study and hobby use and prohibits use by any organisation, charitable, educational, research or government alike.
+
+**The family pass turned up four names this site has never priced.**
+[Apriel-1.6-15b-Thinker](https://huggingface.co/ServiceNow-AI/Apriel-1.6-15b-Thinker) (MIT) is **the candidate named
+next** and the shortest read of the four: ServiceNow publishes
+[its own GGUF](https://huggingface.co/ServiceNow-AI/Apriel-1.6-15b-Thinker-GGUF), `llama` architecture, 14,428,902,400
+parameters, `context_length` 262,400, `Q4_K_M` **8,785,478,848 bytes** and an `mmproj` at 870,070,272, so it fits every
+machine here. [Hermes-4.3-36B](https://huggingface.co/NousResearch/Hermes-4.3-36B) (Apache 2.0) is behind it, with
+NousResearch's [own GGUFs](https://huggingface.co/NousResearch/Hermes-4.3-36B-GGUF): `seed_oss` architecture, 524,288 of
+context, 36,151,104,512 parameters and `Q4_K_M` at **21,762,145,216 bytes**, which makes it a finetune row wanting its
+base model's price. [Trinity-Large-Thinking](https://huggingface.co/arcee-ai/Trinity-Large-Thinking-GGUF) (OpenMDW 1.1) is
+398,635,286,016 parameters on an `afmoe` architecture, `Q4_K_M` **241.85 GB** over seven shards, inside the 384 GB the
+roomiest machine here addresses. [Solar-Open2-250B](https://huggingface.co/upstage/Solar-Open2-250B) (763 likes,
+250,287,810,304 parameters, Upstage's own licence) has no GGUF in its own repository, so it wants a quantiser found first.
+
+**Nothing new came out since yesterday.** The newest and trending feeds are Inkling 2 Mini derivatives (`turboderp`'s exl3,
+a Cyber build, ISTA-DASLab's GSQ-RCO), Ternary Bonsai 2.5 re-uploads, two `IsValorum` GigaChat4-37B finetunes,
+`uaytug/uCoder-v2-MoE-26B` hours old, and names already ruled on: ERNIE-5.5-Flash-Preview, MemT-1.0-Pro, Kolibri 1.1,
+Hy4-flash, SenseNova-Loop-9B, Hy-MT3-30B-A3B, Kimi K3.1 Pro and DeepSeek V4.1-Flash all hold theirs. A November release
+roundup named Meta's Muse Glimmer 30B as new; it has been a row here since August. **Raon-1-mini stays queued**, read up
+in full on 2026-11-25.
+
+Searched: the queries this file lists, Hugging Face's newest text-generation feed and the newest and trending
+image-text-to-text feeds, a November release roundup, OpenRouter's whole 476-model list for an EXAONE, Solar, Trinity,
+Apriel, Hermes, Jamba, Falcon, Command or Seed endpoint, nine publisher namespaces model by model (tiiuae, LGAI-EXAONE,
+CohereLabs, ByteDance-Seed, upstage, NousResearch, ai21labs, ServiceNow-AI, arcee-ai), both EXAONE cards and the EXAONE
+licence, llama.cpp's master architecture table, hparams and PR #32767, and the `Q4_K_M` file's own GGUF header.
 
 ### 2026-11-27 · Ternary Bonsai 2.5 27B is a row, and GigaChat 4's compact model is the next candidate
 
