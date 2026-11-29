@@ -762,14 +762,23 @@ describe('machine head-to-heads', () => {
     // two machines at the same price can come out days apart over decades, and days do
     // not survive the rounding these pages print at. Where both sides print the same
     // figure the lede has to say both, or it argues with the table under it.
-    let both = 0;
     for (const [a, b] of hardwarePairs(data)) {
       const verdict = machineVerdict(a, b, view(a.id), view(b.id), data);
       const m = verdict.match(/pays for itself sooner, in (.+?) against (.+?) at /);
       if (m) expect(m[1]).not.toBe(m[2]);
-      if (/Both pay for themselves in/.test(verdict)) both++;
     }
-    expect(both).toBeGreaterThan(0);
+    // and the sentence that says both is written. Whether two of these machines happen to
+    // round to one figure turns on rental prices this site re-reads, and a sole coincidence
+    // among them held this branch until a re-read moved it, so it is held here against a
+    // machine set beside a copy of itself, where the two figures are one answer by
+    // construction rather than by arithmetic landing twice in the same place.
+    const payer = data.hardware.find((h) => h.price_usd != null && view(h.id).calc?.breakevenDays != null)!;
+    const copy = { ...payer, id: `${payer.id}-copy`, chip: `${payer.chip} (copy)` };
+    const twinned = { ...data, hardware: [...data.hardware, copy] } as Dataset;
+    const twin = (id: string) => computeView({ ...defaultState(twinned), hw: id }, twinned);
+    const verdict = machineVerdict(payer, copy, twin(payer.id), twin(copy.id), twinned);
+    expect(verdict).toContain('Both pay for themselves in');
+    expect(verdict).not.toMatch(/pays for itself sooner/);
   });
 
   it('counts the models each machine holds the way the table does', () => {

@@ -1788,12 +1788,12 @@
     "capability_note": "Not yet rated: released after our last ratings pass. DeepReinforce's MIT-licensed coding model, post-trained on Qwen3.5.",
     "cloud_equivalent": {
       "name": "Qwen3.5 9B",
-      "input_price_per_mtok": 0.08,
-      "output_price_per_mtok": 0.12,
+      "input_price_per_mtok": 0.0425,
+      "output_price_per_mtok": 0.0625,
       "source": "OpenRouter, cheapest active endpoint",
       "source_url": "https://openrouter.ai/qwen/qwen3.5-9b",
       "is_exact_match": false,
-      "checked": "2026-11-21",
+      "checked": "2026-11-29",
       "stand_in": true,
       "stand_in_for": "qwen3.5-9b-q4",
       "stand_in_basis": "finetune",
@@ -2176,12 +2176,12 @@
     "capability_note": "Not yet rated: released after our last ratings pass. Google's mid-size Gemma 4. The windowed layers keep the context nearly free.",
     "cloud_equivalent": {
       "name": "Qwen3.5 9B",
-      "input_price_per_mtok": 0.08,
-      "output_price_per_mtok": 0.12,
+      "input_price_per_mtok": 0.0425,
+      "output_price_per_mtok": 0.0625,
       "source": "OpenRouter, cheapest active endpoint",
       "source_url": "https://openrouter.ai/qwen/qwen3.5-9b",
       "is_exact_match": false,
-      "checked": "2026-11-21",
+      "checked": "2026-11-29",
       "stand_in": true,
       "stand_in_for": "qwen3.5-9b-q4",
       "stand_in_basis": "nearest_score",
@@ -2379,13 +2379,13 @@
     "capability_note": "Not yet rated: released after our last ratings pass. The small end of the current Qwen ladder, which jumps from 9B straight to 27B.",
     "cloud_equivalent": {
       "name": "Qwen3.5 9B",
-      "input_price_per_mtok": 0.08,
-      "output_price_per_mtok": 0.12,
+      "input_price_per_mtok": 0.0425,
+      "output_price_per_mtok": 0.0625,
       "source": "OpenRouter, cheapest active endpoint",
       "source_url": "https://openrouter.ai/qwen/qwen3.5-9b",
       "is_exact_match": true,
-      "checked": "2026-11-21",
-      "note": "DeepInfra, the cheapest of 8 active endpoints on both prices, re-read 2026-11-21. The endpoint behind the previous output price of $0.13 is cheapest on neither now."
+      "checked": "2026-11-29",
+      "note": "PrimeIntellect, the cheapest of 10 active endpoints on both prices, read 2026-11-29. DeepInfra, which was cheapest on both when this was last read on 2026-11-21, is third on both now at $0.08 and $0.12."
     },
     "license": "Apache 2.0",
     "max_context_tokens": 262144,
@@ -4534,12 +4534,12 @@
     "capability_note": "Not yet rated: released after our last ratings pass. JetBrains built this one for coding agents, and it asks less of a machine than anything else here aimed at that work: 12.15B parameters in the file, 2.5B of them read for each token, so the memory holds a 12B model and the speed is closer to a 2.5B one. The four-bit file loads in stock llama.cpp, Ollama and LM Studio with no patch. It writes its working out between <think> tags before it answers, and JetBrains's own example calls allow 81,920 tokens for the thinking and the reply together, which is output the machine generates itself and an API would bill for. On JetBrains's own table, every model run in thinking mode through the same harness, it leads Qwen3.5 9B on the standalone coding tests, 82.0 against 75.4 on LiveCodeBench v6, and trails it on all three agentic ones, 47.0 against 50.0 on SWE-bench Verified and 28.0 against 38.0 on SWE-bench Pro; on general knowledge it is well behind, 64.6 against 77.8 on GPQA Diamond. Those are the publisher's figures, self-reported, and nobody has placed this model on the index the rest of this site is ranked by. It is English-only and reads no images. The repository ships the model's multi-token prediction head as a separate 1.8 GB file for speculative decoding in llama.cpp, and the publisher's own benchmark gave 1.05x the decoding speed at full precision and no gain at all on a four-bit model with a quantised head, so it is not memory this page counts.",
     "cloud_equivalent": {
       "name": "Qwen3.5 9B",
-      "input_price_per_mtok": 0.08,
-      "output_price_per_mtok": 0.12,
+      "input_price_per_mtok": 0.0425,
+      "output_price_per_mtok": 0.0625,
       "source": "OpenRouter, cheapest active endpoint",
       "source_url": "https://openrouter.ai/qwen/qwen3.5-9b",
       "is_exact_match": false,
-      "checked": "2026-11-21",
+      "checked": "2026-11-29",
       "stand_in": true,
       "stand_in_for": "qwen3.5-9b-q4",
       "stand_in_basis": "nearest_size",
@@ -4976,5 +4976,73 @@
       "https://openrouter.ai/google/gemma-4-31b-it"
     ],
     "TODO": "Capability ratings needed. Parameters are the 33B the card states, 31.7B of language model plus a 1.29B vision encoder; the four-bit file's own metadata counts 33,063,614,784 parameters, which includes the shared multi-token-prediction block and leaves out the vision tower the separate projector carries. Weights are LG's own EXAONE-4.5-33B-Q4_K_M.gguf, 20,047,839,424 bytes, 4.85 bits a parameter against that count, read 2026-11-28, with IQ4_XS at 18,029,955,264 bytes, Q5_K_M at 23,482,253,504, Q6_K at 27,131,318,464, Q8_0 at 35,138,742,464 and the BF16 conversion at 66,135,222,464 beside it. The cache geometry is that file's own GGUF metadata, read the same day: block_count 65 with nextn_predict_layers 1, so 64 layers run, attention.head_count 40 and attention.head_count_kv 8, embedding_length 5120 for a head width of 128, attention.sliding_window 4096, and a 65-entry attention.sliding_window_pattern whose 16 false entries are the layers that cache the whole context; context_length 262144, which the card and config.json both agree on. The configuration table on the GGUF card gives that sliding window as 128, where the file, config.json and the base model's own card all say 4,096."
+  },
+  {
+    "id": "apriel-1.6-15b-thinker-q4",
+    "display_name": "Apriel 1.6 15B Thinker",
+    "family": "Apriel",
+    "generation": "current",
+    "params_b": 14.86,
+    "active_params_b": 14.86,
+    "quantisation": "Q4_K_M",
+    "weights_gb": 8.79,
+    "kv_cache_gb_per_8k": 1.611,
+    "architecture": {
+      "n_layers": 48,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "note": "All 48 layers cache the whole context, eight key-value heads by 128 wide, so a token costs 4,096 bytes a layer and 196,608 bytes across the model. There is no sliding window: neither the config nor the file priced here states one. The full 32k window costs 6.44 GB and the full 128k window costs about 26 GB, against 8.79 GB of weights."
+    },
+    "vision": {
+      "reads_images": true,
+      "projector_gb": 0.87,
+      "projector_bytes": 870070272,
+      "projector_file": "mmproj-Apriel-1.6-15b-Thinker-f16.gguf",
+      "projector_source_url": "https://huggingface.co/ServiceNow-AI/Apriel-1.6-15b-Thinker-GGUF",
+      "source_url": "https://huggingface.co/ServiceNow-AI/Apriel-1.6-15b-Thinker",
+      "checked": "2026-11-29"
+    },
+    "capabilities": {
+      "summarisation": "unknown",
+      "translation": "unknown",
+      "everyday_coding": "unknown",
+      "complex_reasoning": "unknown",
+      "agentic": "unknown"
+    },
+    "capability_note": "Not yet rated: released after our last ratings pass. This is ServiceNow's reasoning model, dense at 15B with a Pixtral vision tower, and what decides the hardware is the cache rather than the download. The four-bit file is 8.79 GB, and every one of its 48 layers caches the whole context with no sliding window, so the cache above it is 6.44 GB at 32k and about 26 GB at the full 128k window. A machine running it at that window therefore holds about 35 GB for a 15B model, and generates at a little over four tenths of its speed at 32k, because every token reads the whole cache back. The window is the second thing to check. The config and the file both count 262,400 token positions, where ServiceNow's own serving command stops at 131,072 and Artificial Analysis lists the model at 128k, so this row prices the shorter figure; the long-context score on the card is measured with dual chunk attention switched on and is 14 points lower without it. ServiceNow reports 69 on Tau2 Bench Telecom and 57 on the Artificial Analysis index, citing that index at v3.0, where Artificial Analysis itself lists the model today with no score of its own and has moved the index to v5.0.2. The file declares the llama architecture and a Pixtral projector, both of which stock llama.cpp loads, and the publisher's own command is llama-cli with the projector passed beside the weights. The licence is MIT.",
+    "cloud_equivalent": {
+      "name": "Qwen3.5 9B",
+      "input_price_per_mtok": 0.0425,
+      "output_price_per_mtok": 0.0625,
+      "source": "OpenRouter, cheapest active endpoint",
+      "source_url": "https://openrouter.ai/qwen/qwen3.5-9b",
+      "is_exact_match": false,
+      "checked": "2026-11-29",
+      "stand_in": true,
+      "stand_in_for": "qwen3.5-9b-q4",
+      "stand_in_basis": "nearest_size",
+      "note": "Nobody rents Apriel 1.6: no endpoint for it among OpenRouter's 475 models today, and Artificial Analysis lists the model with no host. Priced as Qwen3.5 9B, the nearest in size of the models anybody rents that are the same shape, dense and multimodal, at 9.65B of parameters against 14.86B. Ministral 3 14B is nearer on size at 13.95B, but it takes no images and the only endpoint for it is Mistral's own at $0.20 both ways, four times this price in and three times it out."
+    },
+    "license": "MIT",
+    "max_context_tokens": 131072,
+    "max_context_note": "128k, the window ServiceNow's own serving command sets and the one Artificial Analysis lists; the config and the file priced here both count 262,400 token positions",
+    "frontier_equivalent": {
+      "tier": null,
+      "score": null,
+      "score_note": null,
+      "estimated": null,
+      "basis": "Artificial Analysis lists it and has not scored it.",
+      "url": "https://artificialanalysis.ai/models/apriel-v1-6-15b-thinker",
+      "checked": "2026-11-29",
+      "index_version": "v4.3"
+    },
+    "sources": [
+      "https://huggingface.co/ServiceNow-AI/Apriel-1.6-15b-Thinker",
+      "https://huggingface.co/ServiceNow-AI/Apriel-1.6-15b-Thinker/raw/main/config.json",
+      "https://huggingface.co/ServiceNow-AI/Apriel-1.6-15b-Thinker-GGUF",
+      "https://artificialanalysis.ai/models/apriel-v1-6-15b-thinker",
+      "https://openrouter.ai/qwen/qwen3.5-9b"
+    ],
+    "TODO": "Capability ratings needed. Parameters are the 14,863,859,712 the repository's safetensors index reports, which the card and Artificial Analysis both round to 15B; the four-bit file counts 14,428,902,400, the language model alone, with the 0.43B vision tower in the separate projector. Weights are ServiceNow's own Apriel-1.6-15b-Thinker-Q4_K_M.gguf, 8,785,478,848 bytes, 4.87 bits a parameter against that count, read 2026-11-29, and it is the only quantisation the repository publishes, beside the f16 projector at 870,070,272 bytes. The cache geometry is that file's own GGUF metadata, read the same day: general.architecture llama, block_count 48, attention.head_count 32 and attention.head_count_kv 8, attention.key_length and value_length 128, embedding_length 5120, context_length 262400 and no sliding-window key at all. config.json agrees on every one of them, with text_config.model_type mistral and a pixtral vision_config beside it. ServiceNow's own vLLM command runs the model at 131,072 and Artificial Analysis lists it at 128,000, which is what this row prices."
   }
 ]

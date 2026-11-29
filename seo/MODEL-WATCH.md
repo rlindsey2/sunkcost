@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-11-28
+Last checked: 2026-11-29
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,40 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-11-29 · Apriel 1.6 15B Thinker is a row, and the window its own file states is twice the one anybody serves
+
+**`apriel-1.6-15b-thinker-q4` is in `data/models.json`.** [Apriel-1.6-15b-Thinker](https://huggingface.co/ServiceNow-AI/Apriel-1.6-15b-Thinker)
+(MIT, 308 likes) is ServiceNow's multimodal reasoning model and the candidate the family pass named next. Dense: the safetensors index reports
+**14,863,859,712** parameters, which the card and Artificial Analysis both round to 15B, and the 0.43B of difference from the GGUF's own count is the
+vision tower the projector carries. [ServiceNow's own GGUF](https://huggingface.co/ServiceNow-AI/Apriel-1.6-15b-Thinker-GGUF) is one file,
+`Q4_K_M` **8,785,478,848 bytes**, 4.87 bits against the 14,428,902,400 parameters it counts, with `mmproj-Apriel-1.6-15b-Thinker-f16.gguf` at
+**870,070,272** beside it. **The cache geometry is that file's own GGUF metadata, read today**: `general.architecture` **llama**, `block_count` 48,
+`attention.head_count` 32 and `head_count_kv` 8 over `embedding_length` 5120 for a 128-wide head, `key_length` and `value_length` 128, and **no
+sliding-window key at all**, so every layer caches the whole context at 4,096 bytes a token and 196,608 across the model: **1.611 GB per 8k**, 6.44 GB
+at 32k and 25.77 GB at 128k against 8.79 GB of weights.
+[config.json](https://huggingface.co/ServiceNow-AI/Apriel-1.6-15b-Thinker/raw/main/config.json) agrees on all of them, with `text_config.model_type`
+mistral and a pixtral `vision_config`, so stock llama.cpp loads both files and the card's own command is `llama-cli` with `--mmproj`. **The window is
+where the sources part.** The config and the file both count **262,400** token positions; ServiceNow's own vLLM command in the card runs it at
+`--max-model-len 131072`, its [Artificial Analysis page](https://artificialanalysis.ai/models/apriel-v1-6-15b-thinker) lists `contextWindowTokens`
+128000 and [Together AI](https://www.together.ai/models/apriel-1-6-15b-thinker) prints 128K with no endpoint live, so the row prices 128k and says why.
+The card's long-context score is 50 with dual chunk attention enabled and 36 without. **Nobody rents it**: no Apriel among OpenRouter's 475 models and
+`hosts` empty on the Artificial Analysis record, which also carries `intelligenceIndex` null, `parameters` 15 and `licenseName` MIT, so the score is
+null and the price stands in on Qwen3.5 9B at nearest size. That row's own price had moved on today's re-read, **$0.0425 and $0.0625** at
+PrimeIntellect's flex tier, cheapest of 10 active endpoints on both against the $0.08 and $0.12 DeepInfra was cheapest at on 2026-11-21, and the
+reprice carried to the three rows that borrow it. The card's headline **57 on the Artificial Analysis index** is cited at index **v3.0**; the index
+read today is **v5.0.2**, which is the version the backlog's index item should move to rather than the v5.0.1 `superseded_by` still names.
+
+**Nothing new came out since yesterday.** The newest text-generation feed is finetunes and re-quantisations hours old (`trymirai`'s Qwen3.8-27B and
+Qwen3.5-9B vision builds, `flintglass/PrismParse`, NVFP4 conversions of Hy4-flash and Qwen3.8 27B, Gemma 4 31B requantisations), and the trending feed
+is the same names as yesterday: Inkling 2 Mini and its derivatives, Ternary Bonsai 2.5, Sulphur-3, ERNIE-5.5-Flash-Preview, GigaChat4, Raon-1-mini,
+Kolibri 1.1, LingSante-3.1-flash, SenseNova-Loop-9B, DeepSeek V4.1-Flash and MemT-1.0-Pro, every one of them ruled on or queued already. A November
+roundup search turned up nothing this site has not seen. **Hermes-4.3-36B is the candidate next**, and **Raon-1-mini stays queued** from 2026-11-25.
+
+Searched: the queries this file lists, Hugging Face's newest text-generation and newest image-text-to-text feeds and the trending feed, a November
+release roundup, OpenRouter's whole 475-model list for an Apriel, ServiceNow or Pixtral endpoint and its endpoint tables for Qwen3.5 9B, Qwen3 14B,
+Ministral 3 14B, Mistral Small 3.2 24B and Pixtral 12B, both Apriel repositories and the base model's config, the Apriel page at Artificial Analysis
+and Together AI, and the `Q4_K_M` file's own GGUF header.
 
 ### 2026-11-28 · EXAONE 4.5 33B is a row, and GigaChat 4's llama.cpp support is still a draft
 

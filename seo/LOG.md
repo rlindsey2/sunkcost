@@ -55,18 +55,19 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       pass of their own, family by family against `data/models.json`, before a run falls back to a guard below.
       **GigaChat4-37B-A4B is out**: llama.cpp's support for it is an open draft pull request and master has no `gigachat4`
       architecture, so the publisher's own four-bit file loads in nothing you can install, and the indexer question that
-      looked like the blocker never came up. **The family pass is the queue now**: it names
-      **Apriel-1.6-15b-Thinker** as the candidate next, with **Hermes-4.3-36B** behind it, and records
-      Trinity-Large-Thinking (398B on `afmoe`, four-bit 241.85 GB, inside the 384 GB here) and Solar-Open2-250B (no GGUF of
-      its own yet) for later; all four are read up in the watch entry of 2026-11-28. Raon-1-mini stays queued from
-      2026-11-25, wanting an active-parameter count and a price.
+      looked like the blocker never came up. **The family pass is the queue now**: Apriel-1.6-15b-Thinker went in
+      on 2026-11-29 and it names **Hermes-4.3-36B** next, a `seed_oss` finetune at 21.76 GB wanting its base model's
+      price, then Trinity-Large-Thinking (398B on `afmoe`, four-bit 241.85 GB, inside the 384 GB here) and
+      Solar-Open2-250B (no GGUF of its own yet); all three are read up in the watch entry of 2026-11-28. Raon-1-mini
+      stays queued from 2026-11-25, wanting an active-parameter count and a price.
 
 - [ ] **Two rows give their licence as "other (see repo)", which is the one field on a model page that answers a
       question of law.** Devstral 2 123B and MiniMax M2.7 print that string in their own specifics and in every
       head-to-head table they appear in, beside rows that name Apache 2.0 or MIT, and a reader comparing them cannot
       tell whether either may be used at work. Both repositories publish terms; EXAONE 4.5 33B went in on 2026-11-28
       with a licence that forbids commercial use, so the distinction now matters on this site. Read the two texts and
-      name them.
+      name them. **Nothing holds the field at all either**: changing the new row's MIT to Apache 2.0 on 2026-11-29
+      passed validate, 487 tests and the whole build, so the name of a licence is as unheld as the prose counts below.
 
 - [ ] **Bonsai 2 should be `legacy` and the flag alone will not do it.** Ternary Bonsai 2.5 27B supersedes it, and
       setting `generation: legacy` fails the build: 56 machine pages name every superseded model they hold and send a
@@ -150,9 +151,24 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       re-checkable in one request and let `validate-data.ts` hold the rounded GB against the bytes. It would also
       make a plausibility check possible: every four-bit row here is 4.34 to 5.37 bits a parameter except Nemotron
       3.5 Lightning at 6.45, which is bartowski's real Q4_K_M, where the two XHToken files that were wrong came
-      to 6.89 and 8.29. 67 rows to fill, so several runs; the field and the guard are one change.
+      to 6.89 and 8.29. 67 rows to fill, so several runs; the field and the guard are one change. It would hold the
+      quantisation label with them: relabelling the row added 2026-11-29 from `Q4_K_M` to `Q8_0`, where its 8.79 GB
+      over 14.43B parameters is 4.87 bits a parameter and an eight-bit file is twice that, passed every check here.
 
 ## Runs
+
+### 2026-11-29 — Apriel 1.6 15B Thinker is priced here, and its cache costs three times what its weights do
+`apriel-1.6-15b-thinker-q4` is in `data/models.json`: ServiceNow's dense 15B reasoning model with a Pixtral vision tower, MIT, 8.79 GB at the publisher's own `Q4_K_M`
+(8,785,478,848 bytes, 4.87 bits a parameter against the 14,428,902,400 the file counts) and a 0.87 GB projector, the candidate the family pass named next. The page's point
+is the cache: the file's architecture is plain `llama`, `block_count` 48, `head_count_kv` 8 by a 128-wide head and no sliding-window key at all, so every layer caches
+the whole context at 4,096 bytes, 1.611 GB per 8k, 6.44 GB at 32k and 25.77 GB at the full window against 8.79 GB of weights. The window is the second point: `config.json`
+and the GGUF both count 262,400 positions where ServiceNow's own vLLM command stops at 131,072 and Artificial Analysis lists 128,000, so the row prices 128k and says why.
+Nobody rents it, no endpoint among OpenRouter's 475 and no host on its Artificial Analysis page, which lists it unscored, so the price stands in on Qwen3.5 9B at nearest
+size, 9.65B against 14.86B; that row's price had moved on today's re-read, $0.0425 and $0.0625 at PrimeIntellect, cheapest of 10 on both, and the reprice carried to the
+three rows that borrow it. Straight to main. Verified: 487 tests, typecheck and validate clean, the whole build with build:functions, 387 pages every guard passing, 2 added and 1
+retired with a 301 (Qwen3 14B against LFM2.5 24B-A2B, 0.03 GB from Apriel now), both read rendered; 19 mutations, 14 caught and the control clean, three of the 5 misses
+backlog lines already and two new, a wrong licence name and a wrong quantisation label, both on it now. The reprice moved the only pair of machines whose pay-back printed
+equal, so that test holds the branch against a machine beside a copy of itself instead. Watch done, nothing new addable. Next: Hermes-4.3-36B, in the watch of 2026-11-28.
 
 ### 2026-11-28 — EXAONE 4.5 33B is priced here, and its own GGUF card understates the window the file carries
 `exaone-4.5-33b-q4` is in `data/models.json`: LG AI Research's first open-weight vision language model, dense 33B with a 1.29B vision encoder, 256k of context, 20.05 GB at
@@ -269,29 +285,3 @@ stand-in, and Artificial Analysis has not placed it, two 404s, so the score is n
 Straight to main. Verified: 482 tests, typecheck and validate clean, the whole build with build:functions, 369 pages every guard passing, 3 added (the
 model page and two head-to-heads) and none retired, all three read rendered; 9 mutations of the row, 9 caught, control clean. Watch done: four new
 names out, and the endpoint the v5.0.1 count used to be read off is retired, which the backlog item now says. Next: the note-figure guard.
-
-### 2026-11-19 — A cache figure for the whole model is held against the layers it is summed over
-The backlog's `n_layers` item is done. Two rows state their cache as one figure for the whole model, because their layers do not cache alike, and `kvCacheGb()` reads
-that figure and nothing else: GLM-5.3-SLIM's 78 layers could read 45 and no figure on this site would move, while the note printed beside the cache on its model page
-still said all 78 blocks cache. `architecture.kv_layer_groups` now carries the geometry the figure was summed over, one group per set of layers that cache alike, and
-`kvTotalGeometryFault()` holds three things: the counts have to account for every layer the row claims and no more; the widths have to multiply out to the total
-exactly where a source states them; and the note's own whole-model figure has to read back as the total at the rounding it is written at. GLM-5.3-SLIM is 21 layers
-at 1,408 bytes a token and 57 at 1,152, which comes to its 95,232 to the byte. DeepSeek V4-Flash is 21, 20 and 2 layers summing to its 43; its source states the
-ratio each group compresses by and the 6,880 bytes a token the model comes to, not what a layer in one group costs, so those three widths are null with a TODO each.
-Straight to main; nothing outside the guard reads the new field, so no page's text changed. Verified: 482 tests with 2 added, typecheck and validate clean, the whole
-build with build:functions, 366 pages every guard passing and none added or dropped; 6 mutations, 5 caught with the control clean, the sixth moving a layer between
-two DeepSeek groups whose widths no source states, which is the one shape this cannot judge and why those widths are null. Watch done: Marin-Mochi-535B-A23B is a
-base model with BF16 only, Olala-v1.0-mini needs OVHcloud's own llama.cpp fork, Maxwell's port is still unmerged, v5.0.1 holds at 14 of 54. Next: the note-figure guard.
-
-### 2026-11-18 — Sage S2.1 Flash is priced, and its config is GLM-5.3-Flash's field for field
-`sage-s2.1-flash-q4` is in `data/models.json`: Shanghai AI Laboratory's 321B scientific multimodal model, MIT, 1M context, weights 193.81 GB as
-mradermacher's static Q4_K_M over five parts (193,813,823,936 bytes, 4.83 bits a parameter) with a 0.65 GB `mmproj-Q8_0` projector beside them,
-every figure read today off the repository, the GGUF listing or `config.json`. The cache needed no new research: Sage's config is GLM-5.3-Flash's
-on every field the arithmetic reads, 45 layers with 11 sparse-attention, `kv_lora_rank` 512, `index_head_dim` 128, 288 experts with 8 running a
-token and the same vision tower, so 0.139 GB per 8k and 18B active carry over and the page says so in words. Nobody rents it, on OpenRouter's 478
-models and two 404s at Artificial Analysis, so the score is null with a TODO and the price is GLM-5.3-Flash's as a stand-in; that row's own price
-was re-read in the same edit, $0.0399 and $0.0784 at Relace, cheapest of 42 active endpoints on both, against a 2026-10-29 pair whose endpoint is
-cheapest on neither now. At 193.81 GB nothing still sold holds it, and the page opens on that. Straight to main. Verified: 480 tests, typecheck and
-validate clean, the whole build with build:functions, 366 pages every guard passing, 2 added (the page and the Tencent Hy3 head-to-head the memory
-rule cut, 192.90 GB against 194.37) and none dropped, both read rendered; five mutations of the row all caught, control passing. Watch done:
-Hy4-flash and Maxwell-V1-Flash wait on an unmerged llama.cpp patch, Haru-4B is speech and out, v5.0.1 not advanced. Next: the `n_layers` item.

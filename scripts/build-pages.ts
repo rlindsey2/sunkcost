@@ -7828,6 +7828,10 @@ const RETIRED_PAGES: [from: string, to: string][] = [
   // Gemma 4 31B's 23.12, so it is the nearest model of another family to each of them and
   // the page that paired those two directly has come down.
   ['/compare/qwen3-6-35b-a3b-q4-vs-gemma-4-31b-q4/', '/models/qwen3.6-35b-a3b-q4/'],
+  // 2026-11-29: Apriel 1.6 15B Thinker needs 15.23 GB at 32k, 0.03 GB above LFM2.5
+  // 24B-A2B's 15.20, so the nearest model of another family to the Liquid row is Apriel
+  // rather than the Qwen3 14B it had been paired with.
+  ['/compare/qwen3-14b-q4-vs-lfm2-5-24b-a2b-q4/', '/models/qwen3-14b-q4/'],
 ];
 const redirectLines = ([from, to]: [string, string]) => `${from.replace(/\/$/, '')} ${to} 301\n${from} ${to} 301`;
 const redirectsTxt = `${[...PARENT_REDIRECTS, ...RETIRED_PAGES].map(redirectLines).join('\n')}\n`;
