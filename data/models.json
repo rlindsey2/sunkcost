@@ -5044,5 +5044,64 @@
       "https://openrouter.ai/qwen/qwen3.5-9b"
     ],
     "TODO": "Capability ratings needed. Parameters are the 14,863,859,712 the repository's safetensors index reports, which the card and Artificial Analysis both round to 15B; the four-bit file counts 14,428,902,400, the language model alone, with the 0.43B vision tower in the separate projector. Weights are ServiceNow's own Apriel-1.6-15b-Thinker-Q4_K_M.gguf, 8,785,478,848 bytes, 4.87 bits a parameter against that count, read 2026-11-29, and it is the only quantisation the repository publishes, beside the f16 projector at 870,070,272 bytes. The cache geometry is that file's own GGUF metadata, read the same day: general.architecture llama, block_count 48, attention.head_count 32 and attention.head_count_kv 8, attention.key_length and value_length 128, embedding_length 5120, context_length 262400 and no sliding-window key at all. config.json agrees on every one of them, with text_config.model_type mistral and a pixtral vision_config beside it. ServiceNow's own vLLM command runs the model at 131,072 and Artificial Analysis lists it at 128,000, which is what this row prices."
+  },
+  {
+    "id": "hermes-4.3-36b-q4",
+    "display_name": "Hermes 4.3 36B",
+    "family": "Hermes",
+    "generation": "current",
+    "params_b": 36.15,
+    "active_params_b": 36.15,
+    "quantisation": "Q4_K_M",
+    "weights_gb": 21.76,
+    "kv_cache_gb_per_8k": 2.147,
+    "architecture": {
+      "n_layers": 64,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "note": "All 64 layers cache the whole context, eight key-value heads by 128 wide, so a token costs 4,096 bytes a layer and 262,144 bytes across the model. There is no sliding window: neither the config nor the file priced here states one. The full 32k window costs 8.59 GB and its own full 512k window costs about 137 GB, against 21.76 GB of weights."
+    },
+    "vision": null,
+    "capabilities": {
+      "summarisation": "unknown",
+      "translation": "unknown",
+      "everyday_coding": "unknown",
+      "complex_reasoning": "unknown",
+      "agentic": "unknown"
+    },
+    "capability_note": "Not yet rated: released after our last ratings pass. Nous Research's hybrid reasoning model, trained on top of ByteDance's Seed-OSS 36B base, and the first Hermes trained in a decentralised run over the internet on Nous's Psyche network. It is dense and text only, so every one of its 36B parameters runs for every token, and what decides the hardware is the window rather than the download. The four-bit file is 21.76 GB. All 64 of its layers cache the whole context with no sliding window, which is 2.147 GB per 8k, so the cache passes the weights at about 83,000 tokens and the model's own 512k ceiling costs about 137 GB of cache above them. At 32k the two together come to about 30 GB; at the full window they come to about 159 GB, which is more than every machine here but the largest few. Reasoning is a mode rather than a second build: the chat template takes a thinking flag, and with it the model writes its working between <think> tags before the reply, so what an API bills as output tokens is time and cache on a machine of your own. Nous reports 71.9 on AIME 2024, 69.3 on AIME 2025, 93.8 on MATH-500, 87.7 on MMLU, 80.7 on MMLU-Pro and 65.5 on GPQA Diamond for this build, within two points of their own Hermes 4 70B on every row of that table except SimpleQA, where it is 12 points behind at 6.0 against 17.9. They also report it answers 74.6% of their RefusalBench questions without a reasoning prompt where Hermes 4 70B answers 49.1%, which is what Nous publishes the model for: it declines less than the open releases it is set against. Those are the publisher's figures, and nobody has placed this model on the index the rest of this site is ranked by. The file declares the seed_oss architecture, which llama.cpp carries on master, so it loads with no patch. The licence is Apache 2.0.",
+    "cloud_equivalent": {
+      "name": "Seed-OSS-36B-Instruct",
+      "input_price_per_mtok": 0.21,
+      "output_price_per_mtok": 0.57,
+      "source": "Artificial Analysis provider benchmarks, the one provider: SiliconFlow",
+      "source_url": "https://artificialanalysis.ai/models/seed-oss-36b-instruct/providers",
+      "is_exact_match": false,
+      "checked": "2026-11-30",
+      "stand_in": true,
+      "stand_in_hosted": "Seed-OSS-36B-Instruct",
+      "stand_in_basis": "base_model",
+      "note": "Nobody rents Hermes 4.3 36B by the token: no endpoint for it among OpenRouter's 469 models today, none among the 492 Chutes publishes or the 370-odd on Nous Research's own portal, the two places the model card sends you, and Artificial Analysis has no page for it. It is priced as Seed-OSS-36B-Instruct, ByteDance's own instruction-tuned release of the base checkpoint these weights are trained from, at the same 36B of parameters and the same 512k window: $0.21 in and $0.57 out at SiliconFlow, the one provider Artificial Analysis records serving it. So the rented side of every sum here is the model before Nous's post-training rather than this one."
+    },
+    "license": "Apache 2.0",
+    "max_context_tokens": 524288,
+    "max_context_note": "512k, which config.json and the four-bit file both count natively, with no position scaling applied to reach it",
+    "frontier_equivalent": {
+      "tier": null,
+      "score": null,
+      "score_note": null,
+      "estimated": null,
+      "basis": "Not listed on the Artificial Analysis index.",
+      "url": null,
+      "checked": "2026-11-30",
+      "index_version": "v4.3"
+    },
+    "sources": [
+      "https://huggingface.co/NousResearch/Hermes-4.3-36B",
+      "https://huggingface.co/NousResearch/Hermes-4.3-36B/raw/main/config.json",
+      "https://huggingface.co/NousResearch/Hermes-4.3-36B-GGUF",
+      "https://artificialanalysis.ai/models/seed-oss-36b-instruct/providers"
+    ],
+    "TODO": "Capability ratings needed. Parameters are the 36,151,104,512 both the repository's safetensors index and the GGUF's own general.total count, which Nous and Artificial Analysis round to 36B. Weights are NousResearch's own hermes-4_3_36b-Q4_K_M.gguf, 21,762,145,216 bytes, 4.82 bits a parameter against that count, read 2026-11-30; the repository publishes Q3_K_M, Q5_K_M, Q6_K, Q8_0 and the f16 original beside it. The cache geometry is that file's own GGUF metadata, read the same day: general.architecture seed_oss, block_count 64, attention.head_count 80 and attention.head_count_kv 8, attention.key_length and value_length 128, embedding_length 5120, context_length 524288 and no sliding-window key at all. config.json agrees on every one of them, with model_type seed_oss, max_position_embeddings 524288 and rope_scaling of rope_type default. Artificial Analysis has no page for Hermes 4.3 36B and does list the base model as Seed-OSS-36B-Instruct, unscored, at 512,000 tokens and Apache 2.0, with SiliconFlow as its only host."
   }
 ]

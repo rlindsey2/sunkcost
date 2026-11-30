@@ -55,11 +55,12 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       pass of their own, family by family against `data/models.json`, before a run falls back to a guard below.
       **GigaChat4-37B-A4B is out**: llama.cpp's support for it is an open draft pull request and master has no `gigachat4`
       architecture, so the publisher's own four-bit file loads in nothing you can install, and the indexer question that
-      looked like the blocker never came up. **The family pass is the queue now**: Apriel-1.6-15b-Thinker went in
-      on 2026-11-29 and it names **Hermes-4.3-36B** next, a `seed_oss` finetune at 21.76 GB wanting its base model's
-      price, then Trinity-Large-Thinking (398B on `afmoe`, four-bit 241.85 GB, inside the 384 GB here) and
-      Solar-Open2-250B (no GGUF of its own yet); all three are read up in the watch entry of 2026-11-28. Raon-1-mini
-      stays queued from 2026-11-25, wanting an active-parameter count and a price.
+      looked like the blocker never came up. **The family pass is the queue now**: Apriel-1.6-15b-Thinker went in on
+      2026-11-29 and Hermes-4.3-36B on 2026-11-30, and the two names left from it are **Trinity-Large-Thinking**, the
+      one to read next (398B on `afmoe`, which llama.cpp master carries, four-bit 241.85 GB, inside the 384 GB here),
+      and Solar-Open2-250B (no GGUF of its own yet); both are read up in the watch entry of 2026-11-28. Raon-1-mini
+      stays queued from 2026-11-25, wanting an active-parameter count and a price. **Xing4.1-Preview** is new to the
+      watch on 2026-11-30 and wants re-reading the week a GGUF of it appears: 286.5B, which four-bit would fit here.
 
 - [ ] **Two rows give their licence as "other (see repo)", which is the one field on a model page that answers a
       question of law.** Devstral 2 123B and MiniMax M2.7 print that string in their own specifics and in every
@@ -68,6 +69,9 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       with a licence that forbids commercial use, so the distinction now matters on this site. Read the two texts and
       name them. **Nothing holds the field at all either**: changing the new row's MIT to Apache 2.0 on 2026-11-29
       passed validate, 487 tests and the whole build, so the name of a licence is as unheld as the prose counts below.
+      **A stand-in's basis is the same shape**: swapping the row added 2026-11-30 from `base_model` to `nearest_size`
+      moved the words the page prints about where its price came from and no check noticed, because only `predecessor`
+      is held. And on an unscored row `index_version` is read by nothing at all, so it can say any index.
 
 - [ ] **Bonsai 2 should be `legacy` and the flag alone will not do it.** Ternary Bonsai 2.5 27B supersedes it, and
       setting `generation: legacy` fails the build: 56 machine pages name every superseded model they hold and send a
@@ -156,6 +160,19 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       over 14.43B parameters is 4.87 bits a parameter and an eight-bit file is twice that, passed every check here.
 
 ## Runs
+
+### 2026-11-30 — Hermes 4.3 36B is priced here, and its own 512k window costs six times what its weights do
+`hermes-4.3-36b-q4` is in `data/models.json`: Nous Research's hybrid reasoning model on ByteDance's Seed-OSS 36B base, Apache 2.0, dense 36.15B, 21.76 GB at the
+publisher's own `Q4_K_M` (21,762,145,216 bytes, 4.82 bits a parameter against the 36,151,104,512 both the safetensors index and the GGUF count). The page's point is the
+window. The file's own GGUF metadata, read today, is `seed_oss` with `block_count` 64, `head_count_kv` 8 by a 128-wide head and no sliding-window key at all, so every
+layer caches the whole context at 4,096 bytes a token and 262,144 across the model: 2.147 GB per 8k, 8.59 GB at 32k and 137.44 GB at the full window, which passes the
+weights at about 83,000 tokens. The ceiling is not in doubt for once, 524,288 in `config.json` and the same count in the file. Nobody rents it — no Hermes 4.3 among OpenRouter's 469 models, none among the 492 chutes Chutes lists or the 370-odd
+on Nous's own portal, the two providers the card names, and no Artificial Analysis page — so the price stands in on the base model, which AA does carry: $0.21 and $0.57
+at SiliconFlow, its one host, on a `base_model` basis and a `stand_in_hosted` since no row here prices it. Straight to main. Verified: 487 tests, typecheck and validate
+clean, the whole build with build:functions, 389 pages every guard passing, 2 added and none retired so no 301 was needed, both read rendered; 18 mutations, 11 caught and
+the control clean, five of the 7 misses backlog lines already and the two new ones on the licence item now. Watch done: the trending feed held the first two names this
+watch had never recorded, Xing4.1-Preview (no GGUF anywhere) and Step-5-Preview (ik_llama.cpp types stock `ggml.h` lacks, no `step5` on master), both out and written
+up. Two oldest entries archived. Next: Trinity-Large-Thinking.
 
 ### 2026-11-29 — Apriel 1.6 15B Thinker is priced here, and its cache costs three times what its weights do
 `apriel-1.6-15b-thinker-q4` is in `data/models.json`: ServiceNow's dense 15B reasoning model with a Pixtral vision tower, MIT, 8.79 GB at the publisher's own `Q4_K_M`
@@ -261,27 +278,3 @@ not on v4.3, so the score is null and the basis says which. Straight to main. Ve
 build:functions, 372 pages every guard passing, 3 added and 2 retired with a 301 each, the model page and a head-to-head read rendered; 16 mutations, 11 caught and
 the control clean, the misses `weights_gb`, `active_params_b`, `vision` null and the two loop fields, which only widen a ceiling. Watch done: Inkling 2 Small's "no
 weights" ruling has aged, its four-bit 354.15 GB of shards inside the 384 GB here. Next: the note-figure guard, now with the loop fields beside it.
-
-### 2026-11-21 — Mellum2.1 Thinking is priced here, and it was blocked on nothing but a rule that had already gone
-`mellum2.1-12b-a2.5b-q4` is in `data/models.json`: JetBrains's 12B coding mixture of experts, Apache 2.0, 2.5B active a token, 8.07 GB at the publisher's
-own Q4_K_M (8,071,295,264 bytes, 5.31 bits a parameter) and 0.161 GB of cache per 8k off 28 layers where 7 grow and 21 stop at a 1,024-token window. Every
-figure was re-read today off JetBrains's two repositories. It had sat in seo/MODEL-WATCH.md since 2026-10-13 as short of the fields its entry listed, and
-both of those were the stand-in price and the index score: the two judgements Ryan handed over a week later, so the entry was stale rather than the model,
-and the top backlog item now says to read the older watch entries for the same shape. Nobody rents it, no Mellum on OpenRouter's 476 models, and Artificial
-Analysis has no page, so the price stands in on Qwen3.5 9B, the model JetBrains's own table compares it against; that row's price was re-read in the same
-edit, $0.08 and $0.12 at DeepInfra, cheapest of 8 on both, and the reprice carried to the two rows that borrow from it. Straight to main. Verified: 482
-tests, typecheck and validate clean, the whole build with build:functions, 371 pages every guard passing, 2 added (the model page and the Gemma 4 12B
-head-to-head the memory rule cut) and none dropped, both read rendered; 19 mutations of the row, 13 caught and the control clean, the 6 misses now backlog
-lines above. Watch done: Aion-1.0 has no quantised build, CCORE-Web-Coder is Q8 only, SenseNova-Loop's GGUF does not change its ruling. Two oldest entries
-archived. Next: the note-figure guard, now with two more misses beside it.
-
-### 2026-11-20 — A ternary build of Qwen3.8 27B puts a 27B model on a 16 GB machine
-`ternary-bonsai-2-27b-q2` is in `data/models.json`, and it came from today's watch rather than the queue: PrismML's ternary conversion of Qwen3.8 27B,
-Apache 2.0, 7.63 GB of weights against the 16.46 the four-bit build takes, which is the whole point of the row. The card says the architecture is
-unchanged, so the cache is the Qwen3.8 27B row's own geometry and needed no new research; the figures are the Q2_0 file's 7,626,008,928 bytes and a
-0.63 GB projector, both read off the repository today. Only that file loads in stock llama.cpp, from build b11556, and the page says so; the two
-smaller ones beside it need PrismML's fork. OpenRouter rents the build itself at one endpoint, $0.075 and $0.50, so the price is exact rather than a
-stand-in, and Artificial Analysis has not placed it, two 404s, so the score is null and the note carries the publisher's own benchmark pair instead.
-Straight to main. Verified: 482 tests, typecheck and validate clean, the whole build with build:functions, 369 pages every guard passing, 3 added (the
-model page and two head-to-heads) and none retired, all three read rendered; 9 mutations of the row, 9 caught, control clean. Watch done: four new
-names out, and the endpoint the v5.0.1 count used to be read off is retired, which the backlog item now says. Next: the note-figure guard.

@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-11-29
+Last checked: 2026-11-30
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,54 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-11-30 · Hermes 4.3 36B is a row, and two names in the trending feed had never been written down here
+
+**`hermes-4.3-36b-q4` is in `data/models.json`.** [Hermes-4.3-36B](https://huggingface.co/NousResearch/Hermes-4.3-36B)
+(Apache 2.0, 333 likes) is Nous Research's hybrid reasoning model on ByteDance's Seed-OSS 36B base, the candidate the
+family pass named next on 2026-11-28. Dense: the safetensors index and the GGUF's own `general.total` both count
+**36,151,104,512** parameters. [NousResearch's own GGUFs](https://huggingface.co/NousResearch/Hermes-4.3-36B-GGUF)
+publish six files and the row prices `Q4_K_M`, **21,762,145,216 bytes**, 4.82 bits a parameter, with Q3_K_M, Q5_K_M,
+Q6_K, Q8_0 and the f16 original beside it. **The cache geometry is that file's own GGUF metadata, read today**:
+`general.architecture` **seed_oss**, `block_count` 64, `attention.head_count` 80 and `head_count_kv` 8 over
+`embedding_length` 5120 for a 128-wide head, `key_length` and `value_length` 128, and **no sliding-window key at all**,
+so every layer caches the whole context at 4,096 bytes a token and 262,144 across the model: **2.147 GB per 8k**,
+8.59 GB at 32k and 137.44 GB at the full window against 21.76 GB of weights. That is the page's point — the cache
+passes the weights at about 83,000 tokens — and the window is not in doubt for once:
+[config.json](https://huggingface.co/NousResearch/Hermes-4.3-36B/raw/main/config.json) states
+`max_position_embeddings` 524288 with `rope_scaling` of `rope_type` default, and the file counts the same 524,288.
+`seed_oss` is on llama.cpp master at `src/llama-arch.cpp`, so the file loads with no patch. **Nobody rents it**: no
+Hermes 4.3 among OpenRouter's 469 models, none among the 492 chutes Chutes publishes or the 370-odd models on
+[Nous's own portal](https://portal.nousresearch.com/), the two providers the card names, and Artificial Analysis has
+no page for it — the leaderboard carries Hermes 3 and Hermes 4 and nothing newer. It does carry the base model, as
+[Seed-OSS-36B-Instruct](https://artificialanalysis.ai/models/seed-oss-36b-instruct), unscored, 36.2B, 512,000 tokens,
+Apache 2.0, with **SiliconFlow as its one host at $0.21 and $0.57**, which is what the row's price stands in on, on a
+`base_model` basis and a `stand_in_hosted` of its own since no row here prices it. The card's own table puts the build
+within two points of Hermes 4 70B on everything but SimpleQA, where it is 12 behind.
+
+**Nothing new came out since yesterday**, and the trending feed turned up the first two names this watch has no record
+of at all. [XingChen-AGI/Xing4.1-Preview](https://huggingface.co/XingChen-AGI/Xing4.1-Preview) (2026-11-25, 1,061
+likes, Apache 2.0) is **286,548,019,456** parameters, which at four bits would land inside the 384 GB the roomiest
+machine here addresses, and it is **blocked on a quantisation**: its own repository publishes no GGUF, a search finds
+none anywhere, and llama.cpp master carries `xing4_0` and no `xing4_1`, so there is nothing yet to say whether the
+older converter reads it. Worth re-reading the week a GGUF appears.
+[stepfun-ai/Step-5-Preview](https://huggingface.co/stepfun-ai/Step-5-Preview) (2026-09-20, licence "other") is
+**604,339,504,832** parameters shipped in FP8, and four community GGUFs exist; the best-downloaded,
+[L-Alchemyst/Step-5-Preview-GGUF](https://huggingface.co/L-Alchemyst/Step-5-Preview-GGUF), is `step5` architecture at
+`IQ4_KS` 332.97 GB and `IQ3_KS` 248.79 GB, both inside 384 GB. **It is out on two counts**: master's architecture
+table has `step35` and no `step5`, and `IQ4_KS` and `IQ3_KS` are ik_llama.cpp types that `ggml.h` does not define —
+the quantiser's own imatrix path says `IkLlamaCPP` — so the files run in nothing you can install, the ruling
+Maxwell-V1-Flash and Tencent Hy4-flash already hold. The rest of the newest and trending feeds is finetunes and
+re-quantisations of names already ruled on: Inkling 2 Mini derivatives, a Ternary Bonsai 2.5 re-upload, a Mellum2.1
+v0.2.0, Spark-X2.6 4B re-uploads and abliterated Qwen3.8 27Bs. **Trinity-Large-Thinking is the candidate next** and
+its architecture is not a blocker: `afmoe` is on llama.cpp master. **Raon-1-mini stays queued** from 2026-11-25.
+
+Searched: the queries this file lists, Hugging Face's newest text-generation and newest image-text-to-text feeds and
+the trending feed, a November release roundup, OpenRouter's whole 469-model list for a Hermes or Seed-OSS endpoint,
+the whole Chutes catalogue, Nous Research's own portal price list, both Hermes repositories and the base model's
+config, the Artificial Analysis leaderboard for a Hermes page and the Seed-OSS-36B-Instruct model and provider pages,
+llama.cpp master's architecture table and `ggml.h` type list, the Xing4.1 and Step-5 repositories and a GGUF search
+for both, and the `Q4_K_M` file's own GGUF header.
 
 ### 2026-11-29 · Apriel 1.6 15B Thinker is a row, and the window its own file states is twice the one anybody serves
 
