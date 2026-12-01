@@ -3435,12 +3435,12 @@
     "capability_note": "Not yet rated: released after our last ratings pass. 23B active out of about 428B, natively multimodal and built for coding and long agent runs. It reads video as well as images and text.",
     "cloud_equivalent": {
       "name": "MiniMax M3.1 Flash",
-      "input_price_per_mtok": 0.135,
-      "output_price_per_mtok": 0.54,
-      "source": "OpenRouter, cheapest of thirteen active endpoints: Relace at FP4",
+      "input_price_per_mtok": 0.075,
+      "output_price_per_mtok": 0.3,
+      "source": "OpenRouter, cheapest of eleven active endpoints: Inferact vLLM at nvfp4",
       "source_url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-01"
     },
     "license": "MiniMax Community License",
     "max_context_tokens": 1048576,
@@ -5103,5 +5103,68 @@
       "https://artificialanalysis.ai/models/seed-oss-36b-instruct/providers"
     ],
     "TODO": "Capability ratings needed. Parameters are the 36,151,104,512 both the repository's safetensors index and the GGUF's own general.total count, which Nous and Artificial Analysis round to 36B. Weights are NousResearch's own hermes-4_3_36b-Q4_K_M.gguf, 21,762,145,216 bytes, 4.82 bits a parameter against that count, read 2026-11-30; the repository publishes Q3_K_M, Q5_K_M, Q6_K, Q8_0 and the f16 original beside it. The cache geometry is that file's own GGUF metadata, read the same day: general.architecture seed_oss, block_count 64, attention.head_count 80 and attention.head_count_kv 8, attention.key_length and value_length 128, embedding_length 5120, context_length 524288 and no sliding-window key at all. config.json agrees on every one of them, with model_type seed_oss, max_position_embeddings 524288 and rope_scaling of rope_type default. Artificial Analysis has no page for Hermes 4.3 36B and does list the base model as Seed-OSS-36B-Instruct, unscored, at 512,000 tokens and Apache 2.0, with SiliconFlow as its only host."
+  },
+  {
+    "id": "trinity-large-thinking-q4",
+    "display_name": "Trinity Large Thinking",
+    "family": "Trinity",
+    "generation": "current",
+    "params_b": 398.64,
+    "active_params_b": 13,
+    "quantisation": "Q4_K_M",
+    "weights_gb": 241.85,
+    "kv_cache_gb_per_8k": 1.258,
+    "architecture": {
+      "n_layers": 60,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "full_attention_layers": 15,
+      "sliding_window_layers": 45,
+      "sliding_window": 4096,
+      "note": "Sixty layers, eight key-value heads by 128 wide, so a token costs 4,096 bytes in every layer that holds it. Only 15 of the 60 grow with the context: llama.cpp runs this architecture with three windowed layers to every full one, and the windowed 45 stop at 4,096 tokens. Across the model that is 61,440 bytes a token once those layers have filled, which is 1.26 GB per 8k. The full 32k window costs 2.77 GB and the whole 256k window costs about 16.9 GB, against 241.85 GB of weights."
+    },
+    "vision": null,
+    "capabilities": {
+      "summarisation": "unknown",
+      "translation": "unknown",
+      "everyday_coding": "unknown",
+      "complex_reasoning": "unknown",
+      "agentic": "unknown"
+    },
+    "capability_note": "Not yet rated: released after our last ratings pass. Arcee AI's largest open release, a sparse mixture of experts holding 398.64B parameters of which about 13B run for any one token, post-trained for long reasoning and tool use. What decides the hardware here is the download rather than the window. The four-bit file is 241.85 GB over seven shards, so the only machines on this site that hold it are the two 512GB Mac Studios, with 384 GB of usable memory each. Above the weights the cache is small for a model this size, because 45 of its 60 layers stop caching at 4,096 tokens: the whole 256k window costs about 16.9 GB, which puts weights and cache together at about 259 GB at the longest context the file carries. Speed is set by the 13B that run rather than the 398B that sit in memory, which is why a model this large is worth estimating on a Mac at all. Reasoning is not a second build or a flag: the model writes its working between <think> tags before every reply, and Arcee's own guidance is that those tokens have to stay in the history for multi-turn chat and agent loops to work, so the cache figures above are what a long agent run really holds. Arcee's table puts the model at 96.3 on AIME25, 83.4 on MMLU-Pro, 76.3 on GPQA Diamond and 63.2 on SWE-bench Verified, and ahead of the Claude Opus 4.6 column on the airline half of Tau2-Bench at 88.0 against 82.0. Those are the publisher's figures, and nobody has placed this model on the index the rest of this site is ranked by. The licence is OpenMDW 1.1, which permits commercial use and asks only that the licence and the notices of origin travel with anything you pass on.",
+    "cloud_equivalent": {
+      "name": "MiniMax M3.1 Flash",
+      "input_price_per_mtok": 0.075,
+      "output_price_per_mtok": 0.3,
+      "source": "OpenRouter, cheapest of eleven active endpoints: Inferact vLLM at nvfp4",
+      "source_url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
+      "is_exact_match": false,
+      "checked": "2026-12-01",
+      "stand_in": true,
+      "stand_in_for": "minimax-m3.1-flash-ud-q4",
+      "stand_in_basis": "nearest_size",
+      "note": "Nobody rents Trinity Large Thinking by the token today. OpenRouter carries the model and says no provider has served it since 26 October 2026; Artificial Analysis lists it and says it is not available through any provider it benchmarks; and Arcee's own price list sells six models from other labs and none of its own. So the rented side of every sum here is MiniMax M3.1 Flash, the closest hosted model this site prices by size, 428B against 398.64B, at $0.075 in and $0.30 out. That is a different model from a different lab at a similar scale, not the same weights behind an API."
+    },
+    "license": "OpenMDW 1.1",
+    "max_context_tokens": 262144,
+    "max_context_note": "256k, which config.json, the four-bit file and the OpenRouter listing all count; the model card and the Arcee documentation both say the window was extended to 512k, and nothing in the files priced here carries it",
+    "frontier_equivalent": {
+      "tier": null,
+      "score": null,
+      "score_note": null,
+      "estimated": null,
+      "basis": "Artificial Analysis lists it and has not scored it.",
+      "url": "https://artificialanalysis.ai/models/trinity-large-thinking",
+      "checked": "2026-12-01",
+      "index_version": "v4.3"
+    },
+    "sources": [
+      "https://huggingface.co/arcee-ai/Trinity-Large-Thinking",
+      "https://huggingface.co/arcee-ai/Trinity-Large-Thinking/raw/main/config.json",
+      "https://huggingface.co/arcee-ai/Trinity-Large-Thinking-GGUF",
+      "https://openrouter.ai/arcee-ai/trinity-large-thinking",
+      "https://artificialanalysis.ai/models/trinity-large-thinking"
+    ],
+    "TODO": "Capability ratings needed. Parameters are the 398,635,286,016 the repository's safetensors index counts, which the card and Artificial Analysis round to 398B and 399B; the 13B active is the card's own approximate figure for a 4-of-256 route with one shared expert and six leading dense layers, and the four-bit file states expert_count 256, expert_used_count 4 and expert_shared_count 1 rather than an active total. Weights are arcee-ai's own Trinity-Large-Thinking-Q4_K_M, 241,848,238,432 bytes over seven shards, 4.85 bits a parameter against that count, read 2026-12-01; the repository publishes 27 other quantisations from IQ1_S at 81.22 GB to Q8_0 at 423.68 GB. The cache geometry is the first shard's own GGUF metadata, read the same day: general.architecture afmoe, block_count 60, attention.head_count 48 and head_count_kv 8, key_length and value_length 128, embedding_length 3072, context_length 262144, attention.sliding_window 4096 and no sliding-window pattern key, so the split comes from llama.cpp itself, whose afmoe loader sets a four-layer pattern of three windowed to one full (src/models/afmoe.cpp, load_swa_pattern(ml, 4)); config.json lists the same split layer by layer in layer_types, 15 full_attention and 45 sliding_attention. The publisher's card says llama.cpp supports it from release b7061. Artificial Analysis lists the model unscored at 399B, 13B active and a 512k window."
   }
 ]

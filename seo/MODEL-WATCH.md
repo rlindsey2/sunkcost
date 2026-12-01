@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-11-30
+Last checked: 2026-12-01
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,59 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-01 · Trinity Large Thinking is a row, and three names in the feeds had never been written down here
+
+**`trinity-large-thinking-q4` is in `data/models.json`.** [Trinity-Large-Thinking](https://huggingface.co/arcee-ai/Trinity-Large-Thinking)
+(2026-04-01, OpenMDW 1.1, 192 likes) is Arcee AI's 398B sparse mixture of experts, the candidate the family pass named next on
+2026-11-28. The safetensors index counts **398,635,286,016** parameters and the card puts **about 13B** of them active a token, a
+4-of-256 route with one shared expert and six leading dense layers. [Arcee's own GGUFs](https://huggingface.co/arcee-ai/Trinity-Large-Thinking-GGUF)
+publish 28 quantisations and the row prices `Q4_K_M`, **241,848,238,432 bytes** over seven shards, 4.85 bits a parameter, with
+IQ1_S at 81.22 GB and Q8_0 at 423.68 GB the two ends of the range. **The cache geometry is the first shard's own GGUF metadata,
+read today**: `general.architecture` **afmoe**, `block_count` 60, `attention.head_count` 48 and `head_count_kv` 8 over
+`embedding_length` 3072, `key_length` and `value_length` 128, `context_length` 262144, `attention.sliding_window` **4096** and no
+sliding-window pattern key at all. The split comes from llama.cpp itself: its afmoe loader calls `load_swa_pattern(ml, 4)`
+([src/models/afmoe.cpp](https://github.com/ggml-org/llama.cpp/blob/master/src/models/afmoe.cpp)), three windowed layers to every
+full one, so 15 of the 60 grow with the context and 45 stop at 4,096 tokens, and
+[config.json](https://huggingface.co/arcee-ai/Trinity-Large-Thinking/raw/main/config.json) lists the same split layer by layer in
+`layer_types`. That is **1.258 GB per 8k** and 16.86 GB at the full window against 241.85 GB of weights, so the download is what
+decides the hardware and only the two 512GB Mac Studios hold it. The publisher's card says stock llama.cpp loads it from **b7061**.
+**The window is where the sources part**: the config and the file both count **262,144**, and the model card, the Arcee docs page
+and Artificial Analysis all say 512k, so the row prices 256k and says why. **Nobody rents it.** Its
+[OpenRouter record](https://openrouter.ai/arcee-ai/trinity-large-thinking) is live with an empty endpoint list and reads "no
+provider has served this model since October 26, 2026"; its
+[Artificial Analysis page](https://artificialanalysis.ai/models/trinity-large-thinking) lists it unscored at 399B, 13B active and
+512k, and says it is not available through any provider they benchmark; Arcee's own
+[price list](https://docs.arcee.ai/get-started/pricing.md) sells six models from other labs and none of its own; and there is no
+Trinity in Chutes's catalogue, DeepInfra's, Novita's or the 520 on Vercel's AI Gateway. So the price stands in on MiniMax M3.1
+Flash at nearest size, 428B against 398.64B, and **that row's own price had moved on today's re-read**: $0.075 and $0.30 at
+Inferact vLLM, cheapest of 11 active endpoints, against the $0.135 and $0.54 Relace was cheapest at on 2026-10-29.
+
+**Three names in the feeds had no record here, and all three are out for now.**
+[Amazon-FMR/Ergo](https://huggingface.co/Amazon-FMR/Ergo) (2026-11-23, 337 likes, Amazon's own open-weight licence) is
+**1,105,550,933,760** parameters on an `ergo` architecture with no GGUF anywhere: four-bit would be about 660 GB against the 384 GB
+the roomiest machine here addresses, so it is out on size whatever the runtime does.
+[InfiX-ai/InfiX-V1-base](https://huggingface.co/InfiX-ai/InfiX-V1-base) (2026-11-20, 1,001 likes, MIT) is **210,619,581,312**
+parameters, which four-bit would fit, but it is a base checkpoint, publishes no GGUF, has none anywhere else, and master carries no
+`infix_v1`. [Param2-17B-A2.4B-Thinking](https://huggingface.co/bharatgenai/Param2-17B-A2.4B-Thinking) (2026-02-16, Apache 2.0,
+**17,151,125,376** parameters, 64 experts and 6 per token) is the family-pass shape rather than a new release and would fit
+everything here, but `param2moe` is not on master and the best-filled community GGUF ships a `scripts/patch_llama_cpp.py` beside
+its one `Q4_K_M` file, which is the ruling Maxwell-V1-Flash and Tencent Hy4-flash already hold. The rest of the newest and trending
+feeds is finetunes and re-quantisations of names already ruled on: Inkling 2 Mini derivatives, Ternary Bonsai 2.5 re-uploads,
+Gemma 4 31B and Qwen3.8 27B rebuilds, a LuneLight 31B, an LFM3 `voltron-1.1-mini` at 1.99B.
+
+**Solar-Open2-250B has GGUFs now**, which is the blocker the 2026-11-28 entry gave it:
+[prometheusAIR](https://huggingface.co/prometheusAIR/Solar-Open2-250B-GGUF) publishes IQ1_M at 60.45 GB, Q2_K at 95.43 GB, IQ4_XS
+at **136.24 GB** and Q6_K at 205.55 GB, all inside 384 GB. What it wants before it can be a row is what architecture those files
+declare, since `solar_open2` is the config's `model_type` and master's table has no solar entry at all. **It is the candidate
+next**, with **Raon-1-mini** still queued from 2026-11-25 (28,783,231,202 parameters, 128 experts, Apache 2.0).
+
+Searched: the queries this file lists, Hugging Face's newest text-generation and newest image-text-to-text feeds and the trending
+feed, a December release roundup, OpenRouter's whole 470-model list and the Trinity model and endpoint records, the endpoint table
+for MiniMax M3.1 Flash, Chutes, DeepInfra, Novita and Vercel AI Gateway catalogues, Arcee's own docs, pricing page and API model
+list, both Trinity repositories, the config and the licence, the Artificial Analysis model and provider pages, llama.cpp master's
+architecture table, hparams and afmoe loader, the Ergo, InfiX, Param2 and Solar-Open2 repositories, and the `Q4_K_M` file's own
+GGUF header.
 
 ### 2026-11-30 · Hermes 4.3 36B is a row, and two names in the trending feed had never been written down here
 

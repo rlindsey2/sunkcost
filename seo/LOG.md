@@ -56,10 +56,11 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       **GigaChat4-37B-A4B is out**: llama.cpp's support for it is an open draft pull request and master has no `gigachat4`
       architecture, so the publisher's own four-bit file loads in nothing you can install, and the indexer question that
       looked like the blocker never came up. **The family pass is the queue now**: Apriel-1.6-15b-Thinker went in on
-      2026-11-29 and Hermes-4.3-36B on 2026-11-30, and the two names left from it are **Trinity-Large-Thinking**, the
-      one to read next (398B on `afmoe`, which llama.cpp master carries, four-bit 241.85 GB, inside the 384 GB here),
-      and Solar-Open2-250B (no GGUF of its own yet); both are read up in the watch entry of 2026-11-28. Raon-1-mini
-      stays queued from 2026-11-25, wanting an active-parameter count and a price. **Xing4.1-Preview** is new to the
+      2026-11-29, Hermes-4.3-36B on 2026-11-30 and Trinity-Large-Thinking on 2026-12-01, and the name left from it is
+      **Solar-Open2-250B**, the one to read next: the 2026-11-28 reading blocked it for having no GGUF, and community
+      ones were found on 2026-12-01, IQ4_XS at 136.24 GB inside the 384 GB here, so what it wants now is the
+      architecture those files declare, since the config says `solar_open2` and master's table has no solar entry at
+      all. Raon-1-mini stays queued from 2026-11-25, wanting an active-parameter count and a price. **Xing4.1-Preview** is new to the
       watch on 2026-11-30 and wants re-reading the week a GGUF of it appears: 286.5B, which four-bit would fit here.
 
 - [ ] **Two rows give their licence as "other (see repo)", which is the one field on a model page that answers a
@@ -160,6 +161,19 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       over 14.43B parameters is 4.87 bits a parameter and an eight-bit file is twice that, passed every check here.
 
 ## Runs
+
+### 2026-12-01 — Trinity Large Thinking is priced here, and 45 of its 60 layers stop caching at 4,096 tokens
+`trinity-large-thinking-q4` is in `data/models.json`: Arcee AI's 398B mixture of experts, OpenMDW 1.1, about 13B active a token, 241.85 GB at the publisher's own `Q4_K_M`
+(241,848,238,432 bytes over seven shards, 4.85 bits a parameter). The point is the cache against the download: the first shard's own GGUF metadata, read today, is `afmoe`,
+`block_count` 60, `head_count_kv` 8 by a 128-wide head, `attention.sliding_window` 4096 and no pattern key, and llama.cpp's afmoe loader sets three windowed layers to every
+full one, so 15 grow with the context and 45 stop at the window: 1.258 GB per 8k, and 16.86 GB at the whole 256k window against 241.85 GB of weights. That is 259 GB of
+memory at the file's longest context, which only the two 512GB Mac Studios hold. The config and the file count 262,144 where the card, the Arcee docs and Artificial
+Analysis say 512k, so the row prices 256k and says why. Nobody rents it: OpenRouter says no provider has served it since 26 October 2026, Artificial Analysis says the same,
+and Arcee's own price list sells six models from other labs and none of its own. So the price stands in on MiniMax M3.1 Flash at nearest size, 428B against 398.64B,
+repriced today to $0.075 and $0.30 at Inferact vLLM, cheapest of 11. Straight to main. Verified: 487 tests, typecheck, validate and the whole build with build:functions
+clean, 391 pages every guard passing, 2 added and none retired, the model page and the head-to-head read rendered; 20 mutations, 14 caught and the control clean, all 6
+misses backlog lines already (`n_layers` raised, `params_b`, `active_params_b`, the quantisation, licence and stand-in-basis labels). Watch done: Solar-Open2-250B has GGUFs
+now, IQ4_XS at 136.24 GB inside 384 GB, and three new names are out. Next: Solar-Open2-250B.
 
 ### 2026-11-30 — Hermes 4.3 36B is priced here, and its own 512k window costs six times what its weights do
 `hermes-4.3-36b-q4` is in `data/models.json`: Nous Research's hybrid reasoning model on ByteDance's Seed-OSS 36B base, Apache 2.0, dense 36.15B, 21.76 GB at the
