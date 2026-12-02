@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-01
+Last checked: 2026-12-02
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,59 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-02 · Flint 1.1 is a row the day it came out, and Solar-Open2-250B is out on its runtime
+
+**`flint-v1.1-40b-a2.5b-q4` is in `data/models.json`.** [flint-v1.1](https://huggingface.co/RecursiveSI/flint-v1.1) (2026-12-02,
+Apache 2.0, 37 likes) is Recursive's second Flint release, and [ggml-org published the GGUFs](https://huggingface.co/ggml-org/Flint-v1.1-GGUF)
+the same day, which settles the runtime question before it is asked: `flint` is one of the 185 architectures on llama.cpp master's
+own table. The card is a full specification sheet. **39.79B parameters**, which is the GGUF's own `general.total` of
+**39,785,287,456** and the 79,570,574,912 bytes of the BF16 safetensors index at two bytes a parameter, with **about 2.5B active**
+a token on a 6-of-256 route plus a shared expert; the card says that figure counts the output head and excludes the input
+embedding matrix, and puts the active body alone at about 2.2B. The row prices **`Flint-v1.1-Q4_K_M.gguf`, 23,387,911,136 bytes**,
+4.70 bits a parameter, against NVFP4 at 22.62 GB, Q8_0 at 42.35 GB and BF16 at 79.63 GB in the same repository. **The cache is the
+same geometry as Flint's**, read off that file's own GGUF header today: `block_count` 49, `head_count_kv` 4 by a 128-wide head,
+`attention.sliding_window` **513** and an `attention.sliding_window_pattern` of 35 windowed layers to 14 full, which
+[config.json](https://huggingface.co/RecursiveSI/flint-v1.1/raw/main/config.json) lists the same way in `layer_types`. So a token
+costs 2,048 bytes in any layer holding it, 28,672 across the 14 that grow, 0.27 GB per 8k, and the whole 256k window comes to
+about 7.6 GB against 23.39 GB of weights: the download decides the machine and the context is nearly free. **Nobody sells it.**
+OpenRouter's 464 models carry one Flint endpoint, `recursive/flint-v1.0:free` at zero; Vercel's AI Gateway carries
+`recursive/flint-v1.0` at zero too; DeepInfra has none; Recursive's own documentation points at a free tier and publishes no price
+list; and Artificial Analysis has no page for either Flint. So the price stands in on Qwen3.6 35B-A3B at nearest size, the same row
+Flint borrows, **re-read today and unmoved**: $0.05 and $0.70 at Darkbloom, cheapest of 12 active endpoints, so no reprice carried.
+Both Flint rows stay `current`, the way Bonsai 2 and 2.5 do, because `generation: legacy` still wants the work the LOG backlog
+describes and neither Flint is scored.
+
+**Solar-Open2-250B is out, and not on size.** [upstage/Solar-Open2-250B](https://huggingface.co/upstage/Solar-Open2-250B) is
+250,287,810,304 parameters, 48 layers interleaving one softmax-attention layer with three linear-attention ones, 320 experts with
+8 per token, and the IQ4_XS the 2026-12-01 watch found is **136,236,466,304 bytes** over four shards, 4.35 bits a parameter, well
+inside the 384 GB here. The blocker is what loads it. The quantiser's own card is explicit: the files declare
+`general.architecture` **solar-open2**, a stock llama.cpp build fails with `unknown model architecture`, and the repository ships a
+951-line patch across 11 files to be built by hand, with
+[an open feature request](https://github.com/ggml-org/llama.cpp/issues/26115) and no pull request. Master's architecture table
+confirms it from this end: **no solar architecture at all**, of any version. The Apple side is the same shape —
+[TensorFold's MLX 4-bit](https://huggingface.co/TensorFold/Solar-Open2-250B-MLX-4bit) is 140,883,768,096 bytes of safetensors and
+ships `solar_open2.py` beside an `install_omlx_solar_open2_patch.sh`, so stock mlx-lm does not load it either. That is the ruling
+GigaChat4-37B-A4B, Maxwell-V1-Flash, Tencent Hy4-flash and Param2 already hold. Worth re-reading the week the architecture lands
+on master, because the weights fit and the cache would be cheap: only 12 of the 48 layers hold a growing KV cache.
+
+**Three names in the feeds wanted writing down.** [MinimaLabs/KLM-1.6-Chat](https://huggingface.co/MinimaLabs/KLM-1.6-Chat)
+(2026-11-28, Apache 2.0, 46 likes) is a hybrid gated-deltanet small model on a `klm` architecture with `custom_code` and no GGUF
+anywhere, so it wants a quantiser and an architecture on master.
+[RightNowAI/RightNow-Mini](https://huggingface.co/RightNowAI/RightNow-Mini) (2026-12-01, Apache 2.0, 42 likes) is a
+speculative-decoding coding mixture of experts publishing no GGUF yet and no parameter count in its metadata.
+[Lucebox/LuceLoop-26B-Fast-GGUF](https://huggingface.co/Lucebox/LuceLoop-26B-Fast-GGUF) (2026-11-23, Apache 2.0, 33,965 downloads)
+is the interesting one of the three: an `inkling2_loop` build of 26,070,385,152 parameters in 15.03 GB of files, close to but not
+the same as the Inkling 2 Mini row's 26.39B at 17.63 GB, so it is either an alias of those weights or a row of its own, and which
+one takes a read of its card. The rest of the newest and trending feeds is names already ruled on: Ergo re-quantisations and
+finetunes, GigaChat4-37B-A4B finetunes, Inkling 2 Mini derivatives, Gemma 4 and Qwen3.5 LoRAs, OpenVINO LFM2.5 builds and a batch
+of `gergei` re-uploads of ERNIE-5.5-Flash-Preview, LongCat, Kimi K3.1 Pro and DeepSeek V4.1-Flash.
+
+Searched: the queries this file lists, Hugging Face's newest and trending text-generation feeds, the Solar-Open2 name across all 28
+repositories that carry it, the upstage config, the prometheusAIR card and the TensorFold MLX file tree, llama.cpp master's whole
+architecture table, both Flint repositories, the Flint card and config, the `Q4_K_M` file's own GGUF header, OpenRouter's whole
+464-model list and the Qwen3.6 35B-A3B endpoint table, DeepInfra's 169 models, Vercel AI Gateway's 526, Recursive's documentation,
+and Artificial Analysis for Flint under two slugs.
 
 ### 2026-12-01 · Trinity Large Thinking is a row, and three names in the feeds had never been written down here
 

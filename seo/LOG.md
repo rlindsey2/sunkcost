@@ -55,12 +55,15 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       pass of their own, family by family against `data/models.json`, before a run falls back to a guard below.
       **GigaChat4-37B-A4B is out**: llama.cpp's support for it is an open draft pull request and master has no `gigachat4`
       architecture, so the publisher's own four-bit file loads in nothing you can install, and the indexer question that
-      looked like the blocker never came up. **The family pass is the queue now**: Apriel-1.6-15b-Thinker went in on
-      2026-11-29, Hermes-4.3-36B on 2026-11-30 and Trinity-Large-Thinking on 2026-12-01, and the name left from it is
-      **Solar-Open2-250B**, the one to read next: the 2026-11-28 reading blocked it for having no GGUF, and community
-      ones were found on 2026-12-01, IQ4_XS at 136.24 GB inside the 384 GB here, so what it wants now is the
-      architecture those files declare, since the config says `solar_open2` and master's table has no solar entry at
-      all. Raon-1-mini stays queued from 2026-11-25, wanting an active-parameter count and a price. **Xing4.1-Preview** is new to the
+      looked like the blocker never came up. **The family pass has run out of names**: Apriel-1.6-15b-Thinker went in on
+      2026-11-29, Hermes-4.3-36B on 2026-11-30, Trinity-Large-Thinking on 2026-12-01, and **Solar-Open2-250B is out** on
+      2026-12-02, the one ruling GigaChat4 already holds: the community GGUFs declare `solar-open2`, master's table has no
+      solar architecture of any version, and the quantiser ships a 951-line patch to build by hand, as does the MLX build.
+      Re-read it the week the architecture lands on master, because the weights fit and the cache is cheap. **Raon-1-mini is the
+      one to read next**, queued from 2026-11-25 and wanting an active-parameter count and a price. Behind it,
+      **Lucebox/LuceLoop-26B-Fast-GGUF** (2026-11-23, 33,965 downloads) is an `inkling2_loop` build of 26,070,385,152
+      parameters in 15.03 GB of files, close to but not the same as the Inkling 2 Mini row's 26.39B at 17.63 GB, so a read of
+      its card decides whether it is an alias of those weights or a row. **Xing4.1-Preview** is new to the
       watch on 2026-11-30 and wants re-reading the week a GGUF of it appears: 286.5B, which four-bit would fit here.
 
 - [ ] **Two rows give their licence as "other (see repo)", which is the one field on a model page that answers a
@@ -73,6 +76,13 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       **A stand-in's basis is the same shape**: swapping the row added 2026-11-30 from `base_model` to `nearest_size`
       moved the words the page prints about where its price came from and no check noticed, because only `predecessor`
       is held. And on an unscored row `index_version` is read by nothing at all, so it can say any index.
+
+- [ ] **Two Flint rows sit 6.8% apart in memory and no page puts them side by side.** `familyMemoryPairs()` cuts the
+      pair on the one condition that does not fit it: both sides have to carry the same quantisation label, and Flint is
+      unsloth's `UD-Q4_K_XL` where Flint 1.1 is ggml-org's `Q4_K_M`. The condition's own reason is the same model at two
+      precisions, which these are not — they are two post-trainings of one base, each priced off the quantiser that
+      published it, and "Flint or Flint 1.1" is the question a reader with 32 GB types. The rule is in `src/versus-card.ts`,
+      so a push, and it wants reading against every other same-family pair before it moves.
 
 - [ ] **Bonsai 2 should be `legacy` and the flag alone will not do it.** Ternary Bonsai 2.5 27B supersedes it, and
       setting `generation: legacy` fails the build: 56 machine pages name every superseded model they hold and send a
@@ -138,6 +148,12 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       apart only where the path matches a known marker, so a row citing a repository's README or its KNOWN_ISSUES.md
       beside the repository itself prints the same name twice in its Sources line, which is why this row cites neither.
 
+- [ ] **A note may restate the cache at 8k and at 32k and nothing reads either figure.** `noteFigureFault()` holds a
+      window figure only in the form "the full 256k window costs about 7.6 GB"; the same number written "0.27 GB per 8k"
+      or "0.98 GB at 32k" is prose. Mutation walked through both on the row added 2026-12-02, which is the shape most
+      notes here use, and the per-8k one is a straight restatement of `kv_cache_gb_per_8k`. Both are one more regex
+      beside the window one, against `kvCacheGb()` at the length the words name.
+
 - [ ] **Three figures mutation walked through that the note-figure guard does not reach.** It reads cache widths
       and gigabytes; a count of layers written in words is still prose. `full_attention_layers` plus
       `sliding_window_layers` is refused above `n_layers` and not below, so raising Mellum's 28 layers to 32
@@ -161,6 +177,19 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       over 14.43B parameters is 4.87 bits a parameter and an eight-bit file is twice that, passed every check here.
 
 ## Runs
+
+### 2026-12-02 — Flint 1.1 is priced here the day it shipped, and its whole 256k window costs a third of its weights
+`flint-v1.1-40b-a2.5b-q4` is in `data/models.json`: Recursive's second Flint release, Apache 2.0, 39.79B parameters with about 2.5B active a token, 23.39 GB at
+ggml-org's own `Q4_K_M` (23,387,911,136 bytes, 4.70 bits a parameter against the 39,785,287,456 the file counts). ggml-org published the GGUFs the same day the
+weights went up, which answers the runtime question before it is asked: `flint` is on llama.cpp master. The cache is the file's own GGUF metadata, read today:
+`block_count` 49, `head_count_kv` 4 by a 128-wide head, `attention.sliding_window` 513 and a pattern of 35 windowed layers to 14 full, which `layer_types` lists
+the same way. So 14 layers grow at 2,048 bytes a token each, 28,672 across them, 0.27 GB per 8k, and the whole 256k window costs about 7.6 GB against 23.39 GB of
+weights: the download decides the machine and the context is nearly free. Nobody sells it — OpenRouter's one Flint endpoint is version 1.0 at zero, Vercel's
+gateway the same, Recursive publishes no price list, and Artificial Analysis has no page for either Flint — so the price stands in on Qwen3.6 35B-A3B at nearest
+size, re-read today and unmoved at $0.05 and $0.70, Darkbloom, cheapest of 12. Both Flint rows stay `current`. Straight to main. Verified: 487 tests, typecheck,
+validate and the whole build with build:functions clean, 393 pages every guard passing, 2 added and none retired, both read rendered; 20 mutations, 11 caught and
+the control clean, 6 of the 8 misses backlog lines already, the two new ones a note's per-8k and at-32k cache figures, now a backlog line. Watch done:
+Solar-Open2-250B is out, its GGUF and its MLX build both wanting a hand-built patch. Two oldest archived. Next: Raon-1-mini, or the Flint pair below.
 
 ### 2026-12-01 — Trinity Large Thinking is priced here, and 45 of its 60 layers stop caching at 4,096 tokens
 `trinity-large-thinking-q4` is in `data/models.json`: Arcee AI's 398B mixture of experts, OpenMDW 1.1, about 13B active a token, 241.85 GB at the publisher's own `Q4_K_M`
@@ -265,30 +294,3 @@ Verified: 484 tests with 1 widened, typecheck, validate and the whole build with
 (GLM-4.5-Air's two Mistral neighbours, displaced at 80.65 GB), the model page and the family head-to-head read rendered; 18 mutations, 10 caught and the control clean, six
 of the 7 misses backlog lines already (`n_layers` raised, `params_b`, `active_params_b`, two note figures, `vision` nulled) and the last a stand-in's own price, which
 nothing here holds. Watch done; LingSante-3.1-air-VL's figures recorded. Two oldest entries archived. Next: the note-figure guard.
-
-### 2026-11-23 — Mistral Medium 3.5 128B is priced here, and it had been addable for seven months
-`mistral-medium-3.5-128b-q4` is in `data/models.json`: Mistral's flagship with downloadable weights, dense 128B, 256k of context, text and images, under a Modified
-MIT licence whose only restriction is a $20M monthly revenue cap. Not a new model: published 2026-04-28, beside four Mistral rows already here including the Devstral 2
-it replaces in Mistral's own coding agent, and this watch had never looked for it. The top backlog item now says to make a pass for that shape. Read today: `safetensors.total` 127,704,210,176, Unsloth's `Q4_K_M` at 74,897,139,136 bytes over three shards, 4.69 bits a parameter, off the quantiser the sibling
-Mistral Small 4 row uses, and a 5,356,846,528-byte projector. The cache is the first shard's own GGUF metadata, 88 layers all caching the whole context, eight
-key-value heads by 128, no sliding window, **2.953 GB per 8k**, so 256k costs 94.5 GB of cache against 74.90 of weights. The card's warning about a bad config is
-real and misses these figures: the fix moved the YaRN term `mscale_all_dim` and nothing the cache reads, and these files went up the day after it. $1.50 and $7.50
-at Mistral on OpenRouter, exact, the dearest rental here. Artificial Analysis scores it 5 on v5.0.1 and not v4.3, so the score is null and the basis says which, and
-printing that basis was the precondition: `unplacedIndexNote()` puts a null-score row's own basis on its model page, which used to say "It has not been placed on
-the intelligence index yet" against data saying the opposite, and Nanbeige4.3 33B's is corrected to the 20 v5.0.1 gives it. Straight to main. Verified: 484 tests, 1 added and 1
-widened (the twentieth priced projector made "20 of" read as "0 of"), typecheck, validate and the whole build with build:functions clean, 375 pages every guard
-passing, 3 added and none retired, six read rendered; 9 mutations, 7 caught, the misses `weights_gb` and `active_params_b`, both on the backlog.
-Watch done: Kolibri 1.1 and sarvam-105b are new names, FP8 only on architectures nothing runs. Next: the note-figure guard.
-
-### 2026-11-22 — Inkling 2 Mini is priced here, and the loop that ruled SenseNova out is a figure its own card states
-`inkling-2-mini-iq4` is in `data/models.json`: Thinking Machines' 26.39B open multimodal mixture of experts, Apache 2.0, 1M of context, top of the trending feed.
-It is a looped model, the shape that ruled SenseNova-Loop-9B out on 2026-10-31, and what makes it addable is that its own card prices the loop: the middle 12 of
-its 24 layers run three times, and the publisher counts 3.4B parameters active in one pass against **5.4B effective a token**, so the speed estimate reads 5.4B of
-26.39B rather than the doubled figure a nominal active count gives. Weights are ggml-org's own `IQ4_NL`, 17,627,940,768 bytes, 5.34 bits a parameter, published by
-llama.cpp's own organisation and loading with no patch; the cache is the GGUF's own metadata, **eight growing slots and 40 windowed over 48 layer evaluations**,
-0.436 GB per 8k, because every pass keeps its own. `loop_layers` and `loop_passes` are new fields, and `cachedLayerFault()` holds the two caching counts against
-the slots those layers cache in rather than against the layer count. OpenRouter rents it at $0.075 and $0.30, exact; Artificial Analysis scores it 20 on v5.0.1 and
-not on v4.3, so the score is null and the basis says which. Straight to main. Verified: 483 tests with 1 added, typecheck and validate clean, the whole build with
-build:functions, 372 pages every guard passing, 3 added and 2 retired with a 301 each, the model page and a head-to-head read rendered; 16 mutations, 11 caught and
-the control clean, the misses `weights_gb`, `active_params_b`, `vision` null and the two loop fields, which only widen a ceiling. Watch done: Inkling 2 Small's "no
-weights" ruling has aged, its four-bit 354.15 GB of shards inside the 384 GB here. Next: the note-figure guard, now with the loop fields beside it.

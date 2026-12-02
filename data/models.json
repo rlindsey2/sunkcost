@@ -3816,6 +3816,67 @@
     "TODO": "Capability ratings needed."
   },
   {
+    "id": "flint-v1.1-40b-a2.5b-q4",
+    "display_name": "Flint 1.1 40B-A2.5B",
+    "family": "Flint",
+    "generation": "current",
+    "params_b": 39.79,
+    "active_params_b": 2.5,
+    "quantisation": "Q4_K_M",
+    "weights_gb": 23.39,
+    "kv_cache_gb_per_8k": 0.272,
+    "architecture": {
+      "n_layers": 49,
+      "n_kv_heads": 4,
+      "head_dim": 128,
+      "full_attention_layers": 14,
+      "sliding_window_layers": 35,
+      "sliding_window": 513,
+      "note": "Forty-nine layers, four key-value heads by 128 wide, so a token costs 2,048 bytes in every layer that holds it. Only 14 of the 49 grow with the context: the other 35 see 513 tokens, the current one and the 512 before it, and stop there. So the growing layers cost 28,672 bytes a token, which is 0.27 GB per 8k and 0.98 GB at 32k, and the full 256k window costs about 7.6 GB against 23.39 GB of weights. That geometry is the first Flint release's too, since this is the same pretrained base with new post-training. The four-bit file is the difference: ggml-org's own Q4_K_M here, against the 25.05 GB dynamic quant priced for Flint."
+    },
+    "vision": null,
+    "capabilities": {
+      "summarisation": "unknown",
+      "translation": "unknown",
+      "everyday_coding": "unknown",
+      "complex_reasoning": "unknown",
+      "agentic": "unknown"
+    },
+    "capability_note": "Not yet rated: released after our last ratings pass. Recursive's second Flint release, built for coding agents to read a codebase, fix bugs and write tests: 39.79B parameters with about 2.5B of them active for every token, so a token reads a fraction of the 23.4 GB on disk. The memory is the easy part here. Thirty-five of its 49 layers stop caching at 513 tokens, so the whole 256k context costs about 7.6 GB above the weights, and what decides the machine is almost entirely the download. Recursive's own table puts 1.1 at 64.5% on Terminal-Bench 2.1, 91.5% on SWE-bench Pro v2, 76.6% on SWE-bench Verified and 96.2% on IFEval, and says it improves on Flint at agentic coding, tool use and holding up across agent harnesses. Those are the publisher's figures, and nobody has placed either Flint on the index the rest of this site is ranked by. The licence is Apache 2.0.",
+    "cloud_equivalent": {
+      "name": "Qwen3.6 35B-A3B",
+      "input_price_per_mtok": 0.05,
+      "output_price_per_mtok": 0.7,
+      "source": "OpenRouter, cheapest of twelve active endpoints: Darkbloom at fp4",
+      "source_url": "https://openrouter.ai/qwen/qwen3.6-35b-a3b",
+      "is_exact_match": false,
+      "checked": "2026-12-02",
+      "stand_in": true,
+      "stand_in_for": "qwen3.6-35b-a3b-q4",
+      "stand_in_basis": "nearest_size",
+      "note": "Nobody sells Flint 1.1 by the token. OpenRouter carries one Flint endpoint and it is version 1.0, served free; Vercel's AI Gateway carries the same model at the same price of nothing; and Recursive's own documentation points you at a free tier and publishes no price list. A pay-back against nothing has no answer, so the rented side of every sum here is Qwen3.6 35B-A3B, the hosted model this site prices closest to it in size: 35.95B with 3B active against 39.79B with 2.5B. That is a different model from a different lab, not these weights behind an API."
+    },
+    "license": "Apache 2.0",
+    "max_context_tokens": 262144,
+    "max_context_note": "256k",
+    "frontier_equivalent": {
+      "tier": null,
+      "score": null,
+      "score_note": null,
+      "estimated": null,
+      "basis": "Not listed on the Artificial Analysis index.",
+      "url": null,
+      "checked": "2026-12-02",
+      "index_version": "v4.3"
+    },
+    "sources": [
+      "https://huggingface.co/RecursiveSI/flint-v1.1",
+      "https://huggingface.co/RecursiveSI/flint-v1.1/raw/main/config.json",
+      "https://huggingface.co/ggml-org/Flint-v1.1-GGUF"
+    ],
+    "TODO": "Capability ratings needed. Parameters are the 39,785,287,456 the GGUF counts, which is the 79,570,574,912 bytes of the BF16 safetensors index at two bytes a parameter and the card's 39.8B; 2.5B active is the card's own figure, which it says includes the output head and excludes the input embedding matrix, with the active body alone about 2.2B. Weights are ggml-org's own Flint-v1.1-Q4_K_M.gguf, 23,387,911,136 bytes, 4.70 bits a parameter, read 2026-12-02; the same repository publishes NVFP4 at 22.62 GB, Q8_0 at 42.35 GB and BF16 at 79.63 GB. The cache geometry is that file's own GGUF metadata, read the same day: general.architecture flint, block_count 49, attention.head_count 32 and head_count_kv 4, key_length and value_length 128, context_length 262144, attention.sliding_window 513 and a sliding_window_pattern of 35 windowed layers to 14 full, which config.json lists the same way in layer_types. Artificial Analysis has no page for either Flint."
+  },
+  {
     "id": "nanbeige4.3-33b-q4",
     "display_name": "Nanbeige4.3 33B",
     "family": "Nanbeige",
