@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-02
+Last checked: 2026-12-03
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,74 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-03 · Raon-1 mini is a row, and llama.cpp carries its architecture where its own card still points at a fork
+
+**`raon-1-mini-q4` is in `data/models.json`.** [Raon-1-mini](https://huggingface.co/KRAFTON/Raon-1-mini) (2026-11-24, Apache 2.0,
+204 likes) is the name the 2026-11-25 watch queued, and all three of the fields it left open are closed today.
+**Active parameters**: the card's own specification table says **28.8B total and 4.3B activated** a token, from 6 of 128 routed
+experts plus one shared, and calls the model 30B-A4B; the safetensors index totals **28,783,231,202**, most of it F8_E4M3.
+**Licence**: Apache 2.0 over the weights, the configuration and the related components, which the card says covers commercial
+use, with KRAFTON's training data, training methods, undistributed software and its own playground and hosted API carved out
+under separate terms. So the field reads Apache 2.0 and the page says what is excluded, which matters here the way it did for
+EXAONE 4.5 33B. **Price**: nobody rents it. No endpoint for it among OpenRouter's 468 models, DeepInfra's 413 or Vercel AI
+Gateway's 529, and KRAFTON's own playground is free for a limited time and publishes no price per token, which is the nano row's
+position too. So the row stands in on **GLM-4.7-Flash at nearest size**, 31.22B with 3B active against 28.78B with 4.3B,
+**re-read today and unmoved**: $0.0605 and $0.40 at Cloudflare, the one active endpoint. Artificial Analysis has not placed it,
+three 404s.
+
+**The weights and the cache are the file's own.** The row prices **`raon-1-mini-Q4_K_M.gguf`, 19,686,485,760 bytes**, 5.47 bits a
+parameter, against IQ4_XS at 16.21 GB, Q5_K_M at 22.18, Q6_K at 25.84 and Q8_0 at 30.69 in
+[the same repository](https://huggingface.co/KRAFTON/Raon-1-mini-gguf), beside a 0.73 GB DFlash2 draft model for speculative
+decoding that is a second download and is not priced. That file's own GGUF header, read today: `general.architecture` **raon1**,
+`block_count` 25, `attention.head_count` 40, `head_count_kv` **1 on layers 3, 7, 11, 15, 19, 23 and 24 and 0 on the other 18**,
+`attention.kv_lora_rank` 512, `rope.dimension_count` 64, `attention.key_length` 576, `context_length` 262144, which
+[config.json](https://huggingface.co/KRAFTON/Raon-1-mini/raw/main/config.json) agrees with at `max_position_embeddings` and at
+`rda_config.mla_layers` [4, 8, 12, 16, 20, 24, 25] one-indexed. So 7 latent-attention layers cache 1,152 bytes a token and 18
+Raon Delta Attention layers hold a state of a fixed size: **8,064 bytes a token, 0.066 GB per 8k**, and the whole 256k window
+costs about 2.11 GB, which is the **2.0 GiB** KRAFTON's own memory table states. 19.69 GB of weights and 2.11 GB of cache is
+21.8 GB, so a 24 GB card holds this model at the longest context it takes.
+
+**The runtime answer is the other way round from the card.** KRAFTON's GGUF card, last changed 2026-11-27, says to build from the
+company's own `raon-1-mini` branch and that upstream support is pending. Master has it:
+[llama-arch.cpp](https://raw.githubusercontent.com/ggml-org/llama.cpp/master/src/llama-arch.cpp) maps `LLM_ARCH_RAON1_MINI` to
+the string **raon1**, which is what this file declares, `llama-model.cpp` returns `llama_model_raon1_mini`, and
+[src/models/raon1-mini.cpp](https://raw.githubusercontent.com/ggml-org/llama.cpp/master/src/models/raon1-mini.cpp) builds the
+graph, all read today. **The nano is not there.** The `raon-1-nano-q4` row prices a file whose header says `raon1nano`, master's
+architecture table has no such name, and KRAFTON's nano GGUF card says those files were converted with the company's
+`raon-1-nano` branch. That is the ruling that keeps GigaChat4-37B-A4B and Solar-Open2-250B out of the data, and it is a backlog
+line in LOG.md now rather than a quiet difference between two rows of the same family.
+
+**Two names the feeds carry that this watch never wrote down, and both beat the queue.**
+[openbmb/MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B) (2026-11-18, Apache 2.0, 252 likes) is the
+successor to the MiniCPM5 2B row here, **15,002,556,640 parameters** in bfloat16, and openbmb publishes
+[its own GGUFs](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF): `Q4_K_M` **9,115,883,936 bytes**, 4.86 bits a parameter,
+with Q8_0 at 15.97 GB and BF16 at 30.03 GB. `minicpm5_moe` is on llama.cpp master, and the cache needs no GGUF read:
+[config.json](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B/raw/main/config.json) is 28 layers, `num_key_value_heads` 2 by a
+128-wide head and no window of any kind, so every layer grows, 1,024 bytes a layer and **28,672 bytes a token, 0.235 GB per 8k**,
+with `max_position_embeddings` **524,288**. Open: the active-parameter count off the card, whether the GGUF states the same
+window, and the price. **The best-sourced candidate on this list.**
+[Aleph-Alpha/Bienenelfe-1.1](https://huggingface.co/Aleph-Alpha/Bienenelfe-1.1) (2026-11-20, Apache 2.0, 165 likes) is
+**75,112,665,344 parameters** on a `kolibri1_1` architecture, which is the Kolibri 1 family this watch has had waiting since
+2026-10-12, and Aleph-Alpha publishes [its own GGUFs](https://huggingface.co/Aleph-Alpha/Bienenelfe-1.1-GGUF), 86,934 downloads,
+`Q4_K_M` at 45,508,762,048 bytes. Its cache is the hard kind: `layer_types` interleaves sliding attention with four
+`indexed_attention` layers over a 16,384-slot pool at `index_topk` 2048, and `kv_source_layers` has layers reading other layers'
+keys and values, so the number of distinct caches is not the number of layers. Readable, but a run of its own.
+
+**The rest of the feeds is names already ruled on or not a model.** `soketlabs/EKA-1` (26.3B, Apache 2.0) ships `custom_code` and
+no GGUF anywhere; `allenai/DR-Tulu2-4B` (4.54B, Apache 2.0) is a deep-research post-training with a bartowski GGUF and a
+predecessor this site does not price; `Akahsizrr/voltron-1.1-mini` (1.99B) is licensed "other"; `Ex0bit/Inkblot-2-mini` counts
+26,388,646,440 parameters, which is the Inkling 2 Mini row's own total, so it is that model under a second name;
+`inclusionAI/Qwen3.8-27B-UBTree` is 1.84B of adapter rather than a model; and `joebos/Second-1.1` arrived today at 0.8B, 2B and 4B
+from a publisher with no downloads yet. Beside those, Flint 1.1 abliterations, Ergo re-quantisations, Inkling 2 Mini
+derivatives, MLX re-uploads and Qwen3.8-27B finetunes. KLM-1.6-Chat, RightNow-Mini, Xing4.1-Preview and LuceLoop-26B-Fast hold
+their 2026-12-02 rulings.
+
+Searched: the queries this file lists, Hugging Face's newest and trending text-generation feeds, both KRAFTON repositories with
+the card, the config and the `Q4_K_M` file's own GGUF header, the nano GGUF card and the nano file's header, llama.cpp master's
+architecture table, model loader and `src/models` tree, OpenRouter's whole 468-model list and the GLM-4.7-Flash endpoint table,
+DeepInfra's 413 models, Vercel AI Gateway's 529, Artificial Analysis under three Raon slugs, the openbmb and Aleph-Alpha
+repositories with their configs and GGUF file lists, and a GGUF search for each new name.
 
 ### 2026-12-02 · Flint 1.1 is a row the day it came out, and Solar-Open2-250B is out on its runtime
 

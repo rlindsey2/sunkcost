@@ -7832,6 +7832,10 @@ const RETIRED_PAGES: [from: string, to: string][] = [
   // 24B-A2B's 15.20, so the nearest model of another family to the Liquid row is Apriel
   // rather than the Qwen3 14B it had been paired with.
   ['/compare/qwen3-14b-q4-vs-lfm2-5-24b-a2b-q4/', '/models/qwen3-14b-q4/'],
+  // 2026-12-03: Raon-1 mini needs 19.95 GB at 32k, between Devstral Small 2 24B's 19.70 and
+  // GLM-4.7-Flash's 20.08, so it is the nearest model of another family to each of them and
+  // the page that paired those two directly has come down.
+  ['/compare/glm-4-7-flash-q4-vs-devstral-small-2-24b-q4/', '/models/glm-4.7-flash-q4/'],
 ];
 const redirectLines = ([from, to]: [string, string]) => `${from.replace(/\/$/, '')} ${to} 301\n${from} ${to} 301`;
 const redirectsTxt = `${[...PARENT_REDIRECTS, ...RETIRED_PAGES].map(redirectLines).join('\n')}\n`;

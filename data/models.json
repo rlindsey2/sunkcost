@@ -5227,5 +5227,68 @@
       "https://artificialanalysis.ai/models/trinity-large-thinking"
     ],
     "TODO": "Capability ratings needed. Parameters are the 398,635,286,016 the repository's safetensors index counts, which the card and Artificial Analysis round to 398B and 399B; the 13B active is the card's own approximate figure for a 4-of-256 route with one shared expert and six leading dense layers, and the four-bit file states expert_count 256, expert_used_count 4 and expert_shared_count 1 rather than an active total. Weights are arcee-ai's own Trinity-Large-Thinking-Q4_K_M, 241,848,238,432 bytes over seven shards, 4.85 bits a parameter against that count, read 2026-12-01; the repository publishes 27 other quantisations from IQ1_S at 81.22 GB to Q8_0 at 423.68 GB. The cache geometry is the first shard's own GGUF metadata, read the same day: general.architecture afmoe, block_count 60, attention.head_count 48 and head_count_kv 8, key_length and value_length 128, embedding_length 3072, context_length 262144, attention.sliding_window 4096 and no sliding-window pattern key, so the split comes from llama.cpp itself, whose afmoe loader sets a four-layer pattern of three windowed to one full (src/models/afmoe.cpp, load_swa_pattern(ml, 4)); config.json lists the same split layer by layer in layer_types, 15 full_attention and 45 sliding_attention. The publisher's card says llama.cpp supports it from release b7061. Artificial Analysis lists the model unscored at 399B, 13B active and a 512k window."
+  },
+  {
+    "id": "raon-1-mini-q4",
+    "display_name": "Raon-1 mini",
+    "family": "Raon",
+    "generation": "current",
+    "params_b": 28.78,
+    "active_params_b": 4.3,
+    "quantisation": "Q4_K_M",
+    "weights_gb": 19.69,
+    "kv_cache_gb_per_8k": 0.066,
+    "architecture": {
+      "n_layers": 25,
+      "n_kv_heads": null,
+      "head_dim": null,
+      "kv_lora_rank": 512,
+      "qk_rope_head_dim": 64,
+      "full_attention_layers": 7,
+      "sliding_window_layers": 0,
+      "note": "Twenty-five layers, and only seven of them cache the conversation. The other 18 are Raon Delta Attention, which holds a state of a fixed size however long the context runs. Each of the seven latent-attention layers keeps one 512-wide compressed vector plus 64 key channels its heads share, 1,152 bytes a token at 16 bits, so 8,064 bytes a token across the seven. That is 0.066 GB per 8k, 0.26 GB at 32k, and the whole 256k window costs about 2.11 GB, which is the 2.0 GiB KRAFTON's own memory table states. Against 19.69 GB of weights, the longest context this model takes costs a tenth of the download."
+    },
+    "vision": null,
+    "capabilities": {
+      "summarisation": "unknown",
+      "translation": "unknown",
+      "everyday_coding": "unknown",
+      "complex_reasoning": "unknown",
+      "agentic": "unknown"
+    },
+    "capability_note": "Not yet rated: released after our last ratings pass. KRAFTON AI's larger Raon, and trained from scratch rather than cut down from a bigger model the way Raon-1 nano was: 28.8B parameters with 4.3B of them active a token, from 6 of 128 routed experts plus one shared. Korean comes first, with English, Japanese, Chinese, Spanish, French and Thai after it, and it calls tools for agent work. Thinking is on by default, and the file carries six effort levels from none to max, chosen per request, so the same weights can answer a quick question cheaply or work at a problem for a long time. KRAFTON's own table puts it at 96.7 on AIME 2026, 87.1 on HMMT Feb 2026, 86.0 on GPQA Diamond, 64.9 on MultiChallenge and 55.9 on BrowseComp Plus, which are the publisher's figures and not an independent measurement. The memory is where it is unusual: 18 of its 25 layers never cache a token, so the full 256k window costs about 2.11 GB above the weights, 21.8 GB in all. KRAFTON publishes the four-bit file priced here, and llama.cpp's main branch carries the architecture it declares. A 0.73 GB draft model ships beside it for speculative decoding, which is a second download and is not priced here. Artificial Analysis has not placed it. The licence is Apache 2.0, with KRAFTON's own playground and hosted API carved out of the grant.",
+    "cloud_equivalent": {
+      "name": "GLM-4.7-Flash",
+      "input_price_per_mtok": 0.0605,
+      "output_price_per_mtok": 0.4,
+      "source": "OpenRouter, the one active endpoint: Cloudflare",
+      "source_url": "https://openrouter.ai/z-ai/glm-4.7-flash",
+      "is_exact_match": false,
+      "checked": "2026-12-03",
+      "stand_in": true,
+      "stand_in_for": "glm-4.7-flash-q4",
+      "stand_in_basis": "nearest_size",
+      "note": "Nobody rents Raon-1 mini by the token. KRAFTON serves it from a playground and a hosted API of its own, free for now and publishing no price per token, and no endpoint carries it on OpenRouter's 468 models, DeepInfra's 413 or Vercel's AI Gateway. So the rented side of every sum here is GLM-4.7-Flash, the hosted model this site prices closest to it in size: 31.22B parameters with 3B active against 28.78B with 4.3B. That is a different model from a different lab, not these weights behind an API."
+    },
+    "license": "Apache 2.0",
+    "max_context_tokens": 262144,
+    "max_context_note": "256k native",
+    "frontier_equivalent": {
+      "tier": null,
+      "score": null,
+      "score_note": null,
+      "estimated": null,
+      "basis": "Not listed on the Artificial Analysis index.",
+      "url": null,
+      "checked": "2026-12-03",
+      "index_version": "v4.3"
+    },
+    "sources": [
+      "https://huggingface.co/KRAFTON/Raon-1-mini",
+      "https://huggingface.co/KRAFTON/Raon-1-mini/raw/main/config.json",
+      "https://huggingface.co/KRAFTON/Raon-1-mini-gguf",
+      "https://openrouter.ai/z-ai/glm-4.7-flash"
+    ],
+    "TODO": "Capability ratings needed. Parameters are the card's 28.8B total and 4.3B active, and the safetensors index totals 28,783,231,202, most of it F8_E4M3; the card calls the model 30B-A4B. Weights are KRAFTON's own raon-1-mini-Q4_K_M.gguf, 19,686,485,760 bytes, 5.47 bits a parameter, read 2026-12-03, with IQ4_XS at 16.21 GB, Q5_K_M at 22.18 GB, Q6_K at 25.84 GB and Q8_0 at 30.69 GB beside it, plus a 0.73 GB DFlash2 draft model. The cache geometry is that file's own GGUF metadata, read the same day: general.architecture raon1, block_count 25, attention.head_count 40, attention.head_count_kv 1 on layers 3, 7, 11, 15, 19, 23 and 24 and 0 on the other 18, attention.kv_lora_rank 512, rope.dimension_count 64, attention.key_length 576 and context_length 262144, which config.json agrees with at max_position_embeddings and at rda_config.mla_layers [4, 8, 12, 16, 20, 24, 25] one-indexed. llama.cpp master registers that architecture as raon1 in src/llama-arch.cpp and builds it in src/models/raon1-mini.cpp, both read 2026-12-03; KRAFTON's GGUF card, last changed 2026-11-27, still says to build from the company's fork. Artificial Analysis 404s on raon-1-mini, raon-1-mini-reasoning and raon-1."
   }
 ]

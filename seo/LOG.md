@@ -59,12 +59,28 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       2026-11-29, Hermes-4.3-36B on 2026-11-30, Trinity-Large-Thinking on 2026-12-01, and **Solar-Open2-250B is out** on
       2026-12-02, the one ruling GigaChat4 already holds: the community GGUFs declare `solar-open2`, master's table has no
       solar architecture of any version, and the quantiser ships a 951-line patch to build by hand, as does the MLX build.
-      Re-read it the week the architecture lands on master, because the weights fit and the cache is cheap. **Raon-1-mini is the
-      one to read next**, queued from 2026-11-25 and wanting an active-parameter count and a price. Behind it,
+      Re-read it the week the architecture lands on master, because the weights fit and the cache is cheap. Raon-1-mini went in
+      on 2026-12-03, and **openbmb/MiniCPM5-15B-A2.5B is the one to read next**: the successor to the MiniCPM5 2B row here,
+      15,002,556,640 parameters with the publisher's own `Q4_K_M` at 9,115,883,936 bytes, `minicpm5_moe` on llama.cpp master,
+      and a cache its config gives without a GGUF read at 28 layers that all grow, 0.235 GB per 8k. It wants an
+      active-parameter count, the window the GGUF carries against the config's 524,288, and a price. Behind it
+      **Aleph-Alpha/Bienenelfe-1.1** (2026-11-20, 75,112,665,344 parameters, its own GGUFs at 45.51 GB for `Q4_K_M`) is the
+      `kolibri1_1` architecture the Kolibri 1 entries have been waiting on since 2026-10-12, and its cache is the hard kind:
+      four `indexed_attention` layers over a 16,384-slot pool at `index_topk` 2048, and a `kv_source_layers` list of layers
+      reading other layers' keys and values, so the count of distinct caches is not the count of layers. A run of its own. Then
       **Lucebox/LuceLoop-26B-Fast-GGUF** (2026-11-23, 33,965 downloads) is an `inkling2_loop` build of 26,070,385,152
       parameters in 15.03 GB of files, close to but not the same as the Inkling 2 Mini row's 26.39B at 17.63 GB, so a read of
       its card decides whether it is an alias of those weights or a row. **Xing4.1-Preview** is new to the
       watch on 2026-11-30 and wants re-reading the week a GGUF of it appears: 286.5B, which four-bit would fit here.
+
+- [ ] **The Raon-1 nano row prices a file a stock llama.cpp cannot load, and nothing on its page says so.** That file's
+      header declares `raon1nano`, master's architecture table has no such name (read 2026-12-03), and KRAFTON's own nano GGUF
+      card says the files were converted with the company's `raon-1-nano` branch. The same fact is the whole reason
+      GigaChat4-37B-A4B and Solar-Open2-250B are out of the data, so one row is being held to a weaker standard than the
+      candidates this site rejects, and a reader who downloads the 2.08 GB priced here and runs a current build gets
+      `unknown model architecture`. Raon-1 mini, added the same day, is the other way round: master carries `raon1`. Either the
+      nano row's note says what it needs, or the row comes out with a 301. Nothing in the data holds a runtime claim either way,
+      which is the same unheld-field shape as the licence item below.
 
 - [ ] **Two rows give their licence as "other (see repo)", which is the one field on a model page that answers a
       question of law.** Devstral 2 123B and MiniMax M2.7 print that string in their own specifics and in every
@@ -170,13 +186,25 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       and the byte count is nowhere. That is why the Spark-X2.6 4B figure stood for eleven days: re-checking it
       meant re-reading every repository. A `weights_bytes` and the file's own URL beside it would make a figure
       re-checkable in one request and let `validate-data.ts` hold the rounded GB against the bytes. It would also
-      make a plausibility check possible: every four-bit row here is 4.34 to 5.37 bits a parameter except Nemotron
+      make a plausibility check possible: every four-bit row here is 4.34 to 5.47 bits a parameter except Nemotron
       3.5 Lightning at 6.45, which is bartowski's real Q4_K_M, where the two XHToken files that were wrong came
       to 6.89 and 8.29. 67 rows to fill, so several runs; the field and the guard are one change. It would hold the
       quantisation label with them: relabelling the row added 2026-11-29 from `Q4_K_M` to `Q8_0`, where its 8.79 GB
       over 14.43B parameters is 4.87 bits a parameter and an eight-bit file is twice that, passed every check here.
 
 ## Runs
+
+### 2026-12-03 — Raon-1 mini is priced here, and 18 of its 25 layers never cache a token
+`raon-1-mini-q4` is in `data/models.json`: KRAFTON's 30B-A4B mixture of experts, Apache 2.0, 28.78B parameters with 4.3B active a token, 19.69 GB at the publisher's own `Q4_K_M`
+(19,686,485,760 bytes, 5.47 bits a parameter). The 2026-11-25 watch left three fields open and all three closed today: 4.3B active off the card's own specification table; Apache 2.0 over the
+weights and the configuration with KRAFTON's training data, undistributed software and its own playground and hosted API carved out; and no price anywhere, since nothing on OpenRouter's 468
+models, DeepInfra's 413 or Vercel's 529 serves it, so the row stands in on GLM-4.7-Flash at nearest size, re-read today and unmoved at $0.0605 and $0.40. The page's point is the cache against
+the download: the `Q4_K_M` file's own GGUF header, read today, is `raon1`, `block_count` 25, `head_count_kv` 1 on seven layers and 0 on the other 18, `kv_lora_rank` 512 and
+`rope.dimension_count` 64, so seven latent-attention layers cache 1,152 bytes a token and 18 Raon Delta Attention layers hold a fixed state: 8,064 bytes a token, 0.066 GB per 8k, and the whole
+256k window costs 2.11 GB, the 2.0 GiB KRAFTON's own memory table states. 21.8 GB in all, so a 24 GB card holds it at its longest context. Straight to main. Verified: 487 tests, typecheck,
+validate and the whole build with build:functions clean, 394 pages every guard passing, 2 added and 1 retired with a 301 (GLM-4.7-Flash against Devstral Small 2 24B, which this row now sits
+between at 19.95 GB at 32k), both read rendered; of 16 mutations 12 applied, 5 caught and the control clean, all 7 misses backlog lines already. Watch done: master carries `raon1` where
+KRAFTON's own card still says to build its fork, and master has no `raon1nano`, which the nano row prices, a new backlog line. Two oldest entries archived. Next: MiniCPM5-15B-A2.5B.
 
 ### 2026-12-02 — Flint 1.1 is priced here the day it shipped, and its whole 256k window costs a third of its weights
 `flint-v1.1-40b-a2.5b-q4` is in `data/models.json`: Recursive's second Flint release, Apache 2.0, 39.79B parameters with about 2.5B active a token, 23.39 GB at
@@ -268,29 +296,3 @@ pages every guard passing and none added or dropped, Raon-1 nano's cache row rea
 misses among them (Raon-1 nano's widths of 2026-11-13, Mellum's 2,048 bytes doubled of 2026-11-21) and a geometry moved under a note with its cache field
 moved along, the shape that keeps the existing check quiet. Watch done, nothing addable: DeepSeek V4.1-Flash succeeds a row here, GGUFs up since September,
 365.71 GB at two bits inside the 384 GB machine by 18, blocked on a compression ratio a layer group. Next: Ternary Bonsai 2.5 27B.
-
-### 2026-11-25 — LingSante-3.1-air-VL is priced here, and the 256k on its card is a flag the file does not carry
-`lingsante-3.1-air-vl-q4` is in `data/models.json`: Ant Group's healthcare team's multimodal mixture of experts, built on Ling 3.0 flash VL, MIT, 124B total and 5.5B active, text
-and images. The watch left one field open, its layer geometry, and it was read off the first `Q4_K_M` shard's own GGUF metadata rather than inferred: `head_count_kv` is 1 on layers
-5, 11, 17, 23, 29, 35 and 41 and 0 on the other 35, `kv_lora_rank` 512 and `rope.dimension_count` 64, so 7 layers cache 1,152 bytes a token and 8,064 across the model, 0.066 GB per
-8k, Ling 3.2 air's figure to the byte. The page's point is the window: the card says 256k, and its own launch command reaches that by overriding the config with YaRN at a factor of
-two over the 131,072 `config.json` and the GGUF both count, so the ceiling is 128k and the note says why. 79 GB of weights (78,661,520,576 bytes over two shards, 5.04 bits a
-parameter, stock llama.cpp b12600) carry 1.1 GB of cache at that full window. Nobody rents it among OpenRouter's 470, so the price stands in on Ling 3.0 Flash VL at $0.06 and
-$0.18; two 404s at Artificial Analysis, so the score is null. Straight to main. Verified: 484 tests, typecheck and validate clean, the whole build with build:functions, 381 pages
-every guard passing, 4 added and 1 retired with a 301 (Ling 3.0 flash against Ling 3.2 air, which this row now sits between at 78.92 GB), the model page and the family head-to-head
-read rendered; 16 mutations, 8 caught and the control clean. All 8 misses are open items or named in earlier entries, among them the ceiling guard's blind spot of 2026-11-17,
-reachable here because this is the first row whose note truthfully calls its figure the native window. Watch done; Ternary Bonsai 2.5 27B and Raon-1-mini are both read up and
-near-addable. Next: the note-figure guard.
-
-### 2026-11-24 — Ling 3.2 air is priced here, and its cache is Ling 3.0 flash's field for field
-`ling-3.2-air-q4` is in `data/models.json`: inclusionAI's hybrid-linear mixture of experts, MIT, 124B total and 5.5B active, 256k of context, text, images and video. It
-needed no new cache arithmetic: its geometry is Ling 3.0 flash's exactly, 42 layers in groups of six, 35 linear-attention to 7 gated latent, `kv_lora_rank` 512 and
-`qk_rope_head_dim` 64, so a token costs 1,152 bytes in each caching layer and 8,064 across the model, 0.066 GB per 8k. The page's point: 80.39 GB of weights, bartowski's
-three `Q4_K_M` shards (80,394,184,320 bytes, 5.03 bits a parameter) off stock llama.cpp b12600, against 2.1 GB of cache at the full 256k window, so the long window costs
-nothing in machine where on most models this size it costs more than the download; the projector is 874,635,264 bytes. Nobody rents it, no endpoint among OpenRouter's 469
-models, so the price stands in on Ling 3.0 Flash VL at $0.06 and $0.18, the model the card says it shares its architecture with. Artificial Analysis scores it 23 on
-**v5.0.2**, not the v5.0.1 of three weeks ago, so the score is null and the basis says which; the test that held that sentence widened off the literal. Straight to main.
-Verified: 484 tests with 1 widened, typecheck, validate and the whole build with build:functions clean, 378 pages every guard passing, 5 added and 2 retired with a 301 each
-(GLM-4.5-Air's two Mistral neighbours, displaced at 80.65 GB), the model page and the family head-to-head read rendered; 18 mutations, 10 caught and the control clean, six
-of the 7 misses backlog lines already (`n_layers` raised, `params_b`, `active_params_b`, two note figures, `vision` nulled) and the last a stand-in's own price, which
-nothing here holds. Watch done; LingSante-3.1-air-VL's figures recorded. Two oldest entries archived. Next: the note-figure guard.
