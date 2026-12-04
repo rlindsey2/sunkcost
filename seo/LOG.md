@@ -60,12 +60,14 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       2026-12-02, the one ruling GigaChat4 already holds: the community GGUFs declare `solar-open2`, master's table has no
       solar architecture of any version, and the quantiser ships a 951-line patch to build by hand, as does the MLX build.
       Re-read it the week the architecture lands on master, because the weights fit and the cache is cheap. Raon-1-mini went in
-      on 2026-12-03, and **openbmb/MiniCPM5-15B-A2.5B is the one to read next**: the successor to the MiniCPM5 2B row here,
-      15,002,556,640 parameters with the publisher's own `Q4_K_M` at 9,115,883,936 bytes, `minicpm5_moe` on llama.cpp master,
-      and a cache its config gives without a GGUF read at 28 layers that all grow, 0.235 GB per 8k. It wants an
-      active-parameter count, the window the GGUF carries against the config's 524,288, and a price. Behind it
+      on 2026-12-03 and MiniCPM5-15B-A2.5B on 2026-12-04, and **Qwen/Qwen4-35B-A3B is the one to read next**: out 2026-12-03 with
+      3,981 likes in a day, Apache 2.0, 56,823,261,843 parameters against a name that says 35B, ggml-org's `Q4_K_M` at
+      32,897,838,496 bytes, and `qwen4exp` already on llama.cpp master. Its two hard parts are in the watch entry: an indexer at
+      `top_k` 2048 on the 10 full-attention layers of 40, so the cache is two kinds at once, and a vision tower with an `mmproj`
+      of its own, so the row wants the `vision` field and a projector figure. Behind it
       **Aleph-Alpha/Bienenelfe-1.1** (2026-11-20, 75,112,665,344 parameters, its own GGUFs at 45.51 GB for `Q4_K_M`) is the
-      `kolibri1_1` architecture the Kolibri 1 entries have been waiting on since 2026-10-12, and its cache is the hard kind:
+      `kolibri1_1` architecture the Kolibri 1 entries have been waiting on since 2026-10-12, and **master carries `kolibri1` now**
+      (read 2026-12-04), which is the first half of that wait; its cache is still the hard kind:
       four `indexed_attention` layers over a 16,384-slot pool at `index_topk` 2048, and a `kv_source_layers` list of layers
       reading other layers' keys and values, so the count of distinct caches is not the count of layers. A run of its own. Then
       **Lucebox/LuceLoop-26B-Fast-GGUF** (2026-11-23, 33,965 downloads) is an `inkling2_loop` build of 26,070,385,152
@@ -146,7 +148,9 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       "has not been placed on it" and the table cell "not placed", over 109 pages. The sentence cannot carry the whole
       basis without bloating every one of them, so the fix is a shorter form of it, in `build-pages.ts`. Counted 2026-11-25
       off the built pages: 28 print that lede and 8 of them name a row the index has placed on a later version, 5 of the 8
-      Ling 3.2 air's, whose new family neighbour added one more.
+      Ling 3.2 air's, whose new family neighbour added one more. Recounted 2026-12-04 with MiniCPM5 15B-A2.5B in, which is
+      scored 11 on v5.0.2: **39 pages print that lede and 12 of them name one of the five rows the index has placed on a later
+      version**, so eleven runs of new rows have grown both halves and nothing has shrunk them.
 
 - [ ] Sixteen measurements carry the source's own figure at 32k in their `notes` and nothing reads it.
       Each row in `data/throughput.json` is quoted at one window, usually empty or 4k, and this site
@@ -169,6 +173,27 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       or "0.98 GB at 32k" is prose. Mutation walked through both on the row added 2026-12-02, which is the shape most
       notes here use, and the per-8k one is a straight restatement of `kv_cache_gb_per_8k`. Both are one more regex
       beside the window one, against `kvCacheGb()` at the length the words name.
+
+- [ ] **`noteFigureFault()` reads `architecture.note` and nothing else, and the longer note beside it is the page's
+      first paragraph.** `capability_note` opens every model page, and on the row added 2026-12-04 it states the cache
+      at 32k, the token at which the cache passes the weights, the cost of the full window and the footprint at it;
+      mutation moved two of those — 318,000 tokens to 118,000, and 0.94 GB of cache to 1.94 — and validate, 487 tests
+      and the whole build stayed clean, because the guard was pointed at the shorter note. 30 of the 89 rows state a
+      figure in gigabytes or bytes in `capability_note`. The crossover is the one new shape in it, the weights divided
+      by what a token costs across the model; the rest are the window and footprint forms the architecture-note
+      regexes already read, so the fix is to run the same figures over both fields. **One figure outside either note goes with it**: `frontier_equivalent.basis` is printed
+      under the score on every scored row's page and in full on an unscored one, and on a row the index has placed on a
+      later version it is the only place the score appears. Raising this row's "scores it 11" to 31 passed everything,
+      so the number a reader sees for a model's intelligence is held by nothing where `score` is null.
+
+- [ ] **Two fields decide what a model page claims about a model and neither is held.** `vision` says whether the
+      row reads images: setting the text-only row added 2026-12-04 to `reads_images: true` with a `projector_TODO`
+      passed validate, 487 tests and the build, and the page then says it reads images and that a projector loads on
+      top of every figure, for a model Artificial Analysis and the card both list as text only. `generation` says
+      whether a model is superseded: setting the same row to `legacy` passed too, so a current row can print as last
+      generation wherever the pages read that flag. Neither has a source to check it against the way a byte count
+      does, so what holds them is a cross-read — the card's own modality line for one, a named superseding row in the
+      data for the other, which is the same thing the Bonsai 2 item above needs from the other direction.
 
 - [ ] **Three figures mutation walked through that the note-figure guard does not reach.** It reads cache widths
       and gigabytes; a count of layers written in words is still prose. `full_attention_layers` plus
@@ -193,6 +218,19 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       over 14.43B parameters is 4.87 bits a parameter and an eight-bit file is twice that, passed every check here.
 
 ## Runs
+
+### 2026-12-04 — MiniCPM5 15B-A2.5B is priced here, and its own 512k window costs more than its weights
+`minicpm5-15b-a2.5b-q4` is in `data/models.json`: openbmb's on-device mixture of experts, Apache 2.0, 15.00B parameters with 2.5B active a token from 16 of 160 routed experts plus one
+shared, 9.12 GB at the publisher's own `Q4_K_M` (9,115,883,936 bytes, 4.86 bits a parameter against the 15,002,556,640 the safetensors index counts). All three fields the 2026-12-03 watch
+left open closed today: 2.5B active off the card's own Model Information table, where Artificial Analysis says 2.8B and the row says so; the window, which the GGUF counts at 524,288 like
+the config and openbmb's own vLLM and SGLang commands, so 512k with nothing to qualify; and no price, since nothing on OpenRouter's 474 models, DeepInfra's 415 or Vercel's 530 serves it
+and the one provider Artificial Analysis records is openbmb's own platform at nothing per million. So the row stands in on Qwen3.5 9B at nearest size, re-read today and unmoved at $0.0425
+and $0.0625. The page's point is the window against the download: the file's own GGUF header, read today, is `minicpm5_moe`, `block_count` 28, `head_count_kv` 2 by a 128-wide head and no
+sliding-window key at all, so every layer grows at 1,024 bytes a token, 28,672 across the model, 0.235 GB per 8k. That is 0.94 GB at 32k, which a 12 GB card holds beside the weights, and
+15.03 GB at the full 512k window, which the weights are passed at about 318,000 tokens. Straight to main. Verified: 487 tests, typecheck, validate and the whole build with build:functions
+clean, 396 pages every guard passing, 3 added and 1 retired with a 301 (Granite 4.2 8B against Qwen3 8B, which this row now sits between at 10.06 GB at 32k), the model page and a
+head-to-head read rendered; of 24 mutations 15 caught and the control clean, 5 of the 9 misses backlog lines already and 4 new on two new lines. Watch done: Qwen4-35B-A3B came out
+yesterday with 3,981 likes, `qwen4exp` already on master, and it is the next run. Next: Qwen4-35B-A3B.
 
 ### 2026-12-03 — Raon-1 mini is priced here, and 18 of its 25 layers never cache a token
 `raon-1-mini-q4` is in `data/models.json`: KRAFTON's 30B-A4B mixture of experts, Apache 2.0, 28.78B parameters with 4.3B active a token, 19.69 GB at the publisher's own `Q4_K_M`
@@ -257,42 +295,3 @@ three rows that borrow it. Straight to main. Verified: 487 tests, typecheck and 
 retired with a 301 (Qwen3 14B against LFM2.5 24B-A2B, 0.03 GB from Apriel now), both read rendered; 19 mutations, 14 caught and the control clean, three of the 5 misses
 backlog lines already and two new, a wrong licence name and a wrong quantisation label, both on it now. The reprice moved the only pair of machines whose pay-back printed
 equal, so that test holds the branch against a machine beside a copy of itself instead. Watch done, nothing new addable. Next: Hermes-4.3-36B, in the watch of 2026-11-28.
-
-### 2026-11-28 — EXAONE 4.5 33B is priced here, and its own GGUF card understates the window the file carries
-`exaone-4.5-33b-q4` is in `data/models.json`: LG AI Research's first open-weight vision language model, dense 33B with a 1.29B vision encoder, 256k of context, 20.05 GB at
-LG's own `Q4_K_M` (20,047,839,424 bytes, 4.85 bits a parameter, stock llama.cpp from b9453) with a 2.58 GB projector beside it. It came from the family-by-family pass the top
-backlog item asks for rather than from this week's feed: 82 rows here and not one EXAONE. The cache is the file's own GGUF metadata rather than the config alone: `block_count`
-65 with `nextn_predict_layers` 1, so llama.cpp runs 64 layers, 16 of them caching the whole context at 4,096 bytes a token and 48 stopping at a 4,096-token window, which is
-1.342 GB per 8k and 17.99 GB at the full 256k against 20.05 GB of weights. The page's point is that window: LG's GGUF card prints it as 128, where `config.json`, the base
-model's card and the file itself all say 4,096, and the row says so. Nobody rents it, no EXAONE among OpenRouter's 476 models, so the price stands in on Gemma 4 31B it at
-$0.10 and $0.34, re-read today and unchanged; Artificial Analysis lists the model with no score, so the score is null and the basis says which. The licence is research and
-education only, with commercial use prohibited. Straight to main. Verified: 487 tests, typecheck and validate clean, the whole build including build:functions, 386 pages
-every guard passing, 3 added and 1 retired with a 301 (Qwen3.6 35B-A3B against Gemma 4 31B it, displaced at 23.00 GB), the model page and both head-to-heads read rendered;
-12 mutations of the row, 10 caught and the control clean, the misses `params_b` and `active_params_b`, both backlog lines already. Watch done: GigaChat4-37B-A4B is out, its
-llama.cpp support an open draft pull request with no `gigachat4` on master. Next: Apriel-1.6-15b-Thinker, read up in the watch today.
-
-### 2026-11-27 — Ternary Bonsai 2.5 27B is priced here, and it rents at the price of the release before it
-`ternary-bonsai-2.5-27b-q2` is in `data/models.json`: PrismML's agentic release of the ternary Qwen3.8-27B line, Apache 2.0, 27.36B at 1.76 bits a weight, packed for this row
-into llama.cpp's own two-bit type. The watch's open question is settled and the answer is no: the README says stock llama.cpp rejects `PQ2_0` and `PTQ1_0` as unknown types, so
-the row prices `Q2_0`, 7,673,194,848 bytes, 2.28 bits against the 26,895,998,464 parameters the file holds, which stock loads from release b11556 and older builds load silently
-and run as nonsense. The cache geometry is the file's own GGUF metadata rather than the base model's config: 64 blocks, a full-attention layer every fourth one, four key-value
-heads 256 wide, so 16 layers at 4,096 bytes a token and 0.537 GB per 8k, the Bonsai 2 row's figure to the byte. Nobody rents it among OpenRouter's 477, so the price is the
-release before it at $0.075 and $0.50, on a new `predecessor` stand-in basis: the two rows then print one price, and the head-to-head between them says pay-back is the same
-either way rather than reading the gap between two hosted models as a verdict on these two. Both Bonsai rows move to the 27.36B their cards state, 0.42B under the base
-checkpoint's index, which is the multi-token-prediction head neither build ships and the same reading the Arete-27B row already carries. Straight to main. Verified: 487 tests
-with 2 added, typecheck and validate clean with the new basis refused both ways by hand, the whole build including build:functions, 384 pages with every guard passing, 3 added
-and none retired, the model page and both head-to-heads read rendered. Watch done: GigaChat4-37B-A4B is the candidate named next, GigaChat4-708B is out at 429.44 GB.
-Next: Bonsai 2 to `legacy`, which needs more than the flag — the backlog item above says what.
-
-### 2026-11-26 — The arithmetic a reader checks these figures against is prose, and now it is read back
-The backlog's note-figure item is done. Each `architecture.note` is printed whole in the KV cache row of its model page, so the working a reader checks this
-site against was the one thing here nothing held: 16 notes say what a token costs, 8 what a window costs in gigabytes, 3 what the weights come to, all right
-on the day they were written and none read back. `noteFigureFault()` holds each against the field it is about — a window against `kvCacheGb()` at that
-window, a weights figure against `weights_gb`, a width against the few the geometry has: a growing layer's, a windowed layer's, the sum across the growing
-layers, or the one whole-model figure a row states. Each at the rounding it was written at, so "about 39 GB" beside 38.745 passes and 42 does not. The reader
-is widened with it, since a width is written three ways and only "1,152 bytes a layer" was matched. Straight to main; no visitor-facing text changed, since
-the guard refuses data rather than writing words. Verified: 485 tests with 1 added, typecheck and validate clean, the whole build with build:functions, 381
-pages every guard passing and none added or dropped, Raon-1 nano's cache row read rendered; 22 mutations, 22 caught, control clean — mutation's own two
-misses among them (Raon-1 nano's widths of 2026-11-13, Mellum's 2,048 bytes doubled of 2026-11-21) and a geometry moved under a note with its cache field
-moved along, the shape that keeps the existing check quiet. Watch done, nothing addable: DeepSeek V4.1-Flash succeeds a row here, GGUFs up since September,
-365.71 GB at two bits inside the 384 GB machine by 18, blocked on a compression ratio a layer group. Next: Ternary Bonsai 2.5 27B.

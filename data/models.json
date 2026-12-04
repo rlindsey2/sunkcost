@@ -5290,5 +5290,65 @@
       "https://openrouter.ai/z-ai/glm-4.7-flash"
     ],
     "TODO": "Capability ratings needed. Parameters are the card's 28.8B total and 4.3B active, and the safetensors index totals 28,783,231,202, most of it F8_E4M3; the card calls the model 30B-A4B. Weights are KRAFTON's own raon-1-mini-Q4_K_M.gguf, 19,686,485,760 bytes, 5.47 bits a parameter, read 2026-12-03, with IQ4_XS at 16.21 GB, Q5_K_M at 22.18 GB, Q6_K at 25.84 GB and Q8_0 at 30.69 GB beside it, plus a 0.73 GB DFlash2 draft model. The cache geometry is that file's own GGUF metadata, read the same day: general.architecture raon1, block_count 25, attention.head_count 40, attention.head_count_kv 1 on layers 3, 7, 11, 15, 19, 23 and 24 and 0 on the other 18, attention.kv_lora_rank 512, rope.dimension_count 64, attention.key_length 576 and context_length 262144, which config.json agrees with at max_position_embeddings and at rda_config.mla_layers [4, 8, 12, 16, 20, 24, 25] one-indexed. llama.cpp master registers that architecture as raon1 in src/llama-arch.cpp and builds it in src/models/raon1-mini.cpp, both read 2026-12-03; KRAFTON's GGUF card, last changed 2026-11-27, still says to build from the company's fork. Artificial Analysis 404s on raon-1-mini, raon-1-mini-reasoning and raon-1."
+  },
+  {
+    "id": "minicpm5-15b-a2.5b-q4",
+    "display_name": "MiniCPM5 15B-A2.5B",
+    "family": "MiniCPM",
+    "generation": "current",
+    "params_b": 15.0,
+    "active_params_b": 2.5,
+    "quantisation": "Q4_K_M",
+    "weights_gb": 9.12,
+    "kv_cache_gb_per_8k": 0.235,
+    "architecture": {
+      "n_layers": 28,
+      "n_kv_heads": 2,
+      "head_dim": 128,
+      "note": "All 28 layers cache the whole context, two key-value heads by 128 wide, so a token costs 1,024 bytes a layer and 28,672 bytes across the model. There is no sliding window: neither the config nor the file priced here states one. The full 512k window costs about 15.03 GB, against 9.12 GB of weights."
+    },
+    "vision": null,
+    "capabilities": {
+      "summarisation": "unknown",
+      "translation": "unknown",
+      "everyday_coding": "unknown",
+      "complex_reasoning": "unknown",
+      "agentic": "unknown"
+    },
+    "capability_note": "Not yet rated: released after our last ratings pass. openbmb built this one for agents running on a phone or a laptop, and the shape of it shows: 15B of parameters in the file, 2.5B of them read for each token, so the memory holds a 15B model and the speed is closer to a 2.5B one. Layer 0 is a dense feed-forward block; the other 27 route each token to 16 of 160 experts plus one shared. The four-bit file is 9.12 GB, which a 12 GB card holds at 32k with the 0.94 GB of cache that window costs. What the window costs above that is the thing to watch. All 28 layers cache the whole context with no sliding window, 0.235 GB per 8k, so the cache passes the weights at about 318,000 tokens, and openbmb's own 512k ceiling costs about 15.03 GB of cache on top of them: 24.15 GB in all, which is more than any 24 GB card here hands a model and inside what a 32 GB one does. Reasoning is built in rather than a second build, and what an API bills as output tokens is time and cache on a machine of your own. openbmb reports 52 tokens a second decoding on an iPhone 18 Pro Max with no memory limit, and 30 a second at about 3 GB of memory use, which is a smaller file than the 9.12 GB priced here. On its own benchmark table it ranks first on 22 of 36 tests against the mixture-of-experts models it is set against, and it reports a gold-medal score at the 2026 Chinese Mathematical Olympiad finals. Those are the publisher's figures, self-reported. openbmb's own specification table says 2.5B of the 15B parameters run for each token, which is what the model's name says and what the speeds on this page are worked out from; Artificial Analysis's page for it says 2.8B. It is text only, in English and Chinese, and the file declares the minicpm5_moe architecture, which llama.cpp carries on master, so it loads with no patch. The licence is Apache 2.0.",
+    "cloud_equivalent": {
+      "name": "Qwen3.5 9B",
+      "input_price_per_mtok": 0.0425,
+      "output_price_per_mtok": 0.0625,
+      "source": "OpenRouter, cheapest active endpoint",
+      "source_url": "https://openrouter.ai/qwen/qwen3.5-9b",
+      "is_exact_match": false,
+      "checked": "2026-12-04",
+      "stand_in": true,
+      "stand_in_for": "qwen3.5-9b-q4",
+      "stand_in_basis": "nearest_size",
+      "note": "Nobody sells MiniCPM5 15B-A2.5B by the token. No endpoint for it among OpenRouter's 474 models, DeepInfra's 415 or Vercel AI Gateway's 530, and the one provider Artificial Analysis records is openbmb's own platform at nothing per million, which is a free tier rather than a price to pay a machine back against. It is priced as Qwen3.5 9B, the nearest in size that anybody rents: 9.65B of parameters against 15B. Qwen3 14B is nearer on the total at 14.77B, but it is dense, so its rental pays for every parameter on every token where this model reads 2.5B of the 15B, which is the same reading the Mellum2.1 row here takes at the same active size."
+    },
+    "license": "Apache 2.0",
+    "max_context_tokens": 524288,
+    "max_context_note": "512k, which config.json, the four-bit file and openbmb's own serving commands all count natively, with no position scaling applied to reach it",
+    "frontier_equivalent": {
+      "tier": null,
+      "score": null,
+      "score_note": null,
+      "estimated": null,
+      "basis": "Artificial Analysis scores it 11 on Intelligence Index v5.0.2, a later version of the index than the v4.3 the bands here are set from, so it is not placed in them.",
+      "url": "https://artificialanalysis.ai/models/minicpm5-15b-a2-5b",
+      "checked": "2026-12-04",
+      "index_version": "v4.3"
+    },
+    "sources": [
+      "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+      "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B/raw/main/config.json",
+      "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF",
+      "https://artificialanalysis.ai/models/minicpm5-15b-a2-5b",
+      "https://openrouter.ai/qwen/qwen3.5-9b"
+    ],
+    "TODO": "Capability ratings needed. Parameters are the 15,002,556,640 the repository's safetensors index counts, which openbmb's card and Artificial Analysis both round to 15B; active parameters are the card's own specification table, 2.5B from 16 of 160 routed experts plus one shared, where Artificial Analysis's page says 2.8B. Weights are openbmb's own MiniCPM5-15B-A2.5B-Q4_K_M.gguf, 9,115,883,936 bytes, 4.86 bits a parameter against that count, read 2026-12-04; the repository publishes Q8_0 at 15.97 GB and BF16 at 30.03 GB beside it, and separate repositories carry a Q3_gud and a Q4_K_M build for the llama.cpp-omni fork, a GPTQ build, an MLX 4-bit at 9.22 GB and a 0.86 GB DSpark draft model for speculative decoding, none of which this row prices. The cache geometry is that file's own GGUF metadata, read 2026-12-04: general.architecture minicpm5_moe, block_count 28, attention.head_count 32 and attention.head_count_kv 2, attention.key_length and value_length 128, embedding_length 2048, context_length 524288, expert_count 160, expert_used_count 16, expert_shared_count 1, leading_dense_block_count 1, and no sliding-window key at all. config.json agrees on every one of them, with model_type minicpm5_moe, max_position_embeddings 524288 and rope_scaling null. llama.cpp master registers the architecture as minicpm5_moe in src/llama-arch.cpp and builds it in src/models/minicpm5-moe.cpp, both read 2026-12-04; openbmb's GGUF card says to use official llama.cpp b12847 or later, with no fork. Artificial Analysis records openbmb's own API as the one provider, at $0.00 in and $0.00 out."
   }
 ]

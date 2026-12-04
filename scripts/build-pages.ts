@@ -7836,6 +7836,10 @@ const RETIRED_PAGES: [from: string, to: string][] = [
   // GLM-4.7-Flash's 20.08, so it is the nearest model of another family to each of them and
   // the page that paired those two directly has come down.
   ['/compare/glm-4-7-flash-q4-vs-devstral-small-2-24b-q4/', '/models/glm-4.7-flash-q4/'],
+  // 2026-12-04: MiniCPM5 15B-A2.5B needs 10.06 GB at 32k, between Qwen3 8B's 9.86 and
+  // Granite 4.2 8B's 10.72, so it is the nearest model of another family to each of them
+  // and the page that paired those two directly has come down.
+  ['/compare/granite-4-2-8b-q4-vs-qwen3-8b-q4/', '/models/granite-4.2-8b-q4/'],
 ];
 const redirectLines = ([from, to]: [string, string]) => `${from.replace(/\/$/, '')} ${to} 301\n${from} ${to} 301`;
 const redirectsTxt = `${[...PARENT_REDIRECTS, ...RETIRED_PAGES].map(redirectLines).join('\n')}\n`;

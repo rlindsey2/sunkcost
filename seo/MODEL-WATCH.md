@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-03
+Last checked: 2026-12-04
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,72 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-04 · MiniCPM5-15B-A2.5B is a row, and Qwen4-35B-A3B is the name that beats everything else in the queue
+
+**`minicpm5-15b-a2.5b-q4` is in `data/models.json`.** [MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B)
+(2026-11-18, Apache 2.0, 652 likes) is the candidate the 2026-12-03 watch named next, and all three of the fields it left open
+are closed today. **Active parameters**: the card's own Model Information table says **15B in total and 2.5B activated**, from
+16 of 160 routed experts plus one shared, with layer 0 a dense feed-forward block and layers 1 to 27 the mixture; the
+safetensors index totals **15,002,556,640**. Artificial Analysis's page says 2.8B, so the row carries the card's figure, says
+so and names the other. **The window**: the GGUF states the same ceiling as the config, `context_length` **524288** against
+`max_position_embeddings` 524288, and openbmb's own vLLM and SGLang commands both start at 524,288 with no position scaling, so
+the row prices 512k with nothing to qualify. **Price**: nobody sells it. No endpoint among OpenRouter's 474 models, DeepInfra's
+415 or Vercel AI Gateway's 530, and the one provider Artificial Analysis records is openbmb's own platform at **$0.00 in and
+$0.00 out**, a free tier rather than a price. So the row stands in on **Qwen3.5 9B at nearest size**, 9.65B against 15B,
+**re-read today and unmoved** at $0.0425 and $0.0625 at PrimeIntellect, cheapest of 10 endpoints, so no reprice carried. Qwen3
+14B is nearer on the total at 14.77B and is dense, which is the reading the Mellum2.1 row already takes at the same 2.5B active.
+
+**The weights, the cache and the runtime are the file's own.** The row prices **`MiniCPM5-15B-A2.5B-Q4_K_M.gguf`,
+9,115,883,936 bytes**, 4.86 bits a parameter, against Q8_0 at 15.97 GB and BF16 at 30.03 GB in
+[the same repository](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF). That file's own GGUF header, read today:
+`general.architecture` **minicpm5_moe**, `block_count` 28, `attention.head_count` 32, `head_count_kv` **2**,
+`attention.key_length` and `value_length` 128, `expert_count` 160, `expert_used_count` 16, `expert_shared_count` 1,
+`leading_dense_block_count` 1, and **no sliding-window key at all**, which
+[config.json](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B/raw/main/config.json) agrees with on every line. So all 28
+layers grow with the context at 1,024 bytes a layer, **28,672 bytes a token, 0.235 GB per 8k**: 0.94 GB at 32k against 9.12 GB
+of weights, and **15.03 GB at the full 512k window**, which the weights are passed at about 318,000 tokens. The runtime answer
+is clean for once: llama.cpp master registers `minicpm5_moe` in
+[llama-arch.cpp](https://raw.githubusercontent.com/ggml-org/llama.cpp/master/src/llama-arch.cpp) and builds it in
+[src/models/minicpm5-moe.cpp](https://raw.githubusercontent.com/ggml-org/llama.cpp/master/src/models/minicpm5-moe.cpp), both
+read today, and openbmb's own GGUF card points at official llama.cpp b12847 or later with no fork, the opposite of the Raon-1
+nano position. Apache 2.0 over the weights, and Artificial Analysis lists it text only.
+
+**[Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) is the next run, and it is the biggest release this watch has
+recorded.** Out 2026-12-03, Apache 2.0, **3,981 likes in a day**, with `ggml-org`, `unsloth` and `bartowski` all publishing
+GGUFs and the newest feed carrying dozens of derivatives. The figures already read: **56,823,261,843 parameters** in the
+safetensors index, which the name does not say, 40 layers, and
+[ggml-org's `Q4_K_M`](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF) at **32,897,838,496 bytes** over three shards, well
+inside the 384 GB here. The first shard's GGUF header, read today, declares **`qwen4exp`**, which **is on llama.cpp master**,
+with `block_count` 40, `head_count_kv` 2 by a **256-wide** head, `full_attention_interval` 4 and an
+`attention.recurrent_layers` list of 30 recurrent layers to **10 full-attention ones**, so only a quarter of the model holds a
+growing cache. Two things make it a run of its own rather than a line here. It carries a **DeepSeek-style indexer** on the full
+layers, `attention.indexer.head_count` 4, `indexer.key_length` 128, `indexer.top_k` **2048** and
+`attention.compress_ratios` of 4 on exactly those 10 layers, so the cache is two kinds at once, the shape that has held
+Whittle-Next-27B-A3B back. And it is **multimodal**: `Qwen4MoeForConditionalGeneration` with a 27-layer vision tower, an
+`mmproj` of its own in both GGUF repositories, and a separate MTP head, so the row wants the `vision` field and a projector
+figure. `context_length` is **1048576**, longer than anything priced here.
+
+**Three more names written down, all of them short of a runtime.**
+[black-forest-labs/flung-8b](https://huggingface.co/black-forest-labs/flung-8b) (2026-12-04, 89 likes) is 9,032,087,168
+parameters on a `flung` architecture with `custom_code`, no GGUF, and **cc-by-nc-4.0**, which forbids commercial use.
+[obitresearch/Obit-Mallard-1.0-27B](https://huggingface.co/obitresearch/Obit-Mallard-1.0-27B) (2026-11-30, Apache 2.0) is
+26,971,332,096 parameters on a `mallard` architecture, and
+[webbrain-one/WebBrain-RingLoop-16B-A1.4B](https://huggingface.co/webbrain-one/WebBrain-RingLoop-16B-A1.4B) (2026-11-29, MIT) is
+16,266,170,112 on `looped_bailing_moe`; master's table has neither name, and carries `bailingmoe`, `bailingmoe2` and
+`bailingmoe3` but no looped variant. **One thing moved for an older candidate**: master now carries **`kolibri1`**, the family
+the Kolibri 1 entries have been waiting on since 2026-10-12, which is worth re-reading against Aleph-Alpha/Bienenelfe-1.1's
+`kolibri1_1` before that run starts. The rest of both feeds is Qwen4-35B-A3B abliterations, quantisations, MLX re-uploads and
+steering matrices, MiniCPM5-15B OpenVINO and EXL3 conversions, Ergo and Inkling 2 Mini derivatives, and
+`Cold-ServeLabs/Kessan-15B-A2.5B-GGUF`, a one-like repackaging of the row added today. Xing4.1-Preview, KLM-1.6-Chat,
+RightNow-Mini, LuceLoop-26B-Fast and Solar-Open2-250B hold their earlier rulings.
+
+Searched: the queries this file lists, Hugging Face's newest and trending text-generation feeds, the openbmb repositories with
+the card, the config, the GGUF file list and the `Q4_K_M` file's own header, the DSpark and MLX repositories, llama.cpp master's
+architecture table and `src/models` tree, OpenRouter's whole 474-model list and the Qwen3.5 9B endpoint table, DeepInfra's 415
+models, Vercel AI Gateway's 530, Artificial Analysis's MiniCPM5-15B-A2.5B page and its provider page, the Qwen4-35B-A3B
+repository with its config and the ggml-org and unsloth GGUF file lists and header, and the metadata of each new name in the
+feeds.
 
 ### 2026-12-03 · Raon-1 mini is a row, and llama.cpp carries its architecture where its own card still points at a fork
 
