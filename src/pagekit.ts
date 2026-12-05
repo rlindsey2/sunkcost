@@ -386,7 +386,13 @@ export function modelSoftware(m: Model, url: string): LdNode {
     '@type': 'SoftwareApplication',
     '@id': `${url}#model`,
     name: m.display_name,
-    ...(m.weights_gb != null ? { fileSize: fmtGb(m.weights_gb) } : {}),
+    // the file, not the memory: on a row whose runtime leaves part of the download on
+    // disk the two differ, and fileSize is a claim about the file
+    ...(m.lazy_weights?.download_gb != null
+      ? { fileSize: fmtGb(m.lazy_weights.download_gb) }
+      : m.weights_gb != null
+        ? { fileSize: fmtGb(m.weights_gb) }
+        : {}),
     url,
     additionalProperty: props,
   };
@@ -1527,6 +1533,41 @@ export function visionFleetLine(data: Dataset): string | null {
   if (sized === 0) return `${lead}, with a vision projector loading beside it.`;
   if (sized === vis.length) return `${lead}: each one's own page prices the vision projector that loads beside it.`;
   return `${lead}: ${numberWord(sized)} of their pages price the vision projector that loads beside it.`;
+}
+
+/**
+ * What a model whose download is larger than its memory footprint costs to hold.
+ *
+ * Qwen4 ships a 20B n-gram embedding table beside a 35B trunk, and llama.cpp does
+ * not keep it in memory: under `--lazy-mode auto`, its default, a per-layer
+ * embedding tensor above 4 GiB is read from disk a row at a time. So the download
+ * and the memory a machine needs are two figures, and `weights_gb` is the memory
+ * one, because every sum on this site asks whether a machine holds the model. The
+ * sentence states the download, names the tensor and says which figure the page
+ * is working from, so a reader who sees a smaller number than the file they just
+ * downloaded is told why.
+ */
+export function lazyWeightsSpec(m: Model): string | null {
+  const l = m.lazy_weights;
+  if (!l || m.weights_gb == null) return null;
+  const what = l.source_url
+    ? `<a href="${esc(l.source_url)}" rel="noopener">${esc(l.what)}</a>`
+    : esc(l.what);
+  return `${fmtGb(l.download_gb)} to download, and ${fmtGb(m.weights_gb)} of that stays in memory. The other ${fmtGb(l.gb)} is ${what}, <code>${esc(l.tensor)}</code>, which llama.cpp reads from disk as it runs instead of holding it. Every figure on this page is the ${fmtGb(m.weights_gb)}.`;
+}
+
+/**
+ * The leaderboard asserts that the weights column is the download, so the rows
+ * where it is not say so there as well as on their own pages.
+ */
+export function lazyWeightsFleetLine(data: Dataset): string | null {
+  const lazy = data.models.filter((m) => m.lazy_weights);
+  if (!lazy.length) return null;
+  if (lazy.length === 1) {
+    const m = lazy[0];
+    return `On one row it is less than that: ${m.display_name} downloads at ${fmtGb(m.lazy_weights!.download_gb)} and holds ${fmtGb(m.weights_gb)}, because llama.cpp reads the rest from disk as it runs.`;
+  }
+  return `On ${numberWord(lazy.length)} rows it is less than that, because llama.cpp reads part of those files from disk as it runs rather than holding them in memory; each one's own page has both figures.`;
 }
 
 export function visionSpec(m: Model): string | null {

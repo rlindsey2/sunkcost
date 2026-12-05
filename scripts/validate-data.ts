@@ -124,10 +124,11 @@ for (const m of models) {
     }
     if (typeof ce.is_exact_match !== 'boolean') errors.push(`${m.id}: is_exact_match must be boolean`);
   }
-  // Every page reads weights_gb as the whole download, and on a model that takes images it
-  // is the language model alone: the vision projector is a second file. The field is set on
-  // every row, an object or an explicit null, so a new row cannot leave the question open
-  // and read as text only by omission.
+  // Every page reads weights_gb as the memory a machine has to find, which on nearly every
+  // row is the whole download, and on a model that takes images is the language model alone:
+  // the vision projector is a second file, and lazy_weights below is the other exception.
+  // The field is set on every row, an object or an explicit null, so a new row cannot leave
+  // the question open and read as text only by omission.
   if (!('vision' in m)) errors.push(`${m.id}: vision is required — an object where the model reads images, null where it is text only`);
   const vis = m.vision;
   if (vis) {
@@ -166,6 +167,44 @@ for (const m of models) {
         errors.push(`${m.id}: vision projector ${vis.projector_gb} GB is not smaller than the ${m.weights_gb} GB of weights it loads beside`);
       }
       if (!/\.gguf$/i.test(vis.projector_file ?? '')) errors.push(`${m.id}: vision.projector_file should be the GGUF the figure was read off, not "${vis.projector_file}"`);
+    }
+  }
+  // A row whose runtime leaves part of the file on disk states both figures, and the three
+  // hold each other: the download less what is left on disk is the memory figure the pages
+  // add a cache to. Each gigabyte figure is its own byte count rounded, so a corrected file
+  // size cannot leave an old GB behind, and the claim carries the URL that states it.
+  const lazy = m.lazy_weights;
+  if (lazy) {
+    for (const k of ['what', 'tensor', 'source_url'] as const) {
+      if (!lazy[k]?.trim()) errors.push(`${m.id}: lazy_weights.${k} says nothing, and a figure smaller than the download has to say why`);
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(lazy.checked ?? '')) errors.push(`${m.id}: lazy_weights.checked must be YYYY-MM-DD`);
+    for (const k of ['gb', 'download_gb'] as const) {
+      if (typeof lazy[k] !== 'number' || lazy[k] <= 0) errors.push(`${m.id}: lazy_weights.${k} must be a positive number`);
+    }
+    for (const [gb, bytes] of [['gb', 'bytes'], ['download_gb', 'download_bytes']] as const) {
+      const rounded = Math.round((lazy[bytes] ?? 0) / 1e7) / 100;
+      if (Math.abs(rounded - (lazy[gb] ?? 0)) > 0.005) {
+        errors.push(`${m.id}: lazy_weights.${gb} ${lazy[gb]} is not ${lazy[bytes]} bytes rounded (${rounded})`);
+      }
+    }
+    if (lazy.download_bytes != null && lazy.bytes != null && lazy.download_bytes <= lazy.bytes) {
+      errors.push(`${m.id}: lazy_weights leaves ${lazy.bytes} bytes on disk out of a download of ${lazy.download_bytes}, which is not a part of it`);
+    }
+    // The arithmetic a reader does on the page: the download less the part read from disk is
+    // what the machine holds. Held to a tenth, since the download includes the file headers.
+    if (m.weights_gb != null && lazy.download_gb != null && lazy.gb != null) {
+      const held = lazy.download_gb - lazy.gb;
+      if (Math.abs(held - m.weights_gb) > 0.1) {
+        errors.push(`${m.id}: a ${lazy.download_gb} GB download less the ${lazy.gb} GB read from disk is ${held.toFixed(2)} GB, and the row holds ${m.weights_gb}`);
+      }
+    }
+    // The claim that a runtime leaves a tensor on disk is the one thing a reader cannot
+    // check off the file itself, so the URL behind it is a source this row already cites
+    // and the Sources line on the page lands on it.
+    const repo = lazy.source_url?.match(/^https:\/\/huggingface\.co\/([^/]+\/[^/]+)/)?.[1] ?? null;
+    if (!(m.sources ?? []).some((u) => (repo ? u.includes(repo) : u === lazy.source_url))) {
+      errors.push(`${m.id}: lazy_weights.source_url is ${lazy.source_url}, which is not in this row's sources`);
     }
   }
   // A projector size written into prose is a figure nothing reads back: Muse Glimmer's

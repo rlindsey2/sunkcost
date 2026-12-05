@@ -60,12 +60,13 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       2026-12-02, the one ruling GigaChat4 already holds: the community GGUFs declare `solar-open2`, master's table has no
       solar architecture of any version, and the quantiser ships a 951-line patch to build by hand, as does the MLX build.
       Re-read it the week the architecture lands on master, because the weights fit and the cache is cheap. Raon-1-mini went in
-      on 2026-12-03 and MiniCPM5-15B-A2.5B on 2026-12-04, and **Qwen/Qwen4-35B-A3B is the one to read next**: out 2026-12-03 with
-      3,981 likes in a day, Apache 2.0, 56,823,261,843 parameters against a name that says 35B, ggml-org's `Q4_K_M` at
-      32,897,838,496 bytes, and `qwen4exp` already on llama.cpp master. Its two hard parts are in the watch entry: an indexer at
-      `top_k` 2048 on the 10 full-attention layers of 40, so the cache is two kinds at once, and a vision tower with an `mmproj`
-      of its own, so the row wants the `vision` field and a projector figure. Behind it
-      **Aleph-Alpha/Bienenelfe-1.1** (2026-11-20, 75,112,665,344 parameters, its own GGUFs at 45.51 GB for `Q4_K_M`) is the
+      on 2026-12-03, MiniCPM5-15B-A2.5B on 2026-12-04 and Qwen4-35B-A3B on 2026-12-05. **Two names from the 2026-12-05 watch
+      are next after that**: `google/medgemma-2-26B-A4B-it` (2026-12-01, 25,805,936,206 parameters on the `gemma4`
+      architecture already priced here, ggml-org and unsloth GGUFs) wants its "other" licence read first, since it is
+      Google's Health AI terms rather than the Gemma licence, and then a judgement on whether a medical post-training of a
+      model this site already holds is a row or an alias; `LumineResearch/Lumine2` (2026-12-02, Apache 2.0) counts
+      9,653,104,368 parameters, the Qwen3.5 9B row's own total, so the read is whether it is those weights with a vision
+      tower on top, and its GGUFs are third-party only. **Aleph-Alpha/Bienenelfe-1.1** (2026-11-20, 75,112,665,344 parameters, its own GGUFs at 45.51 GB for `Q4_K_M`) is the
       `kolibri1_1` architecture the Kolibri 1 entries have been waiting on since 2026-10-12, and **master carries `kolibri1` now**
       (read 2026-12-04), which is the first half of that wait; its cache is still the hard kind:
       four `indexed_attention` layers over a 16,384-slot pool at `index_topk` 2048, and a `kv_source_layers` list of layers
@@ -193,7 +194,9 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       whether a model is superseded: setting the same row to `legacy` passed too, so a current row can print as last
       generation wherever the pages read that flag. Neither has a source to check it against the way a byte count
       does, so what holds them is a cross-read — the card's own modality line for one, a named superseding row in the
-      data for the other, which is the same thing the Bonsai 2 item above needs from the other direction.
+      data for the other, which is the same thing the Bonsai 2 item above needs from the other direction. **`lazy_weights.tensor` joined them on 2026-12-05**: it is
+      the tensor a model page names as the part llama.cpp reads from disk, the page prints whatever the field says, and
+      renaming it to `token_embd.weight` passed every check. The figures beside it are all held; the name is not.
 
 - [ ] **Three figures mutation walked through that the note-figure guard does not reach.** It reads cache widths
       and gigabytes; a count of layers written in words is still prose. `full_attention_layers` plus
@@ -215,9 +218,26 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       3.5 Lightning at 6.45, which is bartowski's real Q4_K_M, where the two XHToken files that were wrong came
       to 6.89 and 8.29. 67 rows to fill, so several runs; the field and the guard are one change. It would hold the
       quantisation label with them: relabelling the row added 2026-11-29 from `Q4_K_M` to `Q8_0`, where its 8.79 GB
-      over 14.43B parameters is 4.87 bits a parameter and an eight-bit file is twice that, passed every check here.
+      over 14.43B parameters is 4.87 bits a parameter and an eight-bit file is twice that, passed every check here. **The row added 2026-12-05 shows the same hole from the other side**: deleting its whole `lazy_weights`
+      entry passed validate, 492 tests and the build, which leaves 21.37 GB reading as the download of a 32.90 GB file
+      with nothing on the page to say otherwise. A `weights_bytes` and the file's URL beside it is what would catch that,
+      since the bytes and the file would then disagree with each other.
 
 ## Runs
+
+### 2026-12-05 — Qwen4 35B-A3B is priced here, and a third of its download never enters memory
+`qwen4-35b-a3b-q4` is in `data/models.json`: Qwen's first open Qwen4 model, Apache 2.0, out 2026-12-03 with 5,060 likes in two days, and the first row whose weights figure is not its
+download. ggml-org's `Q4_K_M` is three files totalling 32,897,838,496 bytes, and 11,520,258,048 of that is `per_layer_token_embd.weight`, the 20B n-gram table the card names beside its
+35B trunk and its 2B MTP head. llama.cpp does not keep it in memory: `--lazy-mode` defaults to `auto`, which reads a per-layer embedding tensor above 4 GiB from disk on demand
+(`common/arg.cpp` on master), ggml-org's own card says it is not resident in RAM, and unsloth's engram folder runs it with `-ot per_layer_token_embd=CPU`. So the row carries the file's
+own resident tensors, 35,037,607,040 parameters in 21,366,575,616 bytes at 4.88 bits a parameter, and a new `lazy_weights` field holds the download, the part left on disk and the memory
+figure against each other, in `validate-data.ts`, in the model page's specifics and in the leaderboard note that calls the weights column the download. The cache is the other half of the
+page: 10 of 40 layers cache anything, each at 2,048 bytes of keys and values plus 512 of indexer keys, 25,600 a token, so 32k costs 0.84 GB and the native 1M window 26.84 GB, which
+passes the weights at about 835,000 tokens; the other 30 are Gated DeltaNet, about 0.07 GB of fixed state. Price is an exact match for once: nine OpenRouter endpoints, cheapest $0.03 and
+$0.18 at PrimeIntellect at the full window. Straight to main. Verified: 492 tests including 5 new, typecheck, validate and the whole build with build:functions clean, 398 pages every
+guard passing, 5 added and 3 retired with a 301 (the new row needs 22.21 GB at 32k, between KAT-Coder V2.5 and Nemotron 3.5 Bolt), the model page and the leaderboard note read rendered;
+of 17 mutations 13 caught, one of the four misses closed in the same push (an off-row `lazy_weights.source_url`) and the other three backlog lines, two of them new. Watch done:
+MedGemma 2 26B-A4B and Lumine2 are new candidates, both with GGUFs. Next: Aleph-Alpha/Bienenelfe-1.1, or MedGemma 2 behind it.
 
 ### 2026-12-04 — MiniCPM5 15B-A2.5B is priced here, and its own 512k window costs more than its weights
 `minicpm5-15b-a2.5b-q4` is in `data/models.json`: openbmb's on-device mixture of experts, Apache 2.0, 15.00B parameters with 2.5B active a token from 16 of 160 routed experts plus one
@@ -269,29 +289,3 @@ repriced today to $0.075 and $0.30 at Inferact vLLM, cheapest of 11. Straight to
 clean, 391 pages every guard passing, 2 added and none retired, the model page and the head-to-head read rendered; 20 mutations, 14 caught and the control clean, all 6
 misses backlog lines already (`n_layers` raised, `params_b`, `active_params_b`, the quantisation, licence and stand-in-basis labels). Watch done: Solar-Open2-250B has GGUFs
 now, IQ4_XS at 136.24 GB inside 384 GB, and three new names are out. Next: Solar-Open2-250B.
-
-### 2026-11-30 — Hermes 4.3 36B is priced here, and its own 512k window costs six times what its weights do
-`hermes-4.3-36b-q4` is in `data/models.json`: Nous Research's hybrid reasoning model on ByteDance's Seed-OSS 36B base, Apache 2.0, dense 36.15B, 21.76 GB at the
-publisher's own `Q4_K_M` (21,762,145,216 bytes, 4.82 bits a parameter against the 36,151,104,512 both the safetensors index and the GGUF count). The page's point is the
-window. The file's own GGUF metadata, read today, is `seed_oss` with `block_count` 64, `head_count_kv` 8 by a 128-wide head and no sliding-window key at all, so every
-layer caches the whole context at 4,096 bytes a token and 262,144 across the model: 2.147 GB per 8k, 8.59 GB at 32k and 137.44 GB at the full window, which passes the
-weights at about 83,000 tokens. The ceiling is not in doubt for once, 524,288 in `config.json` and the same count in the file. Nobody rents it — no Hermes 4.3 among OpenRouter's 469 models, none among the 492 chutes Chutes lists or the 370-odd
-on Nous's own portal, the two providers the card names, and no Artificial Analysis page — so the price stands in on the base model, which AA does carry: $0.21 and $0.57
-at SiliconFlow, its one host, on a `base_model` basis and a `stand_in_hosted` since no row here prices it. Straight to main. Verified: 487 tests, typecheck and validate
-clean, the whole build with build:functions, 389 pages every guard passing, 2 added and none retired so no 301 was needed, both read rendered; 18 mutations, 11 caught and
-the control clean, five of the 7 misses backlog lines already and the two new ones on the licence item now. Watch done: the trending feed held the first two names this
-watch had never recorded, Xing4.1-Preview (no GGUF anywhere) and Step-5-Preview (ik_llama.cpp types stock `ggml.h` lacks, no `step5` on master), both out and written
-up. Two oldest entries archived. Next: Trinity-Large-Thinking.
-
-### 2026-11-29 — Apriel 1.6 15B Thinker is priced here, and its cache costs three times what its weights do
-`apriel-1.6-15b-thinker-q4` is in `data/models.json`: ServiceNow's dense 15B reasoning model with a Pixtral vision tower, MIT, 8.79 GB at the publisher's own `Q4_K_M`
-(8,785,478,848 bytes, 4.87 bits a parameter against the 14,428,902,400 the file counts) and a 0.87 GB projector, the candidate the family pass named next. The page's point
-is the cache: the file's architecture is plain `llama`, `block_count` 48, `head_count_kv` 8 by a 128-wide head and no sliding-window key at all, so every layer caches
-the whole context at 4,096 bytes, 1.611 GB per 8k, 6.44 GB at 32k and 25.77 GB at the full window against 8.79 GB of weights. The window is the second point: `config.json`
-and the GGUF both count 262,400 positions where ServiceNow's own vLLM command stops at 131,072 and Artificial Analysis lists 128,000, so the row prices 128k and says why.
-Nobody rents it, no endpoint among OpenRouter's 475 and no host on its Artificial Analysis page, which lists it unscored, so the price stands in on Qwen3.5 9B at nearest
-size, 9.65B against 14.86B; that row's price had moved on today's re-read, $0.0425 and $0.0625 at PrimeIntellect, cheapest of 10 on both, and the reprice carried to the
-three rows that borrow it. Straight to main. Verified: 487 tests, typecheck and validate clean, the whole build with build:functions, 387 pages every guard passing, 2 added and 1
-retired with a 301 (Qwen3 14B against LFM2.5 24B-A2B, 0.03 GB from Apriel now), both read rendered; 19 mutations, 14 caught and the control clean, three of the 5 misses
-backlog lines already and two new, a wrong licence name and a wrong quantisation label, both on it now. The reprice moved the only pair of machines whose pay-back printed
-equal, so that test holds the branch against a machine beside a copy of itself instead. Watch done, nothing new addable. Next: Hermes-4.3-36B, in the watch of 2026-11-28.

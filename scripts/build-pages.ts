@@ -20,7 +20,7 @@ import {
   pricePerUsableGb, priceWithScope, priceWithScopeText, publishedPriceLine, rowFor, tokenCost, tokenCosts, type ModelCost, type TokenCost,
   runnersFor, runsOnNote, runsOnlyOn, runsOnlyThere, sameSilicon, sharedHeadroom, shortHardwareLabel, shownTps, SIZE_BANDS, slug,
   SECTIONS, sourceLinks, sourceName, speedFrom, speedWithBasis, splitCapabilityNote, splitHardwareNote, noteSentences, stack,
-  scoredModels, scoresReadLine, strongestShared, supersededIndexLine, swapSentence, tierLabel, tierName, tierScale, titleHardwareLabel, TITLE_MAX, titleOf, unplacedIndexNote, verdictLine, visionFleetLine, visionSpec, widestHeadroom, withModified, type Runner,
+  lazyWeightsFleetLine, lazyWeightsSpec, scoredModels, scoresReadLine, strongestShared, supersededIndexLine, swapSentence, tierLabel, tierName, tierScale, titleHardwareLabel, TITLE_MAX, titleOf, unplacedIndexNote, verdictLine, visionFleetLine, visionSpec, widestHeadroom, withModified, type Runner,
   type MissedMachine, type SharedMachine, type ShorterFit, type ShorterMachine,
 } from '../src/pagekit';
 import {
@@ -2363,6 +2363,55 @@ function checkVisionNotes() {
   );
 }
 
+/**
+ * A row whose download is larger than what it holds in memory says both figures.
+ *
+ * `weights_gb` is a memory figure on this site: the pages add it to a cache and ask
+ * whether a machine holds the sum. On Qwen4 that is 11.52 GB less than the file, because
+ * llama.cpp leaves the n-gram table on disk, and a reader who downloads 32.90 GB and
+ * reads 21.37 GB here is owed the reason. So the page prints the download, the memory
+ * figure, the difference and the tensor it is, and the leaderboard — the one page that
+ * calls the weights column the download — says which row that is not true of.
+ */
+function checkLazyWeights() {
+  const problems: string[] = [];
+  const words = (html: string) => unesc(mainOf(html).replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ');
+  const lazy = data.models.filter((m) => m.lazy_weights);
+  for (const m of data.models) {
+    const page = meta.find((p) => p.path === `/models/${m.id}/`);
+    if (!page) continue;
+    const text = words(page.html);
+    const l = m.lazy_weights;
+    const says = /stays in memory/.test(text);
+    if (!l) {
+      if (says) problems.push(`${page.path} says part of its download stays out of memory and the row states none`);
+      continue;
+    }
+    if (!says) problems.push(`${page.path} holds ${fmtGb(m.weights_gb)} of a ${fmtGb(l.download_gb)} download and does not say so`);
+    for (const [what, gb] of [['the download', l.download_gb], ['what it holds in memory', m.weights_gb], ['the difference', l.gb]] as [string, number | null][]) {
+      if (!text.includes(fmtGb(gb))) problems.push(`${page.path} does not print ${what}, ${fmtGb(gb)}`);
+    }
+    if (!text.includes(l.tensor)) problems.push(`${page.path} says a tensor is read from disk and does not name it`);
+    if (!new RegExp(`<a href="${l.source_url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`).test(page.html)) {
+      problems.push(`${page.path} states what llama.cpp leaves on disk and does not link the source that says so`);
+    }
+  }
+  const said = lazyWeightsFleetLine(data);
+  const board = meta.find((p) => p.path === '/leaderboard/');
+  if (said && board && !words(board.html).includes(said.replace(/<[^>]*>/g, ''))) {
+    problems.push('/leaderboard/ calls the weights the download and does not say which row holds less than it downloads');
+  }
+  if (problems.length) {
+    console.error(problems.slice(0, 5).map((x) => `  ${x}`).join('\n'));
+    throw new Error(`${problems.length} fault${problems.length === 1 ? '' : 's'} in what the pages say about weights read from disk`);
+  }
+  console.log(
+    lazy.length
+      ? `  ${lazy.length} model${lazy.length === 1 ? '' : 's'} whose download is larger than its memory footprint print both figures, and the leaderboard says so too`
+      : '  no model here leaves part of its download on disk',
+  );
+}
+
 function checkLeaderboardLinks() {
   const html = meta.find((p) => p.path === '/leaderboard/')?.html ?? '';
   const problems: string[] = [];
@@ -3000,7 +3049,7 @@ ${shortened.length || offMarket.length ? `<p class="note">Each machine named is 
 ${unplaced.length ? `<h2>Models the index has not scored yet</h2>
 <p class="note">${unplaced.length} more open models on this site are not in the table above: ${unplaced.map((m) => `<a href="/models/${esc(m.id)}/">${esc(m.display_name)}</a>`).join(', ')}. Their pages show what each one needs and what runs it.</p>` : ''}
 <h2>How to read the scores</h2>
-<p class="note">${esc(data.defaults.frontier_basis?.estimated_note ?? '')} Scores are the ${data.defaults.frontier_basis?.url ? `<a href="${esc(data.defaults.frontier_basis.url)}" rel="noopener">${esc(data.defaults.frontier_basis?.name ?? '')}</a>` : esc(data.defaults.frontier_basis?.name ?? '')}, ${scoresReadLine(data)}. ${supersededIndexLine(data)} Hybrid models are shown at their reasoning or highest-effort score, with the alternative noted on each model's page and, on the hosted rows above, beside the score itself. Weights are the download; a running model also needs a cache the size of your context window, so see <a href="/how-much-memory/">how much memory each size really takes</a>. ${visionFleetLine(data) ?? ''}</p>
+<p class="note">${esc(data.defaults.frontier_basis?.estimated_note ?? '')} Scores are the ${data.defaults.frontier_basis?.url ? `<a href="${esc(data.defaults.frontier_basis.url)}" rel="noopener">${esc(data.defaults.frontier_basis?.name ?? '')}</a>` : esc(data.defaults.frontier_basis?.name ?? '')}, ${scoresReadLine(data)}. ${supersededIndexLine(data)} Hybrid models are shown at their reasoning or highest-effort score, with the alternative noted on each model's page and, on the hosted rows above, beside the score itself. Weights are the download; a running model also needs a cache the size of your context window, so see <a href="/how-much-memory/">how much memory each size really takes</a>. ${lazyWeightsFleetLine(data) ?? ''} ${visionFleetLine(data) ?? ''}</p>
 </article>`;
 
   return pageShell(
@@ -4196,7 +4245,7 @@ ${contextCostSection(m)}${measuredWithSection(m, perFamily)}${cheapest ? shorter
 <dl class="specs">
   <dt>Parameters</dt><dd>${fmtNum(m.params_b, 1)}B${m.active_params_b && m.active_params_b < m.params_b ? `, of which ${fmtNum(m.active_params_b, 1)}B are active per token` : ''}</dd>
   <dt>Quantisation</dt><dd>${esc(m.quantisation)}${alsoAt.map((o) => ` — also listed here at <a href="/models/${esc(o.id)}/">${esc(o.quantisation)}</a>, which is ${fmtGb(o.weights_gb)}`).join('')}</dd>
-  <dt>Weights on disk</dt><dd>${fmtGb(m.weights_gb)}</dd>${visionSpec(m) ? `\n  <dt>Images</dt><dd>${visionSpec(m)}</dd>` : ''}
+  <dt>Weights on disk</dt><dd>${lazyWeightsSpec(m) ?? fmtGb(m.weights_gb)}</dd>${visionSpec(m) ? `\n  <dt>Images</dt><dd>${visionSpec(m)}</dd>` : ''}
   <dt>KV cache</dt><dd>${endStop(`${fmtGb(kvCacheGb(m, ctx))} at ${Math.round(ctx / 1024)}k context${m.architecture?.note ? ` — ${esc(m.architecture.note)}` : ''}`)} <a href="${SECTIONS.weightsAndCache}">How weights and cache add up</a>.</dd>
   <dt>Maximum context</dt><dd>${m.max_context_tokens ? `${ctxLabel(m.max_context_tokens)} tokens` : 'unknown'}${maxContextNote(m) ? ` (${esc(maxContextNote(m)!)})` : ''}</dd>
   <dt>Licence</dt><dd>${esc(m.license)}</dd>
@@ -7840,6 +7889,12 @@ const RETIRED_PAGES: [from: string, to: string][] = [
   // Granite 4.2 8B's 10.72, so it is the nearest model of another family to each of them
   // and the page that paired those two directly has come down.
   ['/compare/granite-4-2-8b-q4-vs-qwen3-8b-q4/', '/models/granite-4.2-8b-q4/'],
+  // 2026-12-05: Qwen4 35B-A3B needs 22.21 GB at 32k, between KAT-Coder V2.5's 22.06 and
+  // Nemotron 3.5 Bolt's 22.29, so it is the nearest model of another family to each of
+  // three rows that had been paired with each other, and those pages have come down.
+  ['/compare/nemotron-3-5-bolt-74b-a9b-iq2-vs-kat-coder-v2-5-q4/', '/models/nemotron-3.5-bolt-74b-a9b-iq2/'],
+  ['/compare/nemotron-3-5-bolt-74b-a9b-iq2-vs-ornith-1-5-35b-a3b-q4/', '/models/nemotron-3.5-bolt-74b-a9b-iq2/'],
+  ['/compare/qwen3-6-35b-a3b-q4-vs-qwen3-coder-30b-a3b-q4/', '/models/qwen3.6-35b-a3b-q4/'],
 ];
 const redirectLines = ([from, to]: [string, string]) => `${from.replace(/\/$/, '')} ${to} 301\n${from} ${to} 301`;
 const redirectsTxt = `${[...PARENT_REDIRECTS, ...RETIRED_PAGES].map(redirectLines).join('\n')}\n`;
@@ -11089,6 +11144,7 @@ checkFamilyReach();
 checkModelGenerations();
 checkIndexBasis();
 checkVisionNotes();
+checkLazyWeights();
 checkLeaderboardLinks();
 checkLeaderboardBuilds();
 checkBestGpu();

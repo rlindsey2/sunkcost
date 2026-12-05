@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-04
+Last checked: 2026-12-05
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,61 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-05 · Qwen4-35B-A3B is a row, and a third of its download never enters memory
+
+**`qwen4-35b-a3b-q4` is in `data/models.json`.** [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) (2026-12-03,
+Apache 2.0, 5,060 likes in two days) is the candidate the 2026-12-04 watch named next, and both of the hard parts it listed are
+closed. **The weights are two figures, not one.** The row prices
+[ggml-org's `Q4_K_M`](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF), three files totalling **32,897,838,496 bytes**, and
+`per_layer_token_embd.weight` is **11,520,258,048** of that at IQ4_NL: a 128 by 160,003,584 n-gram embedding table, the "20B
+n-gram embedding" the card names beside its 35B and its 2B MTP head. llama.cpp does not keep it in memory. `--lazy-mode`
+defaults to `auto` in
+[common/arg.cpp](https://raw.githubusercontent.com/ggml-org/llama.cpp/master/common/arg.cpp), which reads the rows of a
+per-layer embedding tensor above 4 GiB from disk on demand "instead of keeping them resident", ggml-org's own card says the
+table "is not resident in RAM", and unsloth's
+[engram folder](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) publishes the same table at four precisions and runs it with
+`-ot per_layer_token_embd=CPU`. So the file's own tensor table, read today, gives **35,037,607,040 parameters in
+21,366,575,616 bytes** resident, 4.88 bits a parameter, which is what the row carries, with the download printed beside it on
+the page and a new `lazy_weights` field holding the three figures against each other.
+
+**The cache is two kinds at once and still cheap.** The first file's GGUF header, read today: `general.architecture`
+**qwen4exp**, `block_count` 40, `attention.head_count` 16, `head_count_kv` **2**, `key_length` and `value_length` **256**,
+`attention.recurrent_layers` false on layers 3, 7, 11 and every fourth to 39 and true on the other 30,
+`full_attention_interval` 4, `attention.indexer.head_count` 4, `indexer.key_length` 128, `indexer.top_k` **2048**, and
+`attention.compress_ratios` 4 on exactly those ten layers;
+[config.json](https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/config.json) agrees on every line and `layer_types` lists the
+same ten `full_attention` layers against 30 `linear_attention`. llama.cpp master registers `qwen4exp` and builds it in
+`src/models/qwen4exp.cpp`, and `llama_memory_hybrid_idx` gives the indexer **one key head of 128 over two rows, raw and
+pooled, with no V cache**: 512 bytes a token on each of the ten layers above the 2,048 of keys and values. **2,560 bytes a
+layer, 25,600 across the model, 0.21 GB per 8k**, 0.84 GB at 32k, and the whole **1M window costs 26.84 GB**, which the
+weights are passed at about 835,000 tokens. The 30 Gated DeltaNet layers hold about 0.07 GB of fixed state between them.
+**Price is an exact match for once**: OpenRouter lists nine endpoints for these weights, cheapest **$0.03 in and $0.18 out** at
+PrimeIntellect at the full 1M window, with Alibaba's own at $0.06 and $0.36. Artificial Analysis scores it **24.71 on
+Intelligence Index v5.0.2**. It reads images and video, and ggml-org publishes a **Q8_0 mmproj of 614,194,208 bytes**, which the
+row prices as the projector.
+
+**Two new names, both with GGUFs and both wanting a read.**
+[google/medgemma-2-26B-A4B-it](https://huggingface.co/google/medgemma-2-26B-A4B-it) (2026-12-01, 333 likes) is
+25,805,936,206 parameters on the `gemma4` architecture this site already prices, with
+[ggml-org](https://huggingface.co/ggml-org/medgemma-2-26B-A4B-it-GGUF) and unsloth GGUFs from 2026-12-02, and an E4B build
+beside it. Its licence is **"other"**, Google's Health AI terms rather than the Gemma licence, so the first question is what
+they permit; the second is whether a medical post-training of a model already here is a row or an alias, since the Gemma 4
+26B-A4B row is 25.2B at 16.90 GB. [LumineResearch/Lumine2](https://huggingface.co/LumineResearch/Lumine2) (2026-12-02, 396
+likes, Apache 2.0) is 9,653,104,368 parameters on `Qwen3_5ForConditionalGeneration`, the same total as the Qwen3.5 9B row here,
+so the read is whether it is those weights with a vision tower on top or a model of its own; its GGUFs are third-party only.
+
+**The rest of both feeds is Qwen4.** Abliterations, uncensored builds, MLX and FP8 re-uploads, a pruned
+`Qwen4-29B-A3B`, a looped variant, DFlash2 drafts, Strata and Basalt finetunes, `bartowski/Qwen4-35B-A3B-GGUF`, and Qwen's own
+FP8 build. Beside those, Inkling 2 Mini, Ergo and Gemma 4 E4B derivatives and MiniCPM5-15B conversions.
+`black-forest-labs/flung-8b` holds its cc-by-nc ruling, and Xing4.1-Preview, KLM-1.6-Chat, RightNow-Mini, LuceLoop-26B-Fast,
+Solar-Open2-250B, EKA-1 and Ergo hold theirs.
+
+Searched: the queries this file lists, Hugging Face's newest and trending feeds and a GGUF search for each new name, the Qwen
+repository with its card, config and safetensors index, the ggml-org and unsloth GGUF file lists with their READMEs and the
+`Q4_K_M` files' own headers and tensor tables, llama.cpp master's architecture table, model loader, KV-cache and hybrid-indexer
+sources and `common/arg.cpp`, OpenRouter's whole 464-model list and the Qwen4-35B-A3B endpoint table, Artificial Analysis's
+Qwen4-35B-A3B page, and the medgemma-2 and Lumine2 repositories.
 
 ### 2026-12-04 · MiniCPM5-15B-A2.5B is a row, and Qwen4-35B-A3B is the name that beats everything else in the queue
 

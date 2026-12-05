@@ -164,6 +164,27 @@ export interface ModelVision {
   checked: string;
 }
 
+export interface ModelLazyWeights {
+  /**
+   * A tensor the runtime reads from disk as it runs instead of keeping it in memory, so
+   * the download and the memory a machine needs are two different figures. `weights_gb`
+   * is the memory one, because that is what every sum on this site is for; the download
+   * is stated here and printed beside it, and the two differ by `gb`.
+   *
+   * llama.cpp does this under `--lazy-mode auto`, its default, for a per-layer embedding
+   * table above 4 GiB: the rows are read on demand and the tensor is never resident.
+   */
+  what: string;
+  tensor: string;
+  gb: number;
+  bytes: number;
+  download_gb: number;
+  download_bytes: number;
+  /** the publisher's or the runtime's own statement that the tensor is not held in memory */
+  source_url: string;
+  checked: string;
+}
+
 export interface Model {
   id: string;
   display_name: string;
@@ -185,6 +206,8 @@ export interface Model {
   architecture?: ModelArchitecture;
   /** set on every row: an object where the model reads images, null where it is text only */
   vision?: ModelVision | null;
+  /** a part of the download the runtime leaves on disk, so weights_gb is less than the file */
+  lazy_weights?: ModelLazyWeights | null;
   capabilities: Record<CapabilityKey, Rating>;
   capability_note: string;
   cloud_equivalent: CloudEquivalent;

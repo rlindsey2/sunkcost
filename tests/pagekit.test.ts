@@ -22,7 +22,7 @@ import {
   modelSoftware, otherQuantisations, pageGraph, pageShell, powerSourceLabel, powerWithSource, priceRivals, pricePerUsableGb,
   priceWithScope, priceWithScopeText, publishedPriceLine, rowFor, runnersFor, tokenCost, tokenCosts,
   runsOnNote, runsOnlyOn, runsOnlyThere, sharedHeadroom, shortHardwareLabel, shownTps, SIZE_BANDS, speedFrom, speedWithBasis, stack,
-  sourceLinks, sourceName, holdHyphens, hostedSpeedLine, splitCapabilityNote, splitHardwareNote, noteSentences, endStop, indexBasisNote, scoredModels, scoresReadLine, strongestShared, supersededIndexLine, tierLabel, tierName, titleHardwareLabel, unplacedIndexNote, verdictLine, visionFleetLine, visionSpec, widestHeadroom, withModified, type LdNode,
+  sourceLinks, sourceName, holdHyphens, hostedSpeedLine, splitCapabilityNote, splitHardwareNote, noteSentences, endStop, indexBasisNote, scoredModels, scoresReadLine, strongestShared, supersededIndexLine, tierLabel, tierName, titleHardwareLabel, unplacedIndexNote, verdictLine, lazyWeightsFleetLine, lazyWeightsSpec, visionFleetLine, visionSpec, widestHeadroom, withModified, type LdNode,
 } from '../src/pagekit';
 import { fingerprint, mainOf } from '../src/page-dates';
 import {
@@ -3376,6 +3376,59 @@ describe('what a model that reads images costs beyond its weights', () => {
     expect(said).not.toMatch(/\b0 of\b/);
     // the count is the data's, not a number written into the sentence
     expect(visionFleetLine({ ...data, models: (models as Model[]).filter((m) => !m.vision) })).toBe(null);
+  });
+});
+
+describe('a download larger than what the model holds in memory', () => {
+  const lazy = (models as Model[]).filter((m) => m.lazy_weights);
+
+  it('states the download, the memory figure and the difference, and names the tensor', () => {
+    expect(lazy.length).toBeGreaterThan(0);
+    for (const m of lazy) {
+      const l = m.lazy_weights!;
+      const said = lazyWeightsSpec(m)!;
+      expect([m.id, said.includes(fmtGb(l.download_gb))]).toEqual([m.id, true]);
+      expect([m.id, said.includes(fmtGb(m.weights_gb))]).toEqual([m.id, true]);
+      expect([m.id, said.includes(fmtGb(l.gb))]).toEqual([m.id, true]);
+      expect([m.id, said.includes(l.tensor)]).toEqual([m.id, true]);
+      expect([m.id, said.includes(l.source_url)]).toEqual([m.id, true]);
+      expect([m.id, said.endsWith('.')]).toEqual([m.id, true]);
+      for (const bad of ['undefined', 'NaN', 'null', '— GB', '  ']) {
+        expect([m.id, bad, said.includes(bad)]).toEqual([m.id, bad, false]);
+      }
+    }
+  });
+
+  it('holds the three figures against each other, so the reader can do the subtraction', () => {
+    for (const m of lazy) {
+      const l = m.lazy_weights!;
+      expect([m.id, Math.round(l.bytes / 1e7) / 100]).toEqual([m.id, l.gb]);
+      expect([m.id, Math.round(l.download_bytes / 1e7) / 100]).toEqual([m.id, l.download_gb]);
+      expect([m.id, l.download_bytes > l.bytes]).toEqual([m.id, true]);
+      expect([m.id, Math.abs(l.download_gb - l.gb - m.weights_gb!) < 0.1]).toEqual([m.id, true]);
+    }
+  });
+
+  it('gives the structured data the file size, which is the download and not the memory', () => {
+    for (const m of lazy) {
+      const subject = modelSoftware(m, `https://sunkcost.ai/models/${m.id}/`);
+      expect([m.id, subject.fileSize]).toEqual([m.id, fmtGb(m.lazy_weights!.download_gb)]);
+    }
+  });
+
+  it('says nothing of the kind on a row whose weights are its whole download', () => {
+    for (const m of (models as Model[]).filter((x) => !x.lazy_weights)) {
+      expect([m.id, lazyWeightsSpec(m)]).toEqual([m.id, null]);
+    }
+  });
+
+  it('tells the leaderboard, which calls the weights column the download', () => {
+    const said = lazyWeightsFleetLine(data)!;
+    expect(said.endsWith('.')).toBe(true);
+    expect(said[0]).toBe(said[0].toUpperCase());
+    for (const bad of ['undefined', 'NaN', 'null']) expect(said.includes(bad)).toBe(false);
+    for (const m of lazy) expect(said.includes(fmtGb(m.lazy_weights!.download_gb)) || lazy.length > 1).toBe(true);
+    expect(lazyWeightsFleetLine({ ...data, models: (models as Model[]).filter((m) => !m.lazy_weights) })).toBe(null);
   });
 });
 

@@ -5350,5 +5350,84 @@
       "https://openrouter.ai/qwen/qwen3.5-9b"
     ],
     "TODO": "Capability ratings needed. Parameters are the 15,002,556,640 the repository's safetensors index counts, which openbmb's card and Artificial Analysis both round to 15B; active parameters are the card's own specification table, 2.5B from 16 of 160 routed experts plus one shared, where Artificial Analysis's page says 2.8B. Weights are openbmb's own MiniCPM5-15B-A2.5B-Q4_K_M.gguf, 9,115,883,936 bytes, 4.86 bits a parameter against that count, read 2026-12-04; the repository publishes Q8_0 at 15.97 GB and BF16 at 30.03 GB beside it, and separate repositories carry a Q3_gud and a Q4_K_M build for the llama.cpp-omni fork, a GPTQ build, an MLX 4-bit at 9.22 GB and a 0.86 GB DSpark draft model for speculative decoding, none of which this row prices. The cache geometry is that file's own GGUF metadata, read 2026-12-04: general.architecture minicpm5_moe, block_count 28, attention.head_count 32 and attention.head_count_kv 2, attention.key_length and value_length 128, embedding_length 2048, context_length 524288, expert_count 160, expert_used_count 16, expert_shared_count 1, leading_dense_block_count 1, and no sliding-window key at all. config.json agrees on every one of them, with model_type minicpm5_moe, max_position_embeddings 524288 and rope_scaling null. llama.cpp master registers the architecture as minicpm5_moe in src/llama-arch.cpp and builds it in src/models/minicpm5-moe.cpp, both read 2026-12-04; openbmb's GGUF card says to use official llama.cpp b12847 or later, with no fork. Artificial Analysis records openbmb's own API as the one provider, at $0.00 in and $0.00 out."
+  },
+  {
+    "id": "qwen4-35b-a3b-q4",
+    "display_name": "Qwen4 35B-A3B",
+    "family": "Qwen",
+    "generation": "current",
+    "params_b": 35.04,
+    "active_params_b": 3.0,
+    "quantisation": "Q4_K_M",
+    "weights_gb": 21.37,
+    "kv_cache_gb_per_8k": 0.21,
+    "architecture": {
+      "n_layers": 40,
+      "n_kv_heads": 2,
+      "head_dim": 256,
+      "full_attention_layers": 10,
+      "sliding_window_layers": 0,
+      "bytes_per_token_full": 2560,
+      "note": "Forty layers, and only ten of them cache the conversation. The other 30 are Gated DeltaNet, which holds about 0.07 GB of state between them however long the context runs. Each of the ten is a Qwen Sparse Attention layer and caches 2,560 bytes a token: 2,048 bytes of keys and values, at 2 KV heads by a 256-wide head, and 512 bytes more for the indexer keys that choose which 2,048 cached tokens the layer reads. That is 25,600 bytes a token across the model, 0.21 GB per 8k and 0.84 GB at 32k, and the whole 1M window costs about 26.84 GB against 21.37 GB of weights, which the cache passes at about 835,000 tokens."
+    },
+    "vision": {
+      "reads_images": true,
+      "projector_gb": 0.61,
+      "projector_bytes": 614194208,
+      "projector_file": "mmproj-Qwen4-35B-A3B-Q8_0.gguf",
+      "projector_source_url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
+      "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "checked": "2026-12-05"
+    },
+    "lazy_weights": {
+      "what": "a per-layer n-gram embedding table",
+      "tensor": "per_layer_token_embd.weight",
+      "gb": 11.52,
+      "bytes": 11520258048,
+      "download_gb": 32.9,
+      "download_bytes": 32897838496,
+      "source_url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
+      "checked": "2026-12-05"
+    },
+    "capabilities": {
+      "summarisation": "unknown",
+      "translation": "unknown",
+      "everyday_coding": "unknown",
+      "complex_reasoning": "unknown",
+      "agentic": "unknown"
+    },
+    "capability_note": "Not yet rated: released after our last ratings pass. The first open model on Qwen's Qwen4 architecture, and what it asks of a machine is unusual twice over. The download is 32.90 GB, and 11.52 GB of that is an n-gram embedding table llama.cpp reads from disk instead of keeping in memory, so the machine finds 21.37 GB of weights: a 24 GB card holds this model at 32k of context. The context is the other half. Forty layers, and only ten of them cache the conversation, because three Gated DeltaNet layers run between each pair of attention layers and keep a state of a fixed size. So 32k costs 0.84 GB of cache and the native million-token window costs about 26.84 GB, 48.21 GB in all, which wants a 96 GB machine. Each token reads about 3B of the 35B parameters in memory, from 8 of 256 routed experts plus one shared, so the memory holds a 35B model and the speed is closer to a 3B one. It reads images and video as well as text. Thinking is on by default, and the chat template takes four settings for it, from extra-high effort to off. Nine endpoints rent these same weights, the cheapest at $0.03 in and $0.18 out per million tokens, so the rented side of every sum here is this model rather than a stand-in. The file declares qwen4exp, an architecture llama.cpp carries on its main branch, and ggml-org published the four-bit build priced here the day after the weights went up, with a vision projector and a speculative-decoding head as separate downloads. Artificial Analysis scores it 25 on v5.0.2 of its intelligence index, a later version than the one the bands here are set from. The licence is Apache 2.0.",
+    "cloud_equivalent": {
+      "name": "Qwen4 35B-A3B",
+      "input_price_per_mtok": 0.03,
+      "output_price_per_mtok": 0.18,
+      "source": "OpenRouter, cheapest active endpoint: PrimeIntellect",
+      "source_url": "https://openrouter.ai/qwen/qwen4-35b-a3b",
+      "is_exact_match": true,
+      "checked": "2026-12-05",
+      "note": "Nine endpoints serve these weights, from $0.03 and $0.18 per million at PrimeIntellect to $0.12 and $0.72, with Alibaba's own at $0.06 and $0.36. The cheapest is the figure here, and it runs the model at its full 1M window."
+    },
+    "license": "Apache 2.0",
+    "max_context_tokens": 1048576,
+    "max_context_note": "1M native, which the card, config.json and the GGUF all state",
+    "frontier_equivalent": {
+      "tier": null,
+      "score": null,
+      "score_note": null,
+      "estimated": null,
+      "basis": "Artificial Analysis scores it 25 on Intelligence Index v5.0.2, a later version of the index than the v4.3 the bands here are set from, so it is not placed in them.",
+      "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+      "checked": "2026-12-05",
+      "index_version": "v4.3"
+    },
+    "sources": [
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/config.json",
+      "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
+      "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+      "https://openrouter.ai/qwen/qwen4-35b-a3b"
+    ],
+    "TODO": "Capability ratings needed. Parameters are the 35,037,607,040 the priced file's own tensor table counts outside the n-gram embedding table, which is what Qwen's card calls 35B with 3B activated a token; the card adds a 20B n-gram embedding and a 2B MTP head, and the repository's safetensors index totals 56,823,261,843, with the vision tower and the MTP head published as separate GGUFs rather than in the file priced here. Weights are ggml-org's Qwen4-35B-A3B-Q4_K_M, three files totalling 32,897,838,496 bytes, read 2026-12-05; per_layer_token_embd.weight is 11,520,258,048 of that at IQ4_NL, leaving 21,366,575,616 bytes of tensors in memory, 4.88 bits a parameter. llama.cpp's --lazy-mode defaults to auto, which reads a per-layer embedding tensor above 4 GiB from disk on demand instead of keeping it resident (common/arg.cpp on master, read 2026-12-05), and ggml-org's own card says the table is not resident in RAM; unsloth publishes the same table at four precisions in its engram folder and runs it with -ot per_layer_token_embd=CPU. The same repository has Q8_0 at 49.00 GB and Q2_K at 27.86 GB, unsloth has UD-IQ1_S through UD-Q8_K_XL, and the MTP sidecars for speculative decoding are 1.09 GB at Q4_0, 2.01 GB at Q8_0 and 3.76 GB at BF16, none of which this row prices. The cache geometry is the first file's own GGUF metadata, read 2026-12-05: general.architecture qwen4exp, block_count 40, attention.head_count 16, attention.head_count_kv 2, attention.key_length and value_length 256, attention.recurrent_layers false on layers 3, 7, 11 and every fourth to 39 and true on the other 30, full_attention_interval 4, attention.indexer.head_count 4, attention.indexer.key_length 128, attention.indexer.top_k 2048, attention.compress_ratios 4 on those ten layers, ssm.conv_kernel 4, ssm.state_size 128, ssm.group_count 16, ssm.inner_size 4096, context_length 1048576. config.json agrees on every one of them, with layer_types listing the same ten full_attention layers and max_position_embeddings 1048576. llama.cpp master registers qwen4exp in src/llama-arch.cpp and builds it in src/models/qwen4exp.cpp, both read 2026-12-05; llama_memory_hybrid_idx gives the indexer one key head of indexer.key_length over two rows, raw and pooled, and no V cache, which is the 512 bytes a token on each of the ten attention layers above the 2,048 of keys and values. The 30 Gated DeltaNet layers hold a conv state of 3 by ssm.inner_size plus two groups of ssm.state_size and a recurrent state of ssm.state_size by ssm.inner_size, both at F32, which is about 0.07 GB between them. Artificial Analysis's page gives 24.71 on Intelligence Index v5.0.2, read 2026-12-05."
   }
 ]
