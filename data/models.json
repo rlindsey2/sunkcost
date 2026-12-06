@@ -2316,12 +2316,12 @@
     "capability_note": "Not yet rated: released after our last ratings pass. 3.8B active out of 25B, so it is quick for its class.",
     "cloud_equivalent": {
       "name": "Gemma 4 26B-A4B",
-      "input_price_per_mtok": 0.042,
-      "output_price_per_mtok": 0.22,
+      "input_price_per_mtok": 0.04,
+      "output_price_per_mtok": 0.15,
       "source": "OpenRouter, cheapest active endpoint",
       "source_url": "https://openrouter.ai/google/gemma-4-26b-a4b-it",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-06"
     },
     "license": "Apache 2.0",
     "max_context_tokens": 262144,
@@ -2341,6 +2341,78 @@
       "https://huggingface.co/unsloth/gemma-4-26b-a4b-it-GGUF"
     ],
     "TODO": "Capability ratings needed."
+  },
+  {
+    "id": "medgemma-2-26b-a4b-q4",
+    "display_name": "MedGemma 2 26B-A4B",
+    "family": "Gemma",
+    "generation": "current",
+    "params_b": 25.2,
+    "active_params_b": 3.8,
+    "quantisation": "Q4_K_M",
+    "weights_gb": 17.55,
+    "kv_cache_gb_per_8k": 0.377,
+    "architecture": {
+      "n_layers": 30,
+      "n_kv_heads": 8,
+      "head_dim": 256,
+      "full_attention_layers": 5,
+      "sliding_window_layers": 25,
+      "sliding_window": 1024,
+      "bytes_per_token_full": 4096,
+      "bytes_per_token_sliding": 8192,
+      "note": "Gemma 4 26B-A4B's geometry exactly, which is the model this one is post-trained from. Five of the 30 layers grow with the context, at two key-value heads by 512 wide: 4,096 bytes a token each, 20,480 bytes a token across the model. The other 25 stop at a 1,024-token window. Those five layers hold no value projection at all in the file, only a key: llama.cpp uses the key in the value's place, which saves weights and not cache, because both halves of the cache are still written. So the whole 256k window costs about 5.58 GB, against 17.55 GB of weights."
+    },
+    "vision": {
+      "reads_images": true,
+      "projector_gb": 0.81,
+      "projector_bytes": 806408256,
+      "projector_file": "mmproj-medgemma-2-26B-A4B-it-Q8_0.gguf",
+      "projector_source_url": "https://huggingface.co/ggml-org/medgemma-2-26B-A4B-it-GGUF",
+      "source_url": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "checked": "2026-12-06"
+    },
+    "capabilities": {
+      "summarisation": "unknown",
+      "translation": "unknown",
+      "everyday_coding": "unknown",
+      "complex_reasoning": "unknown",
+      "agentic": "unknown"
+    },
+    "capability_note": "Not yet rated: released after our last ratings pass. Google's medical post-training of Gemma 4 26B-A4B, for building healthcare software rather than for general chat. The shape is the base model's to the byte: 30 layers, 25.2B parameters with 3.8B of them read for each token from 8 of 128 routed experts, the same 256k window and the same cache. So the choice between the two is the training and the terms, not the hardware. What it was trained to read is the difference: chest X-rays, CT, MRI, ultrasound, mammography and histopathology slides, and it takes volumes and video as well as stills. Google's own card calls it a starting point for downstream healthcare applications and says its output is not intended to inform a diagnosis, a treatment decision or patient management on its own. The four-bit file is 17.55 GB and the five layers that grow with the context cost 0.88 GB at 32k, so a 24 GB card holds it at that window, with the vision projector on top of that when you feed it pictures. The full 256k window costs about 5.58 GB of cache, 23.13 GB in all, which is past what a 24 GB card gives a model and inside what a 32 GB one does. The licence is the thing to read first, because it is not the base model's. These weights are under Google's Health AI Developer Foundations terms, not the Apache 2.0 that Gemma 4 26B-A4B carries: passing them on is allowed with the terms attached, commercial use is not forbidden outright, and the regulatory question is yours. You have to seek health regulatory authorisation where your use needs it, and you may not use the model in a way that would have a regulator treat Google as the manufacturer of a medical device. Google's own repository is gated behind accepting those terms; the four-bit file priced here is ggml-org's conversion of the same weights and is not. It declares the gemma4 architecture, which llama.cpp carries on master, so it loads with no patch. Artificial Analysis has not placed it.",
+    "cloud_equivalent": {
+      "name": "Gemma 4 26B-A4B",
+      "input_price_per_mtok": 0.04,
+      "output_price_per_mtok": 0.15,
+      "source": "OpenRouter, cheapest active endpoint",
+      "source_url": "https://openrouter.ai/google/gemma-4-26b-a4b-it",
+      "is_exact_match": false,
+      "checked": "2026-12-06",
+      "stand_in": true,
+      "stand_in_for": "gemma-4-26b-a4b-q4",
+      "stand_in_basis": "base_model",
+      "note": "Nobody rents MedGemma 2 by the token. It is on none of OpenRouter's 464 models, DeepInfra's 415 or Vercel AI Gateway's 531, and Google serves it from Vertex AI rather than from a per-token listing. So it is priced as Gemma 4 26B-A4B, the model these weights are post-trained from, which 16 endpoints rent and which this site prices as a row of its own: $0.04 in and $0.15 out at Chutes, cheapest of the 16. That rents the general model, not the medical one, so the hosted side of every sum here answers a slightly different question from the local side."
+    },
+    "license": "Health AI Developer Foundations Terms of Use",
+    "max_context_tokens": 262144,
+    "max_context_note": "256k, which the four-bit file counts natively, and Google says both MedGemma 2 sizes were validated at 128k",
+    "frontier_equivalent": {
+      "tier": null,
+      "score": null,
+      "score_note": null,
+      "estimated": null,
+      "basis": "Not listed on the Artificial Analysis index.",
+      "url": null,
+      "checked": "2026-12-06",
+      "index_version": "v4.3"
+    },
+    "sources": [
+      "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "https://huggingface.co/ggml-org/medgemma-2-26B-A4B-it-GGUF",
+      "https://developers.google.com/health-ai-developer-foundations/terms",
+      "https://openrouter.ai/google/gemma-4-26b-a4b-it"
+    ],
+    "TODO": "Capability ratings needed. Parameters are the card's own specifications table, 25.2B total and 3.8B active from 8 of 128 routed experts; the repository's safetensors index counts 25,805,936,206 including the vision tower, which is byte for byte the count google/gemma-4-26B-A4B-it publishes, and the card says the two share the architecture with no modification. Weights are ggml-org's medgemma-2-26B-A4B-it-Q4_K_M.gguf, 17,545,884,832 bytes over the 25,233,142,046 parameters its own tensor table counts, 5.56 bits a parameter, read 2026-12-06, with Q6_K at 22.99 GB, Q8_0 at 26.86 GB and BF16 at 50.51 GB beside it; unsloth publishes a UD-Q4_K_XL of the same weights at 17.01 GB and no plain Q4_K_M, and this row prices the file whose label matches the Gemma 4 26B-A4B row it sits beside. The cache geometry is that file's own GGUF metadata, read the same day: general.architecture gemma4, block_count 30, attention.head_count 16, head_count_kv 8 on the 25 windowed layers and 2 on layers 5, 11, 17, 23 and 29, attention.key_length and value_length 512, key_length_swa and value_length_swa 256, attention.sliding_window 1024 with sliding_window_pattern false on those five, context_length 262144, expert_count 128, expert_used_count 8, attention.shared_kv_layers 0 and embedding_length_per_layer_input 0, so no part of the file is left on disk. The five full-attention layers carry attn_k 1,024 wide and no attn_v: llama.cpp's src/models/gemma4.cpp creates the value projection as optional and falls back to Kcur, and build_attn writes both halves of the cache either way, so the cache is unchanged. google/medgemma-2-26B-A4B-it is gated, so config.json could not be read from here and the figures above come from the card and the ungated GGUF. Artificial Analysis 404s on medgemma-2-26b-a4b and on medgemma-2."
   },
   {
     "id": "qwen3.5-9b-q4",

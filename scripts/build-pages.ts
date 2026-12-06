@@ -7895,6 +7895,10 @@ const RETIRED_PAGES: [from: string, to: string][] = [
   ['/compare/nemotron-3-5-bolt-74b-a9b-iq2-vs-kat-coder-v2-5-q4/', '/models/nemotron-3.5-bolt-74b-a9b-iq2/'],
   ['/compare/nemotron-3-5-bolt-74b-a9b-iq2-vs-ornith-1-5-35b-a3b-q4/', '/models/nemotron-3.5-bolt-74b-a9b-iq2/'],
   ['/compare/qwen3-6-35b-a3b-q4-vs-qwen3-coder-30b-a3b-q4/', '/models/qwen3.6-35b-a3b-q4/'],
+  // 2026-12-06: MedGemma 2 26B-A4B needs 18.43 GB at 32k, 0.18 under Qwen3.8 27B's 18.61,
+  // so the nearest model of another family to the Qwen row is MedGemma rather than the
+  // Inkling 2 Mini at 18.87 it had been paired with.
+  ['/compare/qwen3-8-27b-q4-vs-inkling-2-mini-iq4/', '/models/qwen3.8-27b-q4/'],
 ];
 const redirectLines = ([from, to]: [string, string]) => `${from.replace(/\/$/, '')} ${to} 301\n${from} ${to} 301`;
 const redirectsTxt = `${[...PARENT_REDIRECTS, ...RETIRED_PAGES].map(redirectLines).join('\n')}\n`;

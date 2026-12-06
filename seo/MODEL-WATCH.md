@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-05
+Last checked: 2026-12-06
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,63 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-06 · MedGemma 2 26B-A4B is a row, and Bienenelfe 1.1 is out on the runtime its own card names
+
+**`medgemma-2-26b-a4b-q4` is in `data/models.json`.**
+[google/medgemma-2-26B-A4B-it](https://huggingface.co/google/medgemma-2-26B-A4B-it) (2026-12-01, 454 likes) is the medical
+post-training of Gemma 4 26B-A4B, and the judgement the 2026-12-05 watch left open — a row or an alias — came out a row, on the
+precedent the data already holds: Devstral Small 2 24B and Mistral Small 3.2 24B are two rows at one weights figure and one
+geometry, as are the two Olmo 3.1 builds. The shape here is the base model's **byte for byte**: the safetensors index counts
+**25,805,936,206** parameters, the same count google/gemma-4-26B-A4B-it publishes, and the card says the two share the
+architecture "with no base architectural modifications". What differs is the training, what it reads and the terms. **The licence
+was the first question and it has an answer**: these weights are under the
+[Health AI Developer Foundations terms](https://developers.google.com/health-ai-developer-foundations/terms), not the Apache 2.0
+the base model carries. Passing them on is allowed with the terms attached and commercial use is not forbidden outright, but you
+must seek health regulatory authorisation where your use needs it, and not use the model in a way that would have a regulator
+treat Google as a medical-device manufacturer. Google's own repository is gated behind accepting them, so `config.json` could not
+be read from here; [ggml-org's GGUFs](https://huggingface.co/ggml-org/medgemma-2-26B-A4B-it-GGUF) are not gated and carry
+everything the row needs. `Q4_K_M` is **17,545,884,832 bytes**, 5.56 bits over the 25,233,142,046 parameters its own tensor table
+counts, and the mmproj it publishes at `Q8_0` is **806,408,256 bytes**, which is the projector figure — nine vision rows here
+still have none. The cache is Gemma 4 26B-A4B's exactly: `gemma4` on master, `block_count` 30, `head_count_kv` 8 on the 25
+windowed layers and 2 on layers 5, 11, 17, 23 and 29, `key_length` 512 against `key_length_swa` 256, `sliding_window` 1024, so
+**4,096 bytes a token on the five that grow and 0.377 GB per 8k**, 5.58 GB at the whole 256k window. **One thing in that file is
+new here**: those five layers hold `attn_k` and no `attn_v` at all. llama.cpp's `src/models/gemma4.cpp` creates the value
+projection as optional and uses the key in its place, and `build_attn` writes both halves of the cache either way, so the missing
+tensor saves weights and not cache. Nobody rents it — none of OpenRouter's 464 models, DeepInfra's 415 or Vercel's 531, and
+Google serves it from Vertex AI — so it stands in on its base model at `base_model`, which repriced today to **$0.04 and $0.15**
+at Chutes, cheapest of 16 endpoints, and carried the base row with it. Artificial Analysis 404s on it.
+
+**Bienenelfe 1.1 is out, on the ruling GigaChat4-37B-A4B and Solar-Open2-250B already hold.**
+[Aleph-Alpha/Bienenelfe-1.1-GGUF](https://huggingface.co/Aleph-Alpha/Bienenelfe-1.1-GGUF)'s own card says it plainly: "llama.cpp
+can't load Bienenelfe 1.1 until [ggml-org/llama.cpp#32891](https://github.com/ggml-org/llama.cpp/pull/32891) merges; until then,
+build llama.cpp from that PR." That PR is **open, not merged** (opened 2026-11-23, read today), and master at `e07f2c6` bears it
+out from the other side. The `Q4_K_M` file's header declares `kolibri1`, which master does carry, but the file is not a Kolibri 1:
+`attention.kv_source_map` sends layers 9, 14, 34, 39, 44 and 49 to another layer's keys and values, and those six blocks ship
+`attn_q` and `attn_output` and **no `attn_k` or `attn_v` at all**. `src/models/kolibri1.cpp` reads neither that key nor any of the
+`indexer.*` keys beside it — only `mistral-large4.cpp` reads `kv_source_map` on master — and it creates K and V as required
+tensors for all 50 layers, so a stock build stops at `missing tensor 'blk.9.attn_k.weight'`. Re-read it the week #32891 merges:
+the figures are all in hand. 50 layers, 40 sliding at a 513-token window and 10 full of which four own a cache, 4 `indexed_attention`
+layers at `indexer.top_k` 2048 over 1,024 candidate blocks of 16, `Q4_K_M` at 45,508,762,048 bytes, 262,144 context.
+
+**Three new names, none of them a row.** [black-forest-labs/flung-8b](https://huggingface.co/black-forest-labs/flung-8b)
+(2026-12-04, 251 likes) is the lab's first language model and a flow-matching one: `model_type` `flung`, `custom_code`, a
+denoising sampler rather than a token loop, and **CC-BY-NC-4.0**. Out on licence and on kind, and nothing runs it here anyway:
+master's architecture table has no `flung`, the lab publishes no GGUF, and the one GGUF anybody has is of an abliterated
+derivative, uploaded today with no downloads. `inclusionAI/SingVL_S1_27B` (2026-12-01) publishes its own GGUF three days later
+but declares `qwen3_5`, 3 likes against 1,148 downloads, and reads as a typed-decision post-training of weights this site
+already prices — worth a second look if it gains any following. **Amazon Ergo is out on size**: the feeds name Bedrock, and the
+weights are at [Amazon-FMR/Ergo-bf16](https://huggingface.co/Amazon-FMR/Ergo-bf16) (2026-11-27, 140 likes, licence "other",
+ungated) rather than under `amazon/`, **1,105,550,933,760 parameters** on an `ergo` architecture, which is about 553 GB at four
+bits against the 384 GB this site's roomiest machine holds. MedGemma 2 E4B (7,996,156,490 parameters, the same terms) is the
+sibling behind the row added today.
+
+Searched: the queries this file lists, Hugging Face's newest and 7-day trending text-generation feeds, the recent repositories of
+thirteen labs by author, both MedGemma repositories with the card, ggml-org's and unsloth's GGUF file lists and the `Q4_K_M`
+file's own GGUF header, Google's HAI-DEF terms, llama.cpp master at `e07f2c6` (the architecture table, the model loader,
+`src/models/gemma4.cpp` and `src/models/kolibri1.cpp`, and a tree-wide grep for `kv_source_map`), the Bienenelfe GGUF card, header
+and tensor table, PR #32891, OpenRouter's whole 464-model list and the Gemma 4 26B-A4B endpoint table, DeepInfra's 415 models,
+Vercel AI Gateway's 531, Artificial Analysis under two MedGemma slugs, and a GGUF search for each new name.
 
 ### 2026-12-05 · Qwen4-35B-A3B is a row, and a third of its download never enters memory
 

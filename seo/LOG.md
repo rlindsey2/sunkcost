@@ -60,17 +60,18 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       2026-12-02, the one ruling GigaChat4 already holds: the community GGUFs declare `solar-open2`, master's table has no
       solar architecture of any version, and the quantiser ships a 951-line patch to build by hand, as does the MLX build.
       Re-read it the week the architecture lands on master, because the weights fit and the cache is cheap. Raon-1-mini went in
-      on 2026-12-03, MiniCPM5-15B-A2.5B on 2026-12-04 and Qwen4-35B-A3B on 2026-12-05. **Two names from the 2026-12-05 watch
-      are next after that**: `google/medgemma-2-26B-A4B-it` (2026-12-01, 25,805,936,206 parameters on the `gemma4`
-      architecture already priced here, ggml-org and unsloth GGUFs) wants its "other" licence read first, since it is
-      Google's Health AI terms rather than the Gemma licence, and then a judgement on whether a medical post-training of a
-      model this site already holds is a row or an alias; `LumineResearch/Lumine2` (2026-12-02, Apache 2.0) counts
-      9,653,104,368 parameters, the Qwen3.5 9B row's own total, so the read is whether it is those weights with a vision
-      tower on top, and its GGUFs are third-party only. **Aleph-Alpha/Bienenelfe-1.1** (2026-11-20, 75,112,665,344 parameters, its own GGUFs at 45.51 GB for `Q4_K_M`) is the
-      `kolibri1_1` architecture the Kolibri 1 entries have been waiting on since 2026-10-12, and **master carries `kolibri1` now**
-      (read 2026-12-04), which is the first half of that wait; its cache is still the hard kind:
-      four `indexed_attention` layers over a 16,384-slot pool at `index_topk` 2048, and a `kv_source_layers` list of layers
-      reading other layers' keys and values, so the count of distinct caches is not the count of layers. A run of its own. Then
+      on 2026-12-03, MiniCPM5-15B-A2.5B on 2026-12-04, Qwen4-35B-A3B on 2026-12-05 and MedGemma 2 26B-A4B on 2026-12-06.
+      **Its sibling is the next name**: `google/medgemma-2-E4B-it` (2026-12-01, 7,996,156,490 parameters, under the same Health
+      AI terms read on 2026-12-06, with ggml-org and unsloth GGUFs) is an E4B build, so where its weights figure lands is the
+      per-layer embedding question the Gemma 4 E4B row already answers once. Then `LumineResearch/Lumine2` (2026-12-02,
+      Apache 2.0) counts 9,653,104,368 parameters, the Qwen3.5 9B row's own total, so the read is whether it is those weights
+      with a vision tower on top, and its GGUFs are third-party only. **Aleph-Alpha/Bienenelfe-1.1 is out**, on the ruling
+      GigaChat4 and Solar-Open2 already hold, and its own GGUF card is the source: llama.cpp cannot load it until
+      ggml-org/llama.cpp#32891 merges, which is open and not merged (read 2026-12-06). Master bears it out from the other side.
+      The `Q4_K_M` file declares `kolibri1`, which master carries, but `attention.kv_source_map` sends six of its 50 layers to
+      another layer's keys and values and those six ship no `attn_k` or `attn_v` at all, while `src/models/kolibri1.cpp` reads
+      neither that key nor the `indexer.*` ones and creates K and V as required tensors for every layer, so a stock build stops
+      at `missing tensor 'blk.9.attn_k.weight'`. Re-read it the week #32891 merges: the figures are all in hand. Then
       **Lucebox/LuceLoop-26B-Fast-GGUF** (2026-11-23, 33,965 downloads) is an `inkling2_loop` build of 26,070,385,152
       parameters in 15.03 GB of files, close to but not the same as the Inkling 2 Mini row's 26.39B at 17.63 GB, so a read of
       its card decides whether it is an alias of those weights or a row. **Xing4.1-Preview** is new to the
@@ -225,6 +226,19 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
 
 ## Runs
 
+### 2026-12-06 — MedGemma 2 26B-A4B is priced here, and its memory is Gemma 4 26B-A4B's to the byte
+`medgemma-2-26b-a4b-q4` is in `data/models.json`: Google's medical post-training of Gemma 4 26B-A4B, 25.2B parameters with 3.8B active a token, 17.55 GB at ggml-org's `Q4_K_M`
+(17,545,884,832 bytes, 5.56 bits a parameter) and a 0.81 GB projector beside it. Row or alias was the open question: two pairs of rows here already sit at one weights figure and
+one geometry, so it is a row. The shape is the base model's byte for byte, the same 25,805,936,206 parameters google/gemma-4-26B-A4B-it publishes, so the page is about the licence
+and what it reads. These weights carry Google's Health AI Developer Foundations terms, not the base model's Apache 2.0, and the health regulatory authorisation is yours to seek.
+Google's repository is gated, so the geometry is the ungated ggml-org file's own GGUF header: `gemma4`, 30 layers, 5 growing at 4,096 bytes a token and 25 capped at a 1,024-token
+window, 0.377 GB per 8k and 5.58 GB at the whole 256k window. Those five ship a key and no value tensor at all, and `gemma4.cpp` falls back to the key and writes both halves of the
+cache anyway, so the missing tensor saves weights and not cache. Nobody rents it on OpenRouter, DeepInfra or Vercel, so it stands in on its base model, repriced today to $0.04 and
+$0.15 at Chutes, cheapest of 16, which carried the base row with it. Straight to main. Verified: 492 tests, typecheck, validate and the whole build with build:functions clean, 400
+pages every guard passing, 3 added and 1 retired with a 301 (18.43 GB at 32k is nearer Qwen3.8 27B than the Inkling 2 Mini it had been paired with), the model page and the new
+head-to-head read rendered; 24 mutations, 13 caught and the control clean, the one new miss closed in the same push and the other 11 backlog lines already. Watch done: Bienenelfe
+1.1 is out, on its own card's word that llama.cpp cannot load it until PR #32891 merges. Oldest entry archived. Next: MedGemma 2 E4B.
+
 ### 2026-12-05 — Qwen4 35B-A3B is priced here, and a third of its download never enters memory
 `qwen4-35b-a3b-q4` is in `data/models.json`: Qwen's first open Qwen4 model, Apache 2.0, out 2026-12-03 with 5,060 likes in two days, and the first row whose weights figure is not its
 download. ggml-org's `Q4_K_M` is three files totalling 32,897,838,496 bytes, and 11,520,258,048 of that is `per_layer_token_embd.weight`, the 20B n-gram table the card names beside its
@@ -276,16 +290,3 @@ size, re-read today and unmoved at $0.05 and $0.70, Darkbloom, cheapest of 12. B
 validate and the whole build with build:functions clean, 393 pages every guard passing, 2 added and none retired, both read rendered; 20 mutations, 11 caught and
 the control clean, 6 of the 8 misses backlog lines already, the two new ones a note's per-8k and at-32k cache figures, now a backlog line. Watch done:
 Solar-Open2-250B is out, its GGUF and its MLX build both wanting a hand-built patch. Two oldest archived. Next: Raon-1-mini, or the Flint pair below.
-
-### 2026-12-01 — Trinity Large Thinking is priced here, and 45 of its 60 layers stop caching at 4,096 tokens
-`trinity-large-thinking-q4` is in `data/models.json`: Arcee AI's 398B mixture of experts, OpenMDW 1.1, about 13B active a token, 241.85 GB at the publisher's own `Q4_K_M`
-(241,848,238,432 bytes over seven shards, 4.85 bits a parameter). The point is the cache against the download: the first shard's own GGUF metadata, read today, is `afmoe`,
-`block_count` 60, `head_count_kv` 8 by a 128-wide head, `attention.sliding_window` 4096 and no pattern key, and llama.cpp's afmoe loader sets three windowed layers to every
-full one, so 15 grow with the context and 45 stop at the window: 1.258 GB per 8k, and 16.86 GB at the whole 256k window against 241.85 GB of weights. That is 259 GB of
-memory at the file's longest context, which only the two 512GB Mac Studios hold. The config and the file count 262,144 where the card, the Arcee docs and Artificial
-Analysis say 512k, so the row prices 256k and says why. Nobody rents it: OpenRouter says no provider has served it since 26 October 2026, Artificial Analysis says the same,
-and Arcee's own price list sells six models from other labs and none of its own. So the price stands in on MiniMax M3.1 Flash at nearest size, 428B against 398.64B,
-repriced today to $0.075 and $0.30 at Inferact vLLM, cheapest of 11. Straight to main. Verified: 487 tests, typecheck, validate and the whole build with build:functions
-clean, 391 pages every guard passing, 2 added and none retired, the model page and the head-to-head read rendered; 20 mutations, 14 caught and the control clean, all 6
-misses backlog lines already (`n_layers` raised, `params_b`, `active_params_b`, the quantisation, licence and stand-in-basis labels). Watch done: Solar-Open2-250B has GGUFs
-now, IQ4_XS at 136.24 GB inside 384 GB, and three new names are out. Next: Solar-Open2-250B.
