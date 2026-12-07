@@ -60,10 +60,15 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       2026-12-02, the one ruling GigaChat4 already holds: the community GGUFs declare `solar-open2`, master's table has no
       solar architecture of any version, and the quantiser ships a 951-line patch to build by hand, as does the MLX build.
       Re-read it the week the architecture lands on master, because the weights fit and the cache is cheap. Raon-1-mini went in
-      on 2026-12-03, MiniCPM5-15B-A2.5B on 2026-12-04, Qwen4-35B-A3B on 2026-12-05 and MedGemma 2 26B-A4B on 2026-12-06.
-      **Its sibling is the next name**: `google/medgemma-2-E4B-it` (2026-12-01, 7,996,156,490 parameters, under the same Health
-      AI terms read on 2026-12-06, with ggml-org and unsloth GGUFs) is an E4B build, so where its weights figure lands is the
-      per-layer embedding question the Gemma 4 E4B row already answers once. Then `LumineResearch/Lumine2` (2026-12-02,
+      on 2026-12-03, MiniCPM5-15B-A2.5B on 2026-12-04, Qwen4-35B-A3B on 2026-12-05, MedGemma 2 26B-A4B on 2026-12-06 and
+      MedGemma 2 E4B on 2026-12-07.
+      **`Amazon-FMR/Ergo` is the next name and the largest thing this site has ever considered**: 1.1T parameters, 256 experts
+      with 8 per token, `ergo` on llama.cpp master, published at `mxfp4` in a 621.97 GB GGUF that runs on nothing here, and
+      `Firworks/Ergo-IQ2_S-GGUF` at 361.23 GB, which the 384 GB the Mac Studio M3 Ultra hands a model holds with about 23 GB
+      over. 14 OpenRouter endpoints rent it, cheapest $0.765 and $2.385 at Chutes, so the price would be exact. What it wants
+      is the geometry — a ranged read of a 361 GB file's header, and a cache that has to fit in 23 GB for the page to say it
+      runs at all — and a judgement on pricing a 25,615-download quantiser where unsloth has published none. Then
+      `LumineResearch/Lumine2` (2026-12-02,
       Apache 2.0) counts 9,653,104,368 parameters, the Qwen3.5 9B row's own total, so the read is whether it is those weights
       with a vision tower on top, and its GGUFs are third-party only. **Aleph-Alpha/Bienenelfe-1.1 is out**, on the ruling
       GigaChat4 and Solar-Open2 already hold, and its own GGUF card is the source: llama.cpp cannot load it until
@@ -169,6 +174,8 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       a push. One more line in the same file belongs in the same PR: `sourceKind()` tells two links to one repository
       apart only where the path matches a known marker, so a row citing a repository's README or its KNOWN_ISSUES.md
       beside the repository itself prints the same name twice in its Sources line, which is why this row cites neither.
+      The row added 2026-12-07 shows it outside Hugging Face: it cites Google's model card and Google's terms, two different
+      pages, and its Sources line prints "developers.google.com" twice because no marker in `SOURCE_KINDS` matches either path.
 
 - [ ] **A note may restate the cache at 8k and at 32k and nothing reads either figure.** `noteFigureFault()` holds a
       window figure only in the form "the full 256k window costs about 7.6 GB"; the same number written "0.27 GB per 8k"
@@ -208,7 +215,10 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       that could contradict it is the card it was read off. And Inkling 2 Mini's `loop_layers` and `loop_passes`
       only widen the ceiling the caching counts are held against, so 12 layers at 3 passes reading 13 or 4 leaves
       validate and every page clean while its note goes on saying twelve layers three times over 48 slots. That
-      note's two layer counts are the shape a prose-count guard would read, on 72 rows that state one.
+      note's two layer counts are the shape a prose-count guard would read, on 72 rows that state one. Mutation walked
+      through two more of the same shape on the row added 2026-12-07: `params_b` moves nothing a check reads, the way
+      `active_params_b` does not, and dropping two of its twenty windowed layers moved the derived cache by 1.3%, inside
+      the 2% the `kv_cache_gb_per_8k` check allows, while its note went on saying twenty.
 
 - [ ] **A weights figure says 2.60 GB and nothing says which file it came from.** `weights_gb` is one rounded
       number a row, the repository behind it is somewhere in `sources` among the card, the config and the GGUF,
@@ -225,6 +235,19 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       since the bytes and the file would then disagree with each other.
 
 ## Runs
+
+### 2026-12-07 — MedGemma 2 E4B is priced here, and 2.31 GB of its download stays in memory where Qwen4's did not
+`medgemma-2-e4b-q4` is in `data/models.json`: Google's medical post-training of Gemma 4 E4B, the small half of MedGemma 2 and the only one of the two that takes audio,
+5.65 GB at ggml-org's `Q4_K_M` (5,648,984,352 bytes, 6.01 bits a parameter, its embedding tables being `Q6_K`) with a 0.56 GB vision and audio encoder beside it. Where
+an E4B build's weights figure lands was yesterday's open question: `per_layer_token_embd.weight` is 2,312,110,080 bytes, 41% of the download, and where Qwen4's 11.52 GB
+table is read from disk, `lazy_read::add` on master sets `auto_min_size` at 4 GiB and the default `--lazy-mode auto` skips anything at or under it, so this one is
+resident and the download is the footprint. The rest is the base model's byte for byte: the same 7,996,156,490 parameters, 42 layers of which only the first 24 cache,
+2.17 GB at the whole 128k window. So the page is the licence, what it reads, and 7.82 GB at 128k fitting every machine here. The repository is gated, so the figures are
+the ungated GGUF's header and Google's non-gated model card, which carries the audio, the training data and the window. Nobody rents it or its base model, so it borrows
+what that row borrows: gpt-oss-20b, repriced today to $0.017 and $0.085 at Darkbloom, cheapest of 11, carrying four rows. Straight to main. Verified: 492 tests,
+typecheck, validate and the whole build with build:functions clean, 402 pages every guard passing, 2 added and none retired, the model page and the new head-to-head
+read rendered; of 20 mutations 9 caught and the control clean, 9 of the 11 misses backlog lines already and the two new ones folded in. Watch done: Amazon's Ergo is the
+new candidate, 1.1T parameters whose two-bit build is 361.23 GB against 384 GB of usable memory. Two oldest entries archived. Next: Ergo, or Lumine2 behind it.
 
 ### 2026-12-06 — MedGemma 2 26B-A4B is priced here, and its memory is Gemma 4 26B-A4B's to the byte
 `medgemma-2-26b-a4b-q4` is in `data/models.json`: Google's medical post-training of Gemma 4 26B-A4B, 25.2B parameters with 3.8B active a token, 17.55 GB at ggml-org's `Q4_K_M`
@@ -265,28 +288,3 @@ sliding-window key at all, so every layer grows at 1,024 bytes a token, 28,672 a
 clean, 396 pages every guard passing, 3 added and 1 retired with a 301 (Granite 4.2 8B against Qwen3 8B, which this row now sits between at 10.06 GB at 32k), the model page and a
 head-to-head read rendered; of 24 mutations 15 caught and the control clean, 5 of the 9 misses backlog lines already and 4 new on two new lines. Watch done: Qwen4-35B-A3B came out
 yesterday with 3,981 likes, `qwen4exp` already on master, and it is the next run. Next: Qwen4-35B-A3B.
-
-### 2026-12-03 — Raon-1 mini is priced here, and 18 of its 25 layers never cache a token
-`raon-1-mini-q4` is in `data/models.json`: KRAFTON's 30B-A4B mixture of experts, Apache 2.0, 28.78B parameters with 4.3B active a token, 19.69 GB at the publisher's own `Q4_K_M`
-(19,686,485,760 bytes, 5.47 bits a parameter). The 2026-11-25 watch left three fields open and all three closed today: 4.3B active off the card's own specification table; Apache 2.0 over the
-weights and the configuration with KRAFTON's training data, undistributed software and its own playground and hosted API carved out; and no price anywhere, since nothing on OpenRouter's 468
-models, DeepInfra's 413 or Vercel's 529 serves it, so the row stands in on GLM-4.7-Flash at nearest size, re-read today and unmoved at $0.0605 and $0.40. The page's point is the cache against
-the download: the `Q4_K_M` file's own GGUF header, read today, is `raon1`, `block_count` 25, `head_count_kv` 1 on seven layers and 0 on the other 18, `kv_lora_rank` 512 and
-`rope.dimension_count` 64, so seven latent-attention layers cache 1,152 bytes a token and 18 Raon Delta Attention layers hold a fixed state: 8,064 bytes a token, 0.066 GB per 8k, and the whole
-256k window costs 2.11 GB, the 2.0 GiB KRAFTON's own memory table states. 21.8 GB in all, so a 24 GB card holds it at its longest context. Straight to main. Verified: 487 tests, typecheck,
-validate and the whole build with build:functions clean, 394 pages every guard passing, 2 added and 1 retired with a 301 (GLM-4.7-Flash against Devstral Small 2 24B, which this row now sits
-between at 19.95 GB at 32k), both read rendered; of 16 mutations 12 applied, 5 caught and the control clean, all 7 misses backlog lines already. Watch done: master carries `raon1` where
-KRAFTON's own card still says to build its fork, and master has no `raon1nano`, which the nano row prices, a new backlog line. Two oldest entries archived. Next: MiniCPM5-15B-A2.5B.
-
-### 2026-12-02 — Flint 1.1 is priced here the day it shipped, and its whole 256k window costs a third of its weights
-`flint-v1.1-40b-a2.5b-q4` is in `data/models.json`: Recursive's second Flint release, Apache 2.0, 39.79B parameters with about 2.5B active a token, 23.39 GB at
-ggml-org's own `Q4_K_M` (23,387,911,136 bytes, 4.70 bits a parameter against the 39,785,287,456 the file counts). ggml-org published the GGUFs the same day the
-weights went up, which answers the runtime question before it is asked: `flint` is on llama.cpp master. The cache is the file's own GGUF metadata, read today:
-`block_count` 49, `head_count_kv` 4 by a 128-wide head, `attention.sliding_window` 513 and a pattern of 35 windowed layers to 14 full, which `layer_types` lists
-the same way. So 14 layers grow at 2,048 bytes a token each, 28,672 across them, 0.27 GB per 8k, and the whole 256k window costs about 7.6 GB against 23.39 GB of
-weights: the download decides the machine and the context is nearly free. Nobody sells it — OpenRouter's one Flint endpoint is version 1.0 at zero, Vercel's
-gateway the same, Recursive publishes no price list, and Artificial Analysis has no page for either Flint — so the price stands in on Qwen3.6 35B-A3B at nearest
-size, re-read today and unmoved at $0.05 and $0.70, Darkbloom, cheapest of 12. Both Flint rows stay `current`. Straight to main. Verified: 487 tests, typecheck,
-validate and the whole build with build:functions clean, 393 pages every guard passing, 2 added and none retired, both read rendered; 20 mutations, 11 caught and
-the control clean, 6 of the 8 misses backlog lines already, the two new ones a note's per-8k and at-32k cache figures, now a backlog line. Watch done:
-Solar-Open2-250B is out, its GGUF and its MLX build both wanting a hand-built patch. Two oldest archived. Next: Raon-1-mini, or the Flint pair below.

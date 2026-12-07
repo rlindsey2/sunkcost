@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-06
+Last checked: 2026-12-07
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,40 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-07 · MedGemma 2 E4B is a row, and Amazon's Ergo is the first candidate that nearly outgrows this site
+
+**`medgemma-2-e4b-q4` is in `data/models.json`.**
+[google/medgemma-2-E4B-it](https://huggingface.co/google/medgemma-2-E4B-it) (2026-12-01, 397 likes) is the second half of MedGemma 2, and
+the open question the 2026-12-06 watch left — where an E4B build's weights figure lands — came out at the whole download. The shape is
+the base model's again: the safetensors index counts **7,996,156,490** parameters, the same count google/gemma-4-E4B-it publishes.
+[ggml-org's GGUFs](https://huggingface.co/ggml-org/medgemma-2-E4B-it-GGUF) are ungated and carry the rest. `Q4_K_M` is **5,648,984,352
+bytes**, 6.01 bits over the 7,518,069,290 parameters its own tensor table counts, which is high for a four-bit file and the card says why:
+both embedding tables are `Q6_K` and the attention and per-layer embedding projections are `Q8_0`. The mmproj at `Q8_0` is **559,874,688
+bytes**, and it is a vision *and audio* encoder. **The per-layer embedding table is the figure that needed deciding**:
+`per_layer_token_embd.weight` is 10,752 by 262,144 at `Q6_K`, **2,312,110,080 bytes**, 41% of the download. Qwen4 35B-A3B left its 11.5 GB
+one on disk, but `lazy_read::add` in `src/llama-model-loader.cpp` sets `auto_min_size` at 4 GiB and the default `--lazy-mode auto` skips
+anything at or under it, so 2.15 GiB of table stays resident: the download is the footprint, and the row needs no `lazy_weights`. The cache
+is Gemma 4 E4B's exactly, off the file's own header: `gemma4`, `block_count` 42, `head_count_kv` 2, `key_length` 512 against
+`key_length_swa` 256, `sliding_window` 512, `attention.shared_kv_layers` 18, so only the first 24 layers cache at all and four of those
+grow — **16,384 bytes a token, 0.155 GB per 8k**, 2.17 GB at the whole 128k window. Google's own non-gated
+[model card](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card) carries what the repository would not: this
+is the edge and mobile size, ~4.5B effective parameters, **the only one of the two that takes audio**, trained on radiology, histopathology,
+dermatology and ophthalmology images, and validated at 128K tokens. The licence is the 26B's, Health AI Developer Foundations. Nobody rents
+it — not on OpenRouter's 470 models, DeepInfra's 168 or Vercel's 531 — and nor does anybody rent Gemma 4 E4B, so it borrows what that row
+borrows, gpt-oss-20b, repriced today to **$0.017 and $0.085** at Darkbloom, cheapest of 11, which carried four other rows with it.
+Artificial Analysis 404s on it.
+
+**Amazon's Ergo is a candidate, and it is the first one that the roomiest machine here only just holds.**
+[Amazon-FMR/Ergo](https://huggingface.co/Amazon-FMR/Ergo) (2026-11-23, 2,633 likes) is a 1.1T mixture of experts, `ErgoForCausalLM` with
+256 experts and 8 per token, published at `mxfp4` under Amazon's own open-weight licence. `ergo` is on llama.cpp master
+(`LLM_ARCH_ERGO` in `src/llama-arch.cpp`, read today), and [ggml-org/Ergo-GGUF](https://huggingface.co/ggml-org/Ergo-GGUF) publishes the
+`MXFP4` at **621,969,479,840 bytes**, which runs on nothing here: the roomiest machine priced on this site hands a model 384 GB.
+[Firworks/Ergo-IQ2_S-GGUF](https://huggingface.co/Firworks/Ergo-IQ2_S-GGUF) is **361,226,377,120 bytes**, which fits that one machine with
+about 23 GB left over, and this site already prices a two-bit community build (GLM-5.3-SLIM at `UD-IQ2_M`). It is rented too, which is rare
+at this size: 14 OpenRouter endpoints, cheapest **$0.765 and $2.385** at Chutes at a 1M window. So the open questions are the geometry — a
+1.1T model's cache against 23 GB decides whether the page says it runs at all, and the header is a ranged read off a 361 GB file — and
+whether a 25,615-download quantiser is the file to price when unsloth has published none. Worth a run of its own.
 
 ### 2026-12-06 · MedGemma 2 26B-A4B is a row, and Bienenelfe 1.1 is out on the runtime its own card names
 
