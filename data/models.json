@@ -5574,5 +5574,64 @@
       "https://openrouter.ai/qwen/qwen4-35b-a3b"
     ],
     "TODO": "Capability ratings needed. Parameters are the 35,037,607,040 the priced file's own tensor table counts outside the n-gram embedding table, which is what Qwen's card calls 35B with 3B activated a token; the card adds a 20B n-gram embedding and a 2B MTP head, and the repository's safetensors index totals 56,823,261,843, with the vision tower and the MTP head published as separate GGUFs rather than in the file priced here. Weights are ggml-org's Qwen4-35B-A3B-Q4_K_M, three files totalling 32,897,838,496 bytes, read 2026-12-05; per_layer_token_embd.weight is 11,520,258,048 of that at IQ4_NL, leaving 21,366,575,616 bytes of tensors in memory, 4.88 bits a parameter. llama.cpp's --lazy-mode defaults to auto, which reads a per-layer embedding tensor above 4 GiB from disk on demand instead of keeping it resident (common/arg.cpp on master, read 2026-12-05), and ggml-org's own card says the table is not resident in RAM; unsloth publishes the same table at four precisions in its engram folder and runs it with -ot per_layer_token_embd=CPU. The same repository has Q8_0 at 49.00 GB and Q2_K at 27.86 GB, unsloth has UD-IQ1_S through UD-Q8_K_XL, and the MTP sidecars for speculative decoding are 1.09 GB at Q4_0, 2.01 GB at Q8_0 and 3.76 GB at BF16, none of which this row prices. The cache geometry is the first file's own GGUF metadata, read 2026-12-05: general.architecture qwen4exp, block_count 40, attention.head_count 16, attention.head_count_kv 2, attention.key_length and value_length 256, attention.recurrent_layers false on layers 3, 7, 11 and every fourth to 39 and true on the other 30, full_attention_interval 4, attention.indexer.head_count 4, attention.indexer.key_length 128, attention.indexer.top_k 2048, attention.compress_ratios 4 on those ten layers, ssm.conv_kernel 4, ssm.state_size 128, ssm.group_count 16, ssm.inner_size 4096, context_length 1048576. config.json agrees on every one of them, with layer_types listing the same ten full_attention layers and max_position_embeddings 1048576. llama.cpp master registers qwen4exp in src/llama-arch.cpp and builds it in src/models/qwen4exp.cpp, both read 2026-12-05; llama_memory_hybrid_idx gives the indexer one key head of indexer.key_length over two rows, raw and pooled, and no V cache, which is the 512 bytes a token on each of the ten attention layers above the 2,048 of keys and values. The 30 Gated DeltaNet layers hold a conv state of 3 by ssm.inner_size plus two groups of ssm.state_size and a recurrent state of ssm.state_size by ssm.inner_size, both at F32, which is about 0.07 GB between them. Artificial Analysis's page gives 24.71 on Intelligence Index v5.0.2, read 2026-12-05."
+  },
+  {
+    "id": "ergo-1.1t-iq2-s",
+    "display_name": "Amazon Ergo",
+    "family": "Ergo",
+    "generation": "current",
+    "params_b": 1105.55,
+    "active_params_b": 55.0,
+    "quantisation": "IQ2_S",
+    "weights_gb": 361.23,
+    "kv_cache_gb_per_8k": 0.638,
+    "architecture": {
+      "n_layers": 64,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "full_attention_layers": 16,
+      "sliding_window_layers": 48,
+      "sliding_window": 512,
+      "note": "64 layers in a repeating group of four: three cap their keys and values at a 512-token window and the fourth caches the whole context. So 16 layers grow, at eight key-value heads by 128 wide, 4,096 bytes a token each and 65,536 bytes a token across the model, and the other 48 stop at 0.10 GB of cache between them however long the context runs. Against 361.23 GB of weights that is almost nothing at a working window, and the whole 1M window costs about 68.8 GB. llama.cpp reads the pattern itself and gives the 16 growing layers no positional encoding at all, applying RoPE only to the windowed ones."
+    },
+    "vision": null,
+    "capabilities": {
+      "summarisation": "unknown",
+      "translation": "unknown",
+      "everyday_coding": "unknown",
+      "complex_reasoning": "unknown",
+      "agentic": "unknown"
+    },
+    "capability_note": "Not yet rated: released after our last ratings pass. Amazon's first open-weights model and the largest thing this site prices: 1.1 trillion parameters, 55 billion of them read for each token from 8 of 256 routed experts plus one shared, built for software engineering and long agent runs. Amazon publishes it at MXFP4, a 622 GB download that no machine here comes close to holding. What is priced on this page is a two-bit community requantisation, Firworks' importance-matrix IQ2_S, 361.23 GB across nine shards at 2.61 bits a parameter, and that one file is the only reason the model appears here at all: 384 GB is what the roomiest machine on this site hands a model, and Ergo's weights clear it by about 23 GB. The quantiser reports a perplexity of 3.27 over 1,024 tokens of calibration text and says the file loads on llama.cpp master with no metadata overrides, which the merged support for the architecture bears out. What nobody has measured is what the two bits cost in quality: Amazon's own benchmark figures are for the MXFP4 build, and renting Ergo by the token buys that build rather than this one. The cache is the easy half. Three layers in every four stop at a 512-token window, so only 16 of the 64 grow with the context: 32k costs 2.2 GB, and even the 256k this calculator reaches costs 17.3 GB, which keeps the whole model inside 384 GB at every window on the slider. The native 1M window is the exception, at 68.8 GB of cache and 430 GB in all. Two machines here hand a model 384 GB and only one of them has a price: the Mac Studio M3 Ultra with 512 GB, discontinued in August 2026 at $9,499, so running Ergo at home is a question about a second-hand machine. It reads text only, and Amazon caps a single response at 128k tokens. The terms are permissive for what this page is about: Amazon allows you to run, fine-tune, redistribute and sell the weights, and asks for a separate agreement only from a model-as-a-service business turning over more than $20 million a year.",
+    "cloud_equivalent": {
+      "name": "Amazon Ergo",
+      "input_price_per_mtok": 0.765,
+      "output_price_per_mtok": 2.385,
+      "source": "OpenRouter, cheapest of 14 active endpoints: Chutes at MXFP4",
+      "source_url": "https://openrouter.ai/amazon/ergo-1.0",
+      "is_exact_match": true,
+      "checked": "2026-12-08",
+      "note": "An exact match, and an unusually well-served one for a model this size: 14 OpenRouter endpoints rent Ergo, and the cheapest is Chutes at $0.765 in and $2.385 out, serving the full 1M window at Amazon's released MXFP4 precision. Amazon's own Bedrock listing is $1 and $3. Every endpoint rents the MXFP4 build, so the hosted side of the sums here is the better of the two files: the local side is a two-bit requantisation of the same weights."
+    },
+    "license": "Amazon Ergo Open-Weights License",
+    "max_context_tokens": 1048576,
+    "max_context_note": "1M, which the GGUF counts natively; Amazon's recommended settings cap a single response at 128k",
+    "frontier_equivalent": {
+      "tier": null,
+      "score": null,
+      "score_note": null,
+      "estimated": null,
+      "basis": "Artificial Analysis scores it 38 on Intelligence Index v5.0.2, a later version of the index than the v4.3 the bands here are set from, so it is not placed in them.",
+      "url": "https://artificialanalysis.ai/models/amazon-ergo",
+      "checked": "2026-12-08",
+      "index_version": "v4.3"
+    },
+    "sources": [
+      "https://huggingface.co/Amazon-FMR/Ergo",
+      "https://huggingface.co/Firworks/Ergo-IQ2_S-GGUF",
+      "https://openrouter.ai/amazon/ergo-1.0",
+      "https://artificialanalysis.ai/models/amazon-ergo"
+    ],
+    "TODO": "Capability ratings needed. Parameters are the GGUF tensor table's own count, 1,105,550,933,760, which the card's 1.1T rounds to, and 55B active is the card's figure for 8 of 256 routed experts plus one shared. Weights are the nine shards of Firworks/Ergo-IQ2_S-GGUF summed, 361,226,377,120 bytes over 1,149 tensors, read 2026-12-08: 2.61 bits a parameter, which the repository's recipe accounts for, with the routed experts at IQ2_S and attention, shared experts, the one dense layer and the token embeddings at Q4_K, the output head at Q6_K and the routers, biases and norms left at F32. ggml-org publishes the released MXFP4 at 621,969,479,840 bytes and unsloth publishes nothing for this model; antirez's 368,112,467,968-byte IQ2_XXS/Q2_K build is for his own DwarfStar runtime and expects SSD streaming, so the file priced here is the one its publisher verified end to end on llama.cpp. The cache geometry is that file's own GGUF header, read today by a ranged request against the first shard: general.architecture ergo, block_count 64, embedding_length 8192, attention.head_count 64, head_count_kv 8, attention.key_length and value_length 128, attention.sliding_window 512 with attention.sliding_window_pattern true on 48 layers and false on 16 in a repeating group of four, leading_dense_block_count 1, expert_count 256, expert_used_count 8, expert_shared_count 1, context_length 1048576 and rope.freq_base 1000000. llama.cpp master registers ergo in src/llama-arch.cpp and builds it in src/models/ergo.cpp, both read 2026-12-08; the loader calls load_swa_pattern with a stride of four, sets rope_pattern from the window pattern so the growing layers are NoPE, and creates every tensor the quantiser's recipe lists, ffn_post_shexp_norm included. Support merged as ggml-org/llama.cpp#33485 on 2026-12-02. The licence terms are the repository's own LICENSE.md at https://huggingface.co/Amazon-FMR/Ergo/raw/main/LICENSE.md, read 2026-12-08; it is not in the Sources line because sourceKind() has no marker for a licence file in a Hugging Face repository and the line would print Amazon-FMR/Ergo twice."
   }
 ]

@@ -6,24 +6,24 @@
       "changed": "2026-09-27"
     },
     "/best-gpu/": {
-      "hash": "11983a2f7647975c",
-      "changed": "2026-12-07"
+      "hash": "c60af5adc621db36",
+      "changed": "2026-12-08"
     },
     "/best/": {
       "hash": "c171ff19be60ab95",
       "changed": "2026-11-29"
     },
     "/compare/": {
-      "hash": "190ccdc63d70f059",
-      "changed": "2026-12-07"
+      "hash": "9a4d3b51cefaaff8",
+      "changed": "2026-12-08"
     },
     "/compare/amd-radeon-ai-pro-r9700-32gb-vs-nvidia-geforce-rtx-3060-12gb/": {
-      "hash": "a33a63a94ed3570e",
-      "changed": "2026-12-07"
+      "hash": "3c024c2b2bdb1d4a",
+      "changed": "2026-12-08"
     },
     "/compare/amd-radeon-ai-pro-r9700-32gb-vs-nvidia-geforce-rtx-4080-16gb/": {
-      "hash": "ac1df2d79f93bb8b",
-      "changed": "2026-12-07"
+      "hash": "3d5f40e02e3dc48c",
+      "changed": "2026-12-08"
     },
     "/compare/beam-1-0-501b-a23b-ud-q4-vs-inkling-small-ud-q4/": {
       "hash": "eeccd6a9ee5b138d",
@@ -82,28 +82,28 @@
       "changed": "2026-12-07"
     },
     "/compare/dgx-spark-gb10-grace-blackwell-128gb-vs-amd-radeon-ai-pro-r9700-32gb/": {
-      "hash": "18944cf977b43ecb",
-      "changed": "2026-12-07"
+      "hash": "857bfa0c3809696b",
+      "changed": "2026-12-08"
     },
     "/compare/dgx-spark-gb10-grace-blackwell-128gb-vs-macbook-air-m5-15-inch-16gb/": {
-      "hash": "8de6528959a85c92",
-      "changed": "2026-12-07"
+      "hash": "ec4866f92c766bda",
+      "changed": "2026-12-08"
     },
     "/compare/dgx-spark-gb10-grace-blackwell-128gb-vs-macbook-pro-m5-pro-16-inch-64gb/": {
-      "hash": "75604864d01e2641",
-      "changed": "2026-12-07"
+      "hash": "e7289b9867fe248a",
+      "changed": "2026-12-08"
     },
     "/compare/dgx-spark-gb10-grace-blackwell-128gb-vs-nvidia-rtx-pro-6000-blackwell-96gb/": {
-      "hash": "75b23cd6f55fcc43",
-      "changed": "2026-12-07"
+      "hash": "6590a5ea26c00d9e",
+      "changed": "2026-12-08"
     },
     "/compare/dgx-spark-gb10-grace-blackwell-128gb-vs-strix-halo-corsair-ai-workstation-300-128gb/": {
-      "hash": "3ef7d45dd36faebd",
-      "changed": "2026-12-07"
+      "hash": "64761b1c9c74b65c",
+      "changed": "2026-12-08"
     },
     "/compare/dgx-spark-gb10-grace-blackwell-128gb-vs-strix-halo-gmktec-evo-x2-128gb/": {
-      "hash": "990646f6b2e3dc1a",
-      "changed": "2026-12-07"
+      "hash": "1136ccc0429e127e",
+      "changed": "2026-12-08"
     },
     "/compare/gemma-3-12b-q4-vs-gemma-4-12b-q4/": {
       "hash": "e4b50f470b6d5fba",
@@ -182,8 +182,8 @@
       "changed": "2026-11-18"
     },
     "/compare/glm-5-3-flash-ud-q4-vs-ling-3-1-flash-q4/": {
-      "hash": "1149e2163cabfda0",
-      "changed": "2026-11-18"
+      "hash": "8912f50df5211317",
+      "changed": "2026-12-08"
     },
     "/compare/gpt-oss-120b-mxfp4-vs-ling-3-0-tiny-q4/": {
       "hash": "6fa604fe17796f9c",
@@ -277,9 +277,13 @@
       "hash": "fb3a872b41f79f00",
       "changed": "2026-12-04"
     },
+    "/compare/ling-3-1-flash-q4-vs-ergo-1-1t-iq2-s/": {
+      "hash": "a92414333e54388a",
+      "changed": "2026-12-08"
+    },
     "/compare/ling-3-1-flash-q4-vs-qwen3-8-flash-next-q4/": {
-      "hash": "d167120ec236bcb7",
-      "changed": "2026-10-27"
+      "hash": "c72ff4c9dddfea0d",
+      "changed": "2026-12-08"
     },
     "/compare/ling-3-2-air-q4-vs-mistral-medium-3-5-128b-q4/": {
       "hash": "dc50a47e48c797ee",
@@ -306,256 +310,256 @@
       "changed": "2026-10-19"
     },
     "/compare/mac-mini-m4-16gb-vs-mac-mini-m6-16gb/": {
-      "hash": "0f33a19edb969fbd",
-      "changed": "2026-12-07"
+      "hash": "39181ac46151589e",
+      "changed": "2026-12-08"
     },
     "/compare/mac-mini-m4-24gb-vs-mac-mini-m6-24gb/": {
-      "hash": "f134a5001b38ddf1",
-      "changed": "2026-12-07"
+      "hash": "29c5991623e2bf2f",
+      "changed": "2026-12-08"
     },
     "/compare/mac-mini-m4-32gb-vs-mac-mini-m6-32gb/": {
-      "hash": "ac604aa42b3f2367",
-      "changed": "2026-12-07"
+      "hash": "a5be66f54486ca99",
+      "changed": "2026-12-08"
     },
     "/compare/mac-mini-m4-pro-24gb-vs-mac-mini-m5-pro-24gb/": {
-      "hash": "d02d1f5180a20ed7",
-      "changed": "2026-12-07"
+      "hash": "1936a577b51e3bc5",
+      "changed": "2026-12-08"
     },
     "/compare/mac-mini-m4-pro-48gb-vs-mac-mini-m5-pro-48gb/": {
-      "hash": "6300db63aa1f51f0",
-      "changed": "2026-12-07"
+      "hash": "246226fbe7ae5cf3",
+      "changed": "2026-12-08"
     },
     "/compare/mac-mini-m4-pro-64gb-vs-mac-mini-m5-pro-64gb/": {
-      "hash": "d7afcf90db791d9a",
-      "changed": "2026-12-07"
+      "hash": "500d231133d78ee1",
+      "changed": "2026-12-08"
     },
     "/compare/mac-mini-m5-pro-24gb-vs-amd-radeon-ai-pro-r9700-32gb/": {
-      "hash": "69021cb23479f4bd",
-      "changed": "2026-12-07"
+      "hash": "132ff2fdc8ddf217",
+      "changed": "2026-12-08"
     },
     "/compare/mac-mini-m5-pro-24gb-vs-dgx-spark-gb10-grace-blackwell-128gb/": {
-      "hash": "a74bceffe0ad0186",
-      "changed": "2026-12-07"
+      "hash": "f4ec39a6ebc614b6",
+      "changed": "2026-12-08"
     },
     "/compare/mac-mini-m5-pro-24gb-vs-mac-mini-m5-pro-48gb/": {
-      "hash": "c421c5ac991d70f0",
-      "changed": "2026-12-07"
+      "hash": "38dfae0112d44cf3",
+      "changed": "2026-12-08"
     },
     "/compare/mac-mini-m5-pro-24gb-vs-mac-mini-m5-pro-64gb/": {
-      "hash": "978dda8c51ab0274",
-      "changed": "2026-12-07"
+      "hash": "5e9ea29b3400d18f",
+      "changed": "2026-12-08"
     },
     "/compare/mac-mini-m5-pro-24gb-vs-mac-studio-m5-max-128gb/": {
-      "hash": "3981e8352111114a",
-      "changed": "2026-12-07"
+      "hash": "39c72b187021e68a",
+      "changed": "2026-12-08"
     },
     "/compare/mac-mini-m5-pro-24gb-vs-macbook-air-m5-15-inch-16gb/": {
-      "hash": "37b2e0ec09817976",
-      "changed": "2026-12-07"
+      "hash": "b2c8455358357498",
+      "changed": "2026-12-08"
     },
     "/compare/mac-mini-m5-pro-24gb-vs-macbook-pro-m5-pro-16-inch-64gb/": {
-      "hash": "8f84ecf44c53d82e",
-      "changed": "2026-12-07"
+      "hash": "ff193d12957b0226",
+      "changed": "2026-12-08"
     },
     "/compare/mac-mini-m5-pro-24gb-vs-nvidia-rtx-pro-6000-blackwell-96gb/": {
-      "hash": "6aed599d3d9234b9",
-      "changed": "2026-12-07"
+      "hash": "f49c64a94adf376b",
+      "changed": "2026-12-08"
     },
     "/compare/mac-mini-m5-pro-24gb-vs-strix-halo-corsair-ai-workstation-300-64gb/": {
-      "hash": "2d58fbaa3b26fdf2",
-      "changed": "2026-12-07"
+      "hash": "c83befd40a6630c3",
+      "changed": "2026-12-08"
     },
     "/compare/mac-mini-m5-pro-24gb-vs-strix-halo-gmktec-evo-x2-128gb/": {
-      "hash": "c15eb95ae99d1bad",
-      "changed": "2026-12-07"
+      "hash": "2dc6547bea54f68f",
+      "changed": "2026-12-08"
     },
     "/compare/mac-mini-m5-pro-48gb-vs-mac-mini-m5-pro-64gb/": {
-      "hash": "c81ddf69fd4303a8",
-      "changed": "2026-12-07"
+      "hash": "ff06bccd7eb78150",
+      "changed": "2026-12-08"
     },
     "/compare/mac-mini-m5-pro-48gb-vs-macbook-pro-m5-14-inch-32gb/": {
-      "hash": "230dfd4453e627c4",
-      "changed": "2026-12-07"
+      "hash": "2f8bd43fa8171934",
+      "changed": "2026-12-08"
     },
     "/compare/mac-mini-m6-16gb-vs-mac-mini-m6-24gb/": {
-      "hash": "e7c4dda5bb99c39a",
-      "changed": "2026-12-07"
+      "hash": "ad3de72a23c2c588",
+      "changed": "2026-12-08"
     },
     "/compare/mac-mini-m6-16gb-vs-mac-mini-m6-32gb/": {
-      "hash": "6f4444fc50bc4db3",
-      "changed": "2026-12-07"
+      "hash": "8233cd283b512aaa",
+      "changed": "2026-12-08"
     },
     "/compare/mac-mini-m6-24gb-vs-mac-mini-m6-32gb/": {
-      "hash": "f76e66c12ffc8495",
-      "changed": "2026-12-07"
+      "hash": "23b5413493b12be9",
+      "changed": "2026-12-08"
     },
     "/compare/mac-mini-m6-32gb-vs-amd-radeon-ai-pro-r9700-32gb/": {
-      "hash": "101f35ceacac9b66",
-      "changed": "2026-12-07"
+      "hash": "09a24f8b52186f50",
+      "changed": "2026-12-08"
     },
     "/compare/mac-mini-m6-32gb-vs-macbook-air-m5-13-inch-16gb/": {
-      "hash": "351ce65454e86791",
-      "changed": "2026-12-07"
+      "hash": "1fb1c3e4ab5f3823",
+      "changed": "2026-12-08"
     },
     "/compare/mac-studio-m3-ultra-256gb-vs-mac-studio-m5-ultra-256gb/": {
-      "hash": "1437e7749a129855",
-      "changed": "2026-12-07"
+      "hash": "afbee0b5337803d3",
+      "changed": "2026-12-08"
     },
     "/compare/mac-studio-m3-ultra-96gb-vs-mac-studio-m5-ultra-96gb/": {
-      "hash": "7012dd516ea52345",
-      "changed": "2026-12-07"
+      "hash": "945e96ae917270ac",
+      "changed": "2026-12-08"
     },
     "/compare/mac-studio-m4-max-128gb-vs-mac-studio-m5-max-128gb/": {
-      "hash": "70415a59121d0b6c",
-      "changed": "2026-12-07"
+      "hash": "2e5d0390a9b3bec6",
+      "changed": "2026-12-08"
     },
     "/compare/mac-studio-m4-max-36gb-vs-mac-studio-m5-max-36gb/": {
-      "hash": "46cba20a70f3e8ab",
-      "changed": "2026-12-07"
+      "hash": "1eb5ac7a2c5fe649",
+      "changed": "2026-12-08"
     },
     "/compare/mac-studio-m4-max-48gb-vs-mac-studio-m5-max-48gb/": {
-      "hash": "512f24fe8fd8d014",
-      "changed": "2026-12-07"
+      "hash": "a2d0af6288a2b322",
+      "changed": "2026-12-08"
     },
     "/compare/mac-studio-m4-max-64gb-vs-mac-studio-m5-max-64gb/": {
-      "hash": "8edd390a8b0044e5",
-      "changed": "2026-12-07"
+      "hash": "d8d5af39e581e489",
+      "changed": "2026-12-08"
     },
     "/compare/mac-studio-m5-max-128gb-vs-amd-radeon-ai-pro-r9700-32gb/": {
-      "hash": "1532dd6afb680e46",
-      "changed": "2026-12-07"
+      "hash": "cc2a13c775a2973b",
+      "changed": "2026-12-08"
     },
     "/compare/mac-studio-m5-max-128gb-vs-dgx-spark-gb10-grace-blackwell-128gb/": {
-      "hash": "6fa8f3d1be2ef1c0",
-      "changed": "2026-12-07"
+      "hash": "a917c49af0a57138",
+      "changed": "2026-12-08"
     },
     "/compare/mac-studio-m5-max-128gb-vs-macbook-air-m5-15-inch-16gb/": {
-      "hash": "34cbcd47bf6fb2d7",
-      "changed": "2026-12-07"
+      "hash": "420a9601185e8883",
+      "changed": "2026-12-08"
     },
     "/compare/mac-studio-m5-max-128gb-vs-macbook-pro-m5-pro-16-inch-64gb/": {
-      "hash": "9e81930130f1daa7",
-      "changed": "2026-12-07"
+      "hash": "7b340ac35473cdb1",
+      "changed": "2026-12-08"
     },
     "/compare/mac-studio-m5-max-128gb-vs-nvidia-rtx-pro-6000-blackwell-96gb/": {
-      "hash": "0ef685741ec2fa07",
-      "changed": "2026-12-07"
+      "hash": "54ff8be74d8f6d4a",
+      "changed": "2026-12-08"
     },
     "/compare/mac-studio-m5-max-128gb-vs-strix-halo-gmktec-evo-x2-128gb/": {
-      "hash": "be42bdb30a5f90d1",
-      "changed": "2026-12-07"
+      "hash": "1cb16ba09feae64d",
+      "changed": "2026-12-08"
     },
     "/compare/mac-studio-m5-max-36gb-vs-mac-mini-m5-pro-64gb/": {
-      "hash": "28d70b82b8c7a25a",
-      "changed": "2026-12-07"
+      "hash": "f8454f4ae1f7f91e",
+      "changed": "2026-12-08"
     },
     "/compare/mac-studio-m5-max-36gb-vs-mac-studio-m5-max-48gb/": {
-      "hash": "ce9907e5fda99965",
-      "changed": "2026-12-07"
+      "hash": "7be0390bc4ed9af8",
+      "changed": "2026-12-08"
     },
     "/compare/mac-studio-m5-max-48gb-vs-mac-studio-m5-max-128gb/": {
-      "hash": "8901d7b0df53001f",
-      "changed": "2026-12-07"
+      "hash": "3eee42c1b26ab2c6",
+      "changed": "2026-12-08"
     },
     "/compare/mac-studio-m5-max-48gb-vs-mac-studio-m5-max-64gb/": {
-      "hash": "1a3098e0d27fcbb0",
-      "changed": "2026-12-07"
+      "hash": "af8b9657e423d6a5",
+      "changed": "2026-12-08"
     },
     "/compare/mac-studio-m5-max-64gb-vs-mac-studio-m5-max-128gb/": {
-      "hash": "ce8c9ea36f8ef69e",
-      "changed": "2026-12-07"
+      "hash": "6e8fa3aa1f9af4f7",
+      "changed": "2026-12-08"
     },
     "/compare/mac-studio-m5-max-64gb-vs-strix-halo-gmktec-evo-x2-128gb/": {
-      "hash": "9c743f3f3995f06b",
-      "changed": "2026-12-07"
+      "hash": "8a37a3c97fb8f384",
+      "changed": "2026-12-08"
     },
     "/compare/mac-studio-m5-ultra-96gb-vs-mac-studio-m5-ultra-256gb/": {
-      "hash": "551370e66016dd5c",
-      "changed": "2026-12-07"
+      "hash": "75b67015ecf5ee40",
+      "changed": "2026-12-08"
     },
     "/compare/mac-studio-m5-ultra-96gb-vs-strix-halo-hp-z2-mini-g1a-128gb/": {
-      "hash": "41d8501abac9651e",
-      "changed": "2026-12-07"
+      "hash": "2c4a55fa67ea50fb",
+      "changed": "2026-12-08"
     },
     "/compare/macbook-air-m5-13-inch-16gb-vs-macbook-air-m5-15-inch-16gb/": {
-      "hash": "ad99d89176e0983f",
-      "changed": "2026-12-07"
+      "hash": "82f9559eb79c4c36",
+      "changed": "2026-12-08"
     },
     "/compare/macbook-air-m5-15-inch-16gb-vs-amd-radeon-ai-pro-r9700-32gb/": {
-      "hash": "bb69abaed7f9fbfd",
-      "changed": "2026-12-07"
+      "hash": "90eed83cdea770f7",
+      "changed": "2026-12-08"
     },
     "/compare/macbook-air-m5-15-inch-16gb-vs-macbook-pro-m5-pro-16-inch-64gb/": {
-      "hash": "eaf90d70b315fe82",
-      "changed": "2026-12-07"
+      "hash": "a0f81212cc5cdd65",
+      "changed": "2026-12-08"
     },
     "/compare/macbook-air-m5-15-inch-16gb-vs-nvidia-rtx-pro-6000-blackwell-96gb/": {
-      "hash": "30918cc9b6ee280d",
-      "changed": "2026-12-07"
+      "hash": "de164f64c5906176",
+      "changed": "2026-12-08"
     },
     "/compare/macbook-pro-m5-14-inch-16gb-vs-macbook-pro-m5-14-inch-32gb/": {
-      "hash": "e39c828011999e0b",
-      "changed": "2026-12-07"
+      "hash": "0abef7e9d1a607a2",
+      "changed": "2026-12-08"
     },
     "/compare/macbook-pro-m5-14-inch-32gb-vs-mac-studio-m5-max-36gb/": {
-      "hash": "5b2299efc127b196",
-      "changed": "2026-12-07"
+      "hash": "65e8ec3bf3c0433a",
+      "changed": "2026-12-08"
     },
     "/compare/macbook-pro-m5-max-16-inch-48gb-vs-mac-studio-m5-max-128gb/": {
-      "hash": "949a4840f5550044",
-      "changed": "2026-12-07"
+      "hash": "d389503f93b27761",
+      "changed": "2026-12-08"
     },
     "/compare/macbook-pro-m5-max-16-inch-48gb-vs-macbook-pro-m5-max-16-inch-128gb/": {
-      "hash": "0741e634a615b29f",
-      "changed": "2026-12-07"
+      "hash": "a603f66579963bc4",
+      "changed": "2026-12-08"
     },
     "/compare/macbook-pro-m5-max-16-inch-48gb-vs-macbook-pro-m5-max-16-inch-64gb/": {
-      "hash": "5c103c160edfd76a",
-      "changed": "2026-12-07"
+      "hash": "9c3a2dfa17b57a02",
+      "changed": "2026-12-08"
     },
     "/compare/macbook-pro-m5-max-16-inch-64gb-vs-mac-studio-m5-ultra-96gb/": {
-      "hash": "d2864976768ec5c2",
-      "changed": "2026-12-07"
+      "hash": "9780f1afed56d867",
+      "changed": "2026-12-08"
     },
     "/compare/macbook-pro-m5-max-16-inch-64gb-vs-macbook-pro-m5-max-16-inch-128gb/": {
-      "hash": "52a2277c73f6ee7d",
-      "changed": "2026-12-07"
+      "hash": "fbb3df946234d6f1",
+      "changed": "2026-12-08"
     },
     "/compare/macbook-pro-m5-pro-16-inch-24gb-vs-mac-studio-m5-max-48gb/": {
-      "hash": "d4f4fabd474a8093",
-      "changed": "2026-12-07"
+      "hash": "4eabe7f06dced87d",
+      "changed": "2026-12-08"
     },
     "/compare/macbook-pro-m5-pro-16-inch-24gb-vs-macbook-pro-m5-pro-16-inch-48gb/": {
-      "hash": "1a6a77f22ca8b0ee",
-      "changed": "2026-12-07"
+      "hash": "a6a27aecbe67e6d3",
+      "changed": "2026-12-08"
     },
     "/compare/macbook-pro-m5-pro-16-inch-24gb-vs-macbook-pro-m5-pro-16-inch-64gb/": {
-      "hash": "995b18bab2b41dcc",
-      "changed": "2026-12-07"
+      "hash": "924031968a6b74e3",
+      "changed": "2026-12-08"
     },
     "/compare/macbook-pro-m5-pro-16-inch-48gb-vs-macbook-pro-m5-pro-16-inch-64gb/": {
-      "hash": "ec9704c440b7f982",
-      "changed": "2026-12-07"
+      "hash": "2307bf8b676d42ec",
+      "changed": "2026-12-08"
     },
     "/compare/macbook-pro-m5-pro-16-inch-48gb-vs-strix-halo-gmktec-evo-x3-128gb/": {
-      "hash": "ccdbfa7a8088d897",
-      "changed": "2026-12-07"
+      "hash": "19160add98c832df",
+      "changed": "2026-12-08"
     },
     "/compare/macbook-pro-m5-pro-16-inch-48gb-vs-strix-halo-minisforum-ms-s1-max-128gb/": {
-      "hash": "a6dacf29bcef11e4",
-      "changed": "2026-12-07"
+      "hash": "9bdd22b135f30cb1",
+      "changed": "2026-12-08"
     },
     "/compare/macbook-pro-m5-pro-16-inch-64gb-vs-amd-radeon-ai-pro-r9700-32gb/": {
-      "hash": "eccd90af9e9e12ee",
-      "changed": "2026-12-07"
+      "hash": "dce62f9b038493f7",
+      "changed": "2026-12-08"
     },
     "/compare/macbook-pro-m5-pro-16-inch-64gb-vs-nvidia-rtx-pro-6000-blackwell-96gb/": {
-      "hash": "20e765cf258092ad",
-      "changed": "2026-12-07"
+      "hash": "78f3631c5f1d9b65",
+      "changed": "2026-12-08"
     },
     "/compare/macbook-pro-m5-pro-16-inch-64gb-vs-strix-halo-beelink-gtr9-pro-128gb/": {
-      "hash": "05084592278bd8dc",
-      "changed": "2026-12-07"
+      "hash": "a9eb771f2e767e7a",
+      "changed": "2026-12-08"
     },
     "/compare/minicpm5-2b-q4-vs-qwen3-5-4b-q4/": {
       "hash": "5e45ec5ac4b7316c",
@@ -634,84 +638,84 @@
       "changed": "2026-11-07"
     },
     "/compare/nvidia-geforce-rtx-3090-24gb-vs-amd-radeon-ai-pro-r9700-32gb/": {
-      "hash": "aeb1796be6ad385f",
-      "changed": "2026-12-07"
+      "hash": "a54d59f499e89e77",
+      "changed": "2026-12-08"
     },
     "/compare/nvidia-geforce-rtx-3090-24gb-vs-nvidia-geforce-rtx-3060-12gb/": {
-      "hash": "f1ba7a16e6965413",
-      "changed": "2026-12-07"
+      "hash": "eb66ef5ecf6a54c9",
+      "changed": "2026-12-08"
     },
     "/compare/nvidia-geforce-rtx-3090-24gb-vs-nvidia-geforce-rtx-4080-16gb/": {
-      "hash": "41d6e1ebffca366a",
-      "changed": "2026-12-07"
+      "hash": "42e6e719b51c21f7",
+      "changed": "2026-12-08"
     },
     "/compare/nvidia-geforce-rtx-4080-16gb-vs-nvidia-geforce-rtx-3060-12gb/": {
-      "hash": "247f6efaf969c282",
-      "changed": "2026-12-07"
+      "hash": "76786e6c3f0952b4",
+      "changed": "2026-12-08"
     },
     "/compare/nvidia-geforce-rtx-4090-24gb-vs-amd-radeon-ai-pro-r9700-32gb/": {
-      "hash": "93af7bf01f2c7ffd",
-      "changed": "2026-12-07"
+      "hash": "99320a2a1c09edc9",
+      "changed": "2026-12-08"
     },
     "/compare/nvidia-geforce-rtx-4090-24gb-vs-nvidia-geforce-rtx-3060-12gb/": {
-      "hash": "6d861b2c022d2b29",
-      "changed": "2026-12-07"
+      "hash": "d9009ce3109cd285",
+      "changed": "2026-12-08"
     },
     "/compare/nvidia-geforce-rtx-4090-24gb-vs-nvidia-geforce-rtx-3090-24gb/": {
-      "hash": "33477534faa0471f",
-      "changed": "2026-12-07"
+      "hash": "31f3e29c673a4d91",
+      "changed": "2026-12-08"
     },
     "/compare/nvidia-geforce-rtx-4090-24gb-vs-nvidia-geforce-rtx-4080-16gb/": {
-      "hash": "492cd5996561308e",
-      "changed": "2026-12-07"
+      "hash": "a96066dbac83f143",
+      "changed": "2026-12-08"
     },
     "/compare/nvidia-geforce-rtx-5090-32gb-vs-amd-radeon-ai-pro-r9700-32gb/": {
-      "hash": "4e5a6cc57e679363",
-      "changed": "2026-12-07"
+      "hash": "5101de2de4b7294b",
+      "changed": "2026-12-08"
     },
     "/compare/nvidia-geforce-rtx-5090-32gb-vs-macbook-pro-m5-14-inch-16gb/": {
-      "hash": "7c3d2a2bcbc5ade5",
-      "changed": "2026-12-07"
+      "hash": "c0cdf72b48ee2815",
+      "changed": "2026-12-08"
     },
     "/compare/nvidia-geforce-rtx-5090-32gb-vs-nvidia-geforce-rtx-3060-12gb/": {
-      "hash": "c596016d5dd0b1f1",
-      "changed": "2026-12-07"
+      "hash": "2c0db360f92a4a26",
+      "changed": "2026-12-08"
     },
     "/compare/nvidia-geforce-rtx-5090-32gb-vs-nvidia-geforce-rtx-3090-24gb/": {
-      "hash": "f8881099efb2b3a0",
-      "changed": "2026-12-07"
+      "hash": "b0cd496396442f01",
+      "changed": "2026-12-08"
     },
     "/compare/nvidia-geforce-rtx-5090-32gb-vs-nvidia-geforce-rtx-4080-16gb/": {
-      "hash": "04931efe479bc041",
-      "changed": "2026-12-07"
+      "hash": "ce42ac66a92b409b",
+      "changed": "2026-12-08"
     },
     "/compare/nvidia-geforce-rtx-5090-32gb-vs-nvidia-geforce-rtx-4090-24gb/": {
-      "hash": "8ca206968e913927",
-      "changed": "2026-12-07"
+      "hash": "964d26ca0e9ce758",
+      "changed": "2026-12-08"
     },
     "/compare/nvidia-rtx-pro-6000-blackwell-96gb-vs-amd-radeon-ai-pro-r9700-32gb/": {
-      "hash": "2da56c5075459012",
-      "changed": "2026-12-07"
+      "hash": "47436e9b5d1a0809",
+      "changed": "2026-12-08"
     },
     "/compare/nvidia-rtx-pro-6000-blackwell-96gb-vs-nvidia-geforce-rtx-3060-12gb/": {
-      "hash": "e270b4f5836700c5",
-      "changed": "2026-12-07"
+      "hash": "08b962656e8e323d",
+      "changed": "2026-12-08"
     },
     "/compare/nvidia-rtx-pro-6000-blackwell-96gb-vs-nvidia-geforce-rtx-3090-24gb/": {
-      "hash": "4faa0b04076c5978",
-      "changed": "2026-12-07"
+      "hash": "19d3deb6fb88291b",
+      "changed": "2026-12-08"
     },
     "/compare/nvidia-rtx-pro-6000-blackwell-96gb-vs-nvidia-geforce-rtx-4080-16gb/": {
-      "hash": "a15767d1dee63643",
-      "changed": "2026-12-07"
+      "hash": "a1c72e4d4d5382a6",
+      "changed": "2026-12-08"
     },
     "/compare/nvidia-rtx-pro-6000-blackwell-96gb-vs-nvidia-geforce-rtx-4090-24gb/": {
-      "hash": "2e3d01c534caf513",
-      "changed": "2026-12-07"
+      "hash": "94310e060f256463",
+      "changed": "2026-12-08"
     },
     "/compare/nvidia-rtx-pro-6000-blackwell-96gb-vs-nvidia-geforce-rtx-5090-32gb/": {
-      "hash": "ea3258e971305bec",
-      "changed": "2026-12-07"
+      "hash": "2717fe6086a065ea",
+      "changed": "2026-12-08"
     },
     "/compare/olmo-3-1-32b-instruct-q4-vs-olmo-3-1-32b-think-q4/": {
       "hash": "4da730138553897d",
@@ -870,84 +874,84 @@
       "changed": "2026-11-16"
     },
     "/compare/strix-halo-corsair-ai-workstation-300-64gb-vs-strix-halo-corsair-ai-workstation-300-128gb/": {
-      "hash": "e3a1355da05c9c28",
-      "changed": "2026-12-07"
+      "hash": "43deea8d5ed195c4",
+      "changed": "2026-12-08"
     },
     "/compare/strix-halo-framework-desktop-128gb-vs-mac-studio-m5-max-64gb/": {
-      "hash": "313c0a1d2d958804",
-      "changed": "2026-12-07"
+      "hash": "8e22bd46135e8c85",
+      "changed": "2026-12-08"
     },
     "/compare/strix-halo-framework-desktop-128gb-vs-strix-halo-beelink-gtr9-pro-128gb/": {
-      "hash": "9a5e0185fc672446",
-      "changed": "2026-12-07"
+      "hash": "05949b297616c87b",
+      "changed": "2026-12-08"
     },
     "/compare/strix-halo-framework-desktop-128gb-vs-strix-halo-corsair-ai-workstation-300-128gb/": {
-      "hash": "4c4d3ca5980f0a6a",
-      "changed": "2026-12-07"
+      "hash": "8ad464c5f1563d69",
+      "changed": "2026-12-08"
     },
     "/compare/strix-halo-framework-desktop-128gb-vs-strix-halo-gmktec-evo-x2-128gb/": {
-      "hash": "3442a005b17b46ab",
-      "changed": "2026-12-07"
+      "hash": "d0aac04c406f3978",
+      "changed": "2026-12-08"
     },
     "/compare/strix-halo-framework-desktop-128gb-vs-strix-halo-gmktec-evo-x3-128gb/": {
-      "hash": "9861878ef83fd44a",
-      "changed": "2026-12-07"
+      "hash": "4b44bb29fb41b6b4",
+      "changed": "2026-12-08"
     },
     "/compare/strix-halo-framework-desktop-128gb-vs-strix-halo-hp-z2-mini-g1a-128gb/": {
-      "hash": "144c0389e49a2fe9",
-      "changed": "2026-12-07"
+      "hash": "cbf128d287ed9f3b",
+      "changed": "2026-12-08"
     },
     "/compare/strix-halo-framework-desktop-128gb-vs-strix-halo-minisforum-ms-s1-max-128gb/": {
-      "hash": "0e8b582eb79c7642",
-      "changed": "2026-12-07"
+      "hash": "230735a5e36905b0",
+      "changed": "2026-12-08"
     },
     "/compare/strix-halo-framework-desktop-32gb-vs-mac-mini-m6-32gb/": {
-      "hash": "b6e22e3a341d8c62",
-      "changed": "2026-12-07"
+      "hash": "727efcb9ccbc6d0e",
+      "changed": "2026-12-08"
     },
     "/compare/strix-halo-framework-desktop-32gb-vs-strix-halo-framework-desktop-64gb/": {
-      "hash": "1acb382e74d3aa01",
-      "changed": "2026-12-07"
+      "hash": "49d0a53982400324",
+      "changed": "2026-12-08"
     },
     "/compare/strix-halo-framework-desktop-64gb-vs-nvidia-geforce-rtx-5090-32gb/": {
-      "hash": "c4039260d3b7fbb9",
-      "changed": "2026-12-07"
+      "hash": "580ea32eeb414c48",
+      "changed": "2026-12-08"
     },
     "/compare/strix-halo-framework-desktop-64gb-vs-strix-halo-framework-desktop-128gb/": {
-      "hash": "a09533013824aae4",
-      "changed": "2026-12-07"
+      "hash": "d731bcfc5608c674",
+      "changed": "2026-12-08"
     },
     "/compare/strix-halo-framework-desktop-64gb-vs-strix-halo-gmktec-evo-x2-64gb/": {
-      "hash": "58db56db01b0b709",
-      "changed": "2026-12-07"
+      "hash": "603810b21416101f",
+      "changed": "2026-12-08"
     },
     "/compare/strix-halo-gmktec-evo-x2-128gb-vs-amd-radeon-ai-pro-r9700-32gb/": {
-      "hash": "7b6db9072139bb03",
-      "changed": "2026-12-07"
+      "hash": "9c6f35cb9b0959ae",
+      "changed": "2026-12-08"
     },
     "/compare/strix-halo-gmktec-evo-x2-128gb-vs-macbook-air-m5-15-inch-16gb/": {
-      "hash": "8f2a688522d49b1b",
-      "changed": "2026-12-07"
+      "hash": "a0f79411e8a3f6dd",
+      "changed": "2026-12-08"
     },
     "/compare/strix-halo-gmktec-evo-x2-128gb-vs-macbook-pro-m5-pro-16-inch-64gb/": {
-      "hash": "ff6f3a611df58302",
-      "changed": "2026-12-07"
+      "hash": "92ade68a83fe848b",
+      "changed": "2026-12-08"
     },
     "/compare/strix-halo-gmktec-evo-x2-128gb-vs-nvidia-rtx-pro-6000-blackwell-96gb/": {
-      "hash": "12347979697aca0d",
-      "changed": "2026-12-07"
+      "hash": "89aba65f9954dc4a",
+      "changed": "2026-12-08"
     },
     "/compare/strix-halo-gmktec-evo-x2-64gb-vs-mac-mini-m5-pro-48gb/": {
-      "hash": "ce38c631d439bee0",
-      "changed": "2026-12-07"
+      "hash": "efe705605532ffda",
+      "changed": "2026-12-08"
     },
     "/compare/strix-halo-gmktec-evo-x2-64gb-vs-strix-halo-gmktec-evo-x2-128gb/": {
-      "hash": "2c38d47c63e8d6d2",
-      "changed": "2026-12-07"
+      "hash": "20205ae46a11fb38",
+      "changed": "2026-12-08"
     },
     "/compare/strix-halo-minisforum-ms-s1-max-128gb-vs-macbook-pro-m5-pro-16-inch-64gb/": {
-      "hash": "77733a6754a768cf",
-      "changed": "2026-12-07"
+      "hash": "c6c99b059739fd4a",
+      "changed": "2026-12-08"
     },
     "/compare/ternary-bonsai-2-27b-q2-vs-ternary-bonsai-2-5-27b-q2/": {
       "hash": "442a94d777cd6cd2",
@@ -958,288 +962,288 @@
       "changed": "2026-10-29"
     },
     "/hardware/": {
-      "hash": "ffd5181e6e07f9c1",
-      "changed": "2026-12-07"
+      "hash": "cfdb3345ec58ba38",
+      "changed": "2026-12-08"
     },
     "/hardware/beelink-gtr9-pro-128/": {
-      "hash": "561280655322c2a3",
-      "changed": "2026-12-07"
+      "hash": "47a856090d34dd13",
+      "changed": "2026-12-08"
     },
     "/hardware/corsair-ai-workstation-300-128/": {
-      "hash": "0a7d258f666077e1",
-      "changed": "2026-12-07"
+      "hash": "8d73669a45565420",
+      "changed": "2026-12-08"
     },
     "/hardware/corsair-ai-workstation-300-64/": {
-      "hash": "4147d3359dfa2e9d",
-      "changed": "2026-12-07"
+      "hash": "a63bd460e707f4fa",
+      "changed": "2026-12-08"
     },
     "/hardware/framework-desktop-385-32/": {
-      "hash": "47c5e583fa9c10c2",
-      "changed": "2026-12-07"
+      "hash": "ee221cd7a715a9e3",
+      "changed": "2026-12-08"
     },
     "/hardware/framework-desktop-395-128/": {
-      "hash": "bd29e1c413d172db",
-      "changed": "2026-12-07"
+      "hash": "571a729010e59a1e",
+      "changed": "2026-12-08"
     },
     "/hardware/framework-desktop-395-64/": {
-      "hash": "614238b8e8716338",
-      "changed": "2026-12-07"
+      "hash": "358f6d11447d6391",
+      "changed": "2026-12-08"
     },
     "/hardware/framework-desktop-495-192/": {
-      "hash": "e5e7fa2d16c1ef03",
-      "changed": "2026-12-07"
+      "hash": "914aca8bb98ec784",
+      "changed": "2026-12-08"
     },
     "/hardware/geforce-rtx-3060-12/": {
-      "hash": "d9f7e8d75ff250c5",
-      "changed": "2026-12-07"
+      "hash": "a14c510ae913fcc5",
+      "changed": "2026-12-08"
     },
     "/hardware/geforce-rtx-3090-24/": {
-      "hash": "6394195fb3fdb439",
-      "changed": "2026-12-07"
+      "hash": "571fc6b4b1dc0921",
+      "changed": "2026-12-08"
     },
     "/hardware/geforce-rtx-4080-16/": {
-      "hash": "5eaf3b2b5aa33282",
-      "changed": "2026-12-07"
+      "hash": "33950a4c18e301b7",
+      "changed": "2026-12-08"
     },
     "/hardware/geforce-rtx-4090-24/": {
-      "hash": "7d78f4ad8856369e",
-      "changed": "2026-12-07"
+      "hash": "66fa1851312b67ff",
+      "changed": "2026-12-08"
     },
     "/hardware/geforce-rtx-5090-32/": {
-      "hash": "82959d1831317136",
-      "changed": "2026-12-07"
+      "hash": "03a8ebd326097a1e",
+      "changed": "2026-12-08"
     },
     "/hardware/gmktec-evo-x2-128/": {
-      "hash": "b4795c8a1fdee207",
-      "changed": "2026-12-07"
+      "hash": "60667469833fa1d2",
+      "changed": "2026-12-08"
     },
     "/hardware/gmktec-evo-x2-64/": {
-      "hash": "c6aa95f39a31610b",
-      "changed": "2026-12-07"
+      "hash": "eb4931fa972278d8",
+      "changed": "2026-12-08"
     },
     "/hardware/gmktec-evo-x3-128/": {
-      "hash": "d88aed26fd316cd2",
-      "changed": "2026-12-07"
+      "hash": "0ca11ff4080ea419",
+      "changed": "2026-12-08"
     },
     "/hardware/hp-z2-mini-g1a-128/": {
-      "hash": "16ad8f9e46550ca8",
-      "changed": "2026-12-07"
+      "hash": "07dc542593a8e41f",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-mini-m4-16/": {
-      "hash": "53f982f78ede0898",
-      "changed": "2026-12-07"
+      "hash": "531c0791b802d308",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-mini-m4-24/": {
-      "hash": "71c7625fae554bad",
-      "changed": "2026-12-07"
+      "hash": "d36020162e843f11",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-mini-m4-32/": {
-      "hash": "90c86e1dfd59f8b6",
-      "changed": "2026-12-07"
+      "hash": "ad295d788e7949c7",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-mini-m4-pro-24/": {
-      "hash": "0cc42b06753173f3",
-      "changed": "2026-12-07"
+      "hash": "c6a814c2682fe8ea",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-mini-m4-pro-48/": {
-      "hash": "4a62d5d40148f038",
-      "changed": "2026-12-07"
+      "hash": "a8cd063fbeb162ce",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-mini-m4-pro-64/": {
-      "hash": "9bfc9da2f7856777",
-      "changed": "2026-12-07"
+      "hash": "6acc8fcb81f757fa",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-mini-m5-pro-24/": {
-      "hash": "14c589e78f45d22f",
-      "changed": "2026-12-07"
+      "hash": "387ca039d4283a4c",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-mini-m5-pro-48/": {
-      "hash": "c354742638b92bc3",
-      "changed": "2026-12-07"
+      "hash": "367a64010c0f735e",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-mini-m5-pro-64/": {
-      "hash": "97ff9f77db55ea09",
-      "changed": "2026-12-07"
+      "hash": "e61e033c36b6bda5",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-mini-m6-16/": {
-      "hash": "9842504de88975d8",
-      "changed": "2026-12-07"
+      "hash": "48aae8430de9b00c",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-mini-m6-24/": {
-      "hash": "357612a5d734b01f",
-      "changed": "2026-12-07"
+      "hash": "340e1c97b713222b",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-mini-m6-32/": {
-      "hash": "d881dad28308a13e",
-      "changed": "2026-12-07"
+      "hash": "9a5065803c9d5e39",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-studio-m3-ultra-256/": {
-      "hash": "af4623c4b7fe96c5",
-      "changed": "2026-12-07"
+      "hash": "46e91dfe35ec4a1a",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-studio-m3-ultra-512/": {
-      "hash": "dc654b4a7873dfe2",
-      "changed": "2026-12-07"
+      "hash": "381b802ee8b1771a",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-studio-m3-ultra-96/": {
-      "hash": "79cf2a7bea1e6a69",
-      "changed": "2026-12-07"
+      "hash": "c1e173309e384de0",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-studio-m4-max-128/": {
-      "hash": "391a20b6b57c2858",
-      "changed": "2026-12-07"
+      "hash": "b9d04f0b8d900462",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-studio-m4-max-36/": {
-      "hash": "0df69a2b950d5e5c",
-      "changed": "2026-12-07"
+      "hash": "017a8936cc2808ee",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-studio-m4-max-48/": {
-      "hash": "4a6d74fa10d373c0",
-      "changed": "2026-12-07"
+      "hash": "a3941a99299a0b64",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-studio-m4-max-64/": {
-      "hash": "c0b8c6817b827166",
-      "changed": "2026-12-07"
+      "hash": "c352c7690b1ca97d",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-studio-m5-max-128/": {
-      "hash": "e27bdf5887beef80",
-      "changed": "2026-12-07"
+      "hash": "2e3bd881e90f661e",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-studio-m5-max-36/": {
-      "hash": "d98d822407c32abc",
-      "changed": "2026-12-07"
+      "hash": "aa7e7cf8e9d93918",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-studio-m5-max-48/": {
-      "hash": "728a0353d9b8ffac",
-      "changed": "2026-12-07"
+      "hash": "b236073cfad5da5b",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-studio-m5-max-64/": {
-      "hash": "f3dfb66b2ce81b0b",
-      "changed": "2026-12-07"
+      "hash": "de98fa11009d6ab8",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-studio-m5-ultra-256/": {
-      "hash": "7135f5c0c5bc61f3",
-      "changed": "2026-12-07"
+      "hash": "3bdaecf04ac507a5",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-studio-m5-ultra-512/": {
-      "hash": "0ab8679d2a4a10b2",
-      "changed": "2026-12-07"
+      "hash": "2e6cfa38be263831",
+      "changed": "2026-12-08"
     },
     "/hardware/mac-studio-m5-ultra-96/": {
-      "hash": "0b036b34dfe6219c",
-      "changed": "2026-12-07"
+      "hash": "a7c96d71a6a99154",
+      "changed": "2026-12-08"
     },
     "/hardware/macbook-air-m5-15-16/": {
-      "hash": "3bec146a234e9f4c",
-      "changed": "2026-12-07"
+      "hash": "d9eac9140817e945",
+      "changed": "2026-12-08"
     },
     "/hardware/macbook-air-m5-16/": {
-      "hash": "9621981eb09095bd",
-      "changed": "2026-12-07"
+      "hash": "dd97201516c48d9c",
+      "changed": "2026-12-08"
     },
     "/hardware/macbook-pro-14-m5-16/": {
-      "hash": "4beb2a991853a48a",
-      "changed": "2026-12-07"
+      "hash": "2852e8187bddf228",
+      "changed": "2026-12-08"
     },
     "/hardware/macbook-pro-14-m5-32/": {
-      "hash": "feace65aa2832d3a",
-      "changed": "2026-12-07"
+      "hash": "f72dbd83f5767f15",
+      "changed": "2026-12-08"
     },
     "/hardware/macbook-pro-16-m5-max-128/": {
-      "hash": "21c354823fa66d62",
-      "changed": "2026-12-07"
+      "hash": "62867491237d05f3",
+      "changed": "2026-12-08"
     },
     "/hardware/macbook-pro-16-m5-max-48/": {
-      "hash": "ed52f2d908cd8098",
-      "changed": "2026-12-07"
+      "hash": "f7bb7317d3997cae",
+      "changed": "2026-12-08"
     },
     "/hardware/macbook-pro-16-m5-max-64/": {
-      "hash": "87f23c7067151f63",
-      "changed": "2026-12-07"
+      "hash": "b8e049ae24894b7e",
+      "changed": "2026-12-08"
     },
     "/hardware/macbook-pro-16-m5-pro-24/": {
-      "hash": "bb577868dac7f252",
-      "changed": "2026-12-07"
+      "hash": "42ae3c9d4441e8f1",
+      "changed": "2026-12-08"
     },
     "/hardware/macbook-pro-16-m5-pro-48/": {
-      "hash": "cd65cf6b3d54ad21",
-      "changed": "2026-12-07"
+      "hash": "21b12cbc88115d6e",
+      "changed": "2026-12-08"
     },
     "/hardware/macbook-pro-16-m5-pro-64/": {
-      "hash": "8c9b2985c913c883",
-      "changed": "2026-12-07"
+      "hash": "77077f9190be58cc",
+      "changed": "2026-12-08"
     },
     "/hardware/minisforum-ms-s1-max-128/": {
-      "hash": "a5a45e93f994badc",
-      "changed": "2026-12-07"
+      "hash": "904d67b91f0df43c",
+      "changed": "2026-12-08"
     },
     "/hardware/nvidia-dgx-spark-128/": {
-      "hash": "738a220e7950e42c",
-      "changed": "2026-12-07"
+      "hash": "1ceae24248c96aff",
+      "changed": "2026-12-08"
     },
     "/hardware/radeon-ai-pro-r9700-32/": {
-      "hash": "7be864cffa8be059",
-      "changed": "2026-12-07"
+      "hash": "72649ebdeaa8085f",
+      "changed": "2026-12-08"
     },
     "/hardware/rtx-pro-6000-blackwell-96/": {
-      "hash": "4f01049abcc5d9c7",
-      "changed": "2026-12-07"
+      "hash": "72a02908732496ed",
+      "changed": "2026-12-08"
     },
     "/how-much-memory/": {
-      "hash": "85e8e27e9084b4ee",
-      "changed": "2026-12-07"
+      "hash": "57aa622aafbeea74",
+      "changed": "2026-12-08"
     },
     "/how-much-memory/128gb/": {
-      "hash": "8d8e562d07aa0a0f",
-      "changed": "2026-12-07"
+      "hash": "cb91aee7b1a0a814",
+      "changed": "2026-12-08"
     },
     "/how-much-memory/12gb/": {
-      "hash": "5277757998f78ae3",
-      "changed": "2026-12-07"
+      "hash": "c9b23c725e3c2caf",
+      "changed": "2026-12-08"
     },
     "/how-much-memory/16gb/": {
-      "hash": "5d1d3b508f971fb9",
-      "changed": "2026-12-07"
+      "hash": "d5a18d1b36a309d9",
+      "changed": "2026-12-08"
     },
     "/how-much-memory/192gb/": {
-      "hash": "a71a4b6951a25060",
-      "changed": "2026-12-07"
+      "hash": "e2732b7e7b9f26de",
+      "changed": "2026-12-08"
     },
     "/how-much-memory/24gb/": {
-      "hash": "5323b18bc121eba3",
-      "changed": "2026-12-07"
+      "hash": "3a35f4e28d431c85",
+      "changed": "2026-12-08"
     },
     "/how-much-memory/256gb/": {
-      "hash": "53ab2f6ce1d7be39",
-      "changed": "2026-12-07"
+      "hash": "8e864f5e19fb9135",
+      "changed": "2026-12-08"
     },
     "/how-much-memory/32gb/": {
-      "hash": "2075c24bfedf4527",
-      "changed": "2026-12-07"
+      "hash": "efe5830734360ef4",
+      "changed": "2026-12-08"
     },
     "/how-much-memory/36gb/": {
-      "hash": "549c98a3cb49837b",
-      "changed": "2026-12-07"
+      "hash": "a5498551789b992c",
+      "changed": "2026-12-08"
     },
     "/how-much-memory/48gb/": {
-      "hash": "0c6a1dcc50043fd7",
-      "changed": "2026-12-07"
+      "hash": "62d56df3a5b0442c",
+      "changed": "2026-12-08"
     },
     "/how-much-memory/512gb/": {
-      "hash": "9bb081c39d7abef2",
-      "changed": "2026-12-07"
+      "hash": "20352c25ae25a084",
+      "changed": "2026-12-08"
     },
     "/how-much-memory/64gb/": {
-      "hash": "3204ee154e41b6bd",
-      "changed": "2026-12-07"
+      "hash": "7f18bc72e4b2d9f8",
+      "changed": "2026-12-08"
     },
     "/how-much-memory/96gb/": {
-      "hash": "48f67b0fe57969df",
-      "changed": "2026-12-07"
+      "hash": "3dd25397312e165f",
+      "changed": "2026-12-08"
     },
     "/leaderboard/": {
-      "hash": "28dee4c690cfd225",
-      "changed": "2026-12-07"
+      "hash": "e1f6c42fea114613",
+      "changed": "2026-12-08"
     },
     "/local-llm-vs-api-cost/": {
       "hash": "8a2fa82b84760e27",
@@ -1280,6 +1284,10 @@
     "/models/devstral-small-2-24b-q4/": {
       "hash": "dd264e98dcb658fb",
       "changed": "2026-12-07"
+    },
+    "/models/ergo-1.1t-iq2-s/": {
+      "hash": "86eb43dd01ba5ba6",
+      "changed": "2026-12-08"
     },
     "/models/exaone-4.5-33b-q4/": {
       "hash": "613638776558ab78",
@@ -1398,8 +1406,8 @@
       "changed": "2026-12-07"
     },
     "/models/ling-3.1-flash-q4/": {
-      "hash": "94d4aeb9eaa024a4",
-      "changed": "2026-11-08"
+      "hash": "802b296f1a1224e4",
+      "changed": "2026-12-08"
     },
     "/models/ling-3.2-air-q4/": {
       "hash": "fccf631d85a07eee",

@@ -10226,7 +10226,14 @@ function checkOffMarketHolders() {
     for (const gb of sizesWant) sizes.add(gb);
 
     // every figure, out of the tables on the size page each machine is sold at
-    const need = fmtGb((m.weights_gb ?? 0) + (kvCacheGb(m, CTX) ?? 0));
+    const footprint = (m.weights_gb ?? 0) + (kvCacheGb(m, CTX) ?? 0);
+    const need = fmtGb(footprint);
+    // The size page writes that footprint to a tenth and this page writes it whole, so the
+    // two are held at the finer of the two roundings. Reading the table's figure and
+    // rounding it a second time put a seam at every half-gigabyte: Ergo's 363.478 GB prints
+    // as 363.5 there and 363 here, and a comparison of 364 against 363 called the two pages
+    // contradictory when they agree to a twentieth of a percent.
+    const needExact = fmtGb1(footprint);
     const usable: number[] = [];
     for (const hw of rows) {
       const gb = hw.unified_memory_gb;
@@ -10259,9 +10266,9 @@ function checkOffMarketHolders() {
           problems.push(`${path} says a machine sold with ${gb} GB holds it, and that page leaves it off the models that fit`);
         continue;
       }
-      const printed = fmtGb(num([...mine.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((c) => c[1])[2]));
-      if (printed !== need)
-        problems.push(`${path} needs ${need} at ${kctx} and the page about ${gb} GB says ${printed}`);
+      const printed = flat([...mine.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((c) => c[1])[2]);
+      if (printed !== needExact)
+        problems.push(`${path} needs ${needExact} at ${kctx} and the page about ${gb} GB says ${printed}`);
     }
     if (!text.endsWith(`against the ${need} ${m.display_name} needs at ${kctx}.`))
       problems.push(`${path} does not close on the ${need} it needs at ${kctx}`);

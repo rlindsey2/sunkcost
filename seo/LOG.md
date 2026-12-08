@@ -61,14 +61,10 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       solar architecture of any version, and the quantiser ships a 951-line patch to build by hand, as does the MLX build.
       Re-read it the week the architecture lands on master, because the weights fit and the cache is cheap. Raon-1-mini went in
       on 2026-12-03, MiniCPM5-15B-A2.5B on 2026-12-04, Qwen4-35B-A3B on 2026-12-05, MedGemma 2 26B-A4B on 2026-12-06 and
-      MedGemma 2 E4B on 2026-12-07.
-      **`Amazon-FMR/Ergo` is the next name and the largest thing this site has ever considered**: 1.1T parameters, 256 experts
-      with 8 per token, `ergo` on llama.cpp master, published at `mxfp4` in a 621.97 GB GGUF that runs on nothing here, and
-      `Firworks/Ergo-IQ2_S-GGUF` at 361.23 GB, which the 384 GB the Mac Studio M3 Ultra hands a model holds with about 23 GB
-      over. 14 OpenRouter endpoints rent it, cheapest $0.765 and $2.385 at Chutes, so the price would be exact. What it wants
-      is the geometry — a ranged read of a 361 GB file's header, and a cache that has to fit in 23 GB for the page to say it
-      runs at all — and a judgement on pricing a 25,615-download quantiser where unsloth has published none. Then
-      `LumineResearch/Lumine2` (2026-12-02,
+      MedGemma 2 E4B on 2026-12-07 and Amazon Ergo on 2026-12-08.
+      **A ranged read of a GGUF header is a tool this watch now has**: `curl -H "Range: bytes=0-40000000"` against the first
+      shard of Ergo's 361 GB file gave the whole key-value block, so no candidate is blocked on a file too big to download
+      again. Next is `LumineResearch/Lumine2` (2026-12-02,
       Apache 2.0) counts 9,653,104,368 parameters, the Qwen3.5 9B row's own total, so the read is whether it is those weights
       with a vision tower on top, and its GGUFs are third-party only. **Aleph-Alpha/Bienenelfe-1.1 is out**, on the ruling
       GigaChat4 and Solar-Open2 already hold, and its own GGUF card is the source: llama.cpp cannot load it until
@@ -81,6 +77,9 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       parameters in 15.03 GB of files, close to but not the same as the Inkling 2 Mini row's 26.39B at 17.63 GB, so a read of
       its card decides whether it is an alias of those weights or a row. **Xing4.1-Preview** is new to the
       watch on 2026-11-30 and wants re-reading the week a GGUF of it appears: 286.5B, which four-bit would fit here.
+      **`inclusionAI/Ling-3.2-flash`** is new on 2026-12-08, MIT, and the family already has four rows, so it is the first
+      name to re-read: 72 layers of `bailing_moe_v3_vl` with latent attention and 512 experts, published at FP8 only, and
+      its one GGUF today is a nought-download `VQ` build. The week a real GGUF of it lands it is a row.
 
 - [ ] **The Raon-1 nano row prices a file a stock llama.cpp cannot load, and nothing on its page says so.** That file's
       header declares `raon1nano`, master's architecture table has no such name (read 2026-12-03), and KRAFTON's own nano GGUF
@@ -155,9 +154,10 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       "has not been placed on it" and the table cell "not placed", over 109 pages. The sentence cannot carry the whole
       basis without bloating every one of them, so the fix is a shorter form of it, in `build-pages.ts`. Counted 2026-11-25
       off the built pages: 28 print that lede and 8 of them name a row the index has placed on a later version, 5 of the 8
-      Ling 3.2 air's, whose new family neighbour added one more. Recounted 2026-12-04 with MiniCPM5 15B-A2.5B in, which is
-      scored 11 on v5.0.2: **39 pages print that lede and 12 of them name one of the five rows the index has placed on a later
-      version**, so eleven runs of new rows have grown both halves and nothing has shrunk them.
+      Ling 3.2 air's, whose new family neighbour added one more. Recounted 2026-12-08 with Amazon Ergo in, which is scored
+      38 on v5.0.2, counting a page as naming a row where it links that row's page: **seven rows are now placed on a later
+      version, 39 pages print the lede and 11 of them name one of the seven**. Thirteen runs of new rows have grown the
+      rows and nothing has shrunk them; the page count has been 39 since 2026-12-04.
 
 - [ ] Sixteen measurements carry the source's own figure at 32k in their `notes` and nothing reads it.
       Each row in `data/throughput.json` is quoted at one window, usually empty or 4k, and this site
@@ -204,7 +204,7 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       does, so what holds them is a cross-read — the card's own modality line for one, a named superseding row in the
       data for the other, which is the same thing the Bonsai 2 item above needs from the other direction. **`lazy_weights.tensor` joined them on 2026-12-05**: it is
       the tensor a model page names as the part llama.cpp reads from disk, the page prints whatever the field says, and
-      renaming it to `token_embd.weight` passed every check. The figures beside it are all held; the name is not.
+      renaming it to `token_embd.weight` passed every check. The figures beside it are all held; the name is not. **`cloud_equivalent.is_exact_match` joined them on 2026-12-08**: it decides whether the page says you can rent this very model or only the nearest thing to it, and flipping the row added that day from true to false, with no stand-in fields beside it, passed validate, 492 tests and the build. The price itself is the same shape and has no offline answer: moving $0.765 to $0.165 moves every sum on the site and only a refetch could contradict it, so what a `checked` date buys is the knowledge that somebody looked, not that the figure is still right.
 
 - [ ] **Three figures mutation walked through that the note-figure guard does not reach.** It reads cache widths
       and gigabytes; a count of layers written in words is still prose. `full_attention_layers` plus
@@ -229,12 +229,31 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       3.5 Lightning at 6.45, which is bartowski's real Q4_K_M, where the two XHToken files that were wrong came
       to 6.89 and 8.29. 67 rows to fill, so several runs; the field and the guard are one change. It would hold the
       quantisation label with them: relabelling the row added 2026-11-29 from `Q4_K_M` to `Q8_0`, where its 8.79 GB
-      over 14.43B parameters is 4.87 bits a parameter and an eight-bit file is twice that, passed every check here. **The row added 2026-12-05 shows the same hole from the other side**: deleting its whole `lazy_weights`
+      over 14.43B parameters is 4.87 bits a parameter and an eight-bit file is twice that, passed every check here, and
+      relabelling the row added 2026-12-08 from `IQ2_S` to `Q4_K_M` passed it too at 2.61 bits. **Two of that row's
+      prose figures want the same field.** Its opening paragraph states the file at 2.61 bits a parameter, which is
+      `weights_gb` over `params_b` and could be read back today; mutation moved it to 4.61 and nothing noticed. The
+      other is the size of a build the row does not price, the publisher's own 622 GB MXFP4, which is the figure that
+      explains why a two-bit file is what this page is about and has no field behind it at all: 422 GB passed
+      everything. A sibling build's size is a weights figure like any other and belongs beside the bytes. **The row added 2026-12-05 shows the same hole from the other side**: deleting its whole `lazy_weights`
       entry passed validate, 492 tests and the build, which leaves 21.37 GB reading as the download of a 32.90 GB file
       with nothing on the page to say otherwise. A `weights_bytes` and the file's URL beside it is what would catch that,
       since the bytes and the file would then disagree with each other.
 
 ## Runs
+
+### 2026-12-08 — Amazon Ergo is priced here, and exactly one machine on this site holds 1.1T parameters
+`ergo-1.1t-iq2-s` is in `data/models.json`, the largest row here by a factor of two: Amazon's first open-weights model, 1.1T parameters with 55B active from 8 of 256 routed experts plus
+one shared, text only, a 1M window, under a licence that allows running, fine-tuning and selling the weights and wants an agreement only from a model-as-a-service business over $20M a
+year. Amazon's own MXFP4 is 621.97 GB and runs on nothing here, so the row prices Firworks' imatrix `IQ2_S`, nine shards totalling 361,226,377,120 bytes at 2.61 bits a parameter, the one
+build its publisher verified end to end on llama.cpp master with no overrides. The geometry came off that 361 GB file in a single ranged request for 40 MB of the first shard, which
+returned the whole key-value block: 64 layers, 48 capped at a 512-token window and 16 growing at 4,096 bytes a token, 0.638 GB per 8k. That is the page: 361.23 GB of weights clear the
+384 GB the roomiest machine hands a model by 23 GB, and the windowed layers keep it fitting at 256k, the longest window the slider offers; the native 1M does not, at 430 GB in all. Price
+is exact, $0.765 and $2.385 at Chutes, cheapest of 14 endpoints. One build check moved with it: `checkOffMarketHolders()` rounded the size page's own footprint a second time, putting a
+seam at every half-gigabyte; it now holds both pages at a tenth. Straight to main. Verified: 492 tests, typecheck, validate and the whole build with build:functions clean, 404 pages
+every guard passing, 2 added and none retired, the model page and the new head-to-head read rendered; of 21 mutations on the new row 8 caught and the control clean, 10 of the 13 misses
+backlog lines already and 3 new ones folded in (`is_exact_match`, bits a parameter, and a sibling build's size in prose). Watch done: Ling-3.2-flash wants a GGUF, flung-8b is out on a
+non-commercial licence and an architecture llama.cpp has never heard of. Oldest entry archived. Next: Lumine2, or Ling-3.2-flash the week a GGUF appears.
 
 ### 2026-12-07 — MedGemma 2 E4B is priced here, and 2.31 GB of its download stays in memory where Qwen4's did not
 `medgemma-2-e4b-q4` is in `data/models.json`: Google's medical post-training of Gemma 4 E4B, the small half of MedGemma 2 and the only one of the two that takes audio,
@@ -275,16 +294,3 @@ $0.18 at PrimeIntellect at the full window. Straight to main. Verified: 492 test
 guard passing, 5 added and 3 retired with a 301 (the new row needs 22.21 GB at 32k, between KAT-Coder V2.5 and Nemotron 3.5 Bolt), the model page and the leaderboard note read rendered;
 of 17 mutations 13 caught, one of the four misses closed in the same push (an off-row `lazy_weights.source_url`) and the other three backlog lines, two of them new. Watch done:
 MedGemma 2 26B-A4B and Lumine2 are new candidates, both with GGUFs. Next: Aleph-Alpha/Bienenelfe-1.1, or MedGemma 2 behind it.
-
-### 2026-12-04 — MiniCPM5 15B-A2.5B is priced here, and its own 512k window costs more than its weights
-`minicpm5-15b-a2.5b-q4` is in `data/models.json`: openbmb's on-device mixture of experts, Apache 2.0, 15.00B parameters with 2.5B active a token from 16 of 160 routed experts plus one
-shared, 9.12 GB at the publisher's own `Q4_K_M` (9,115,883,936 bytes, 4.86 bits a parameter against the 15,002,556,640 the safetensors index counts). All three fields the 2026-12-03 watch
-left open closed today: 2.5B active off the card's own Model Information table, where Artificial Analysis says 2.8B and the row says so; the window, which the GGUF counts at 524,288 like
-the config and openbmb's own vLLM and SGLang commands, so 512k with nothing to qualify; and no price, since nothing on OpenRouter's 474 models, DeepInfra's 415 or Vercel's 530 serves it
-and the one provider Artificial Analysis records is openbmb's own platform at nothing per million. So the row stands in on Qwen3.5 9B at nearest size, re-read today and unmoved at $0.0425
-and $0.0625. The page's point is the window against the download: the file's own GGUF header, read today, is `minicpm5_moe`, `block_count` 28, `head_count_kv` 2 by a 128-wide head and no
-sliding-window key at all, so every layer grows at 1,024 bytes a token, 28,672 across the model, 0.235 GB per 8k. That is 0.94 GB at 32k, which a 12 GB card holds beside the weights, and
-15.03 GB at the full 512k window, which the weights are passed at about 318,000 tokens. Straight to main. Verified: 487 tests, typecheck, validate and the whole build with build:functions
-clean, 396 pages every guard passing, 3 added and 1 retired with a 301 (Granite 4.2 8B against Qwen3 8B, which this row now sits between at 10.06 GB at 32k), the model page and a
-head-to-head read rendered; of 24 mutations 15 caught and the control clean, 5 of the 9 misses backlog lines already and 4 new on two new lines. Watch done: Qwen4-35B-A3B came out
-yesterday with 3,981 likes, `qwen4exp` already on master, and it is the next run. Next: Qwen4-35B-A3B.

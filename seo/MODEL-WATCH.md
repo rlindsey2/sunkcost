@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-07
+Last checked: 2026-12-08
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,58 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-08 · Amazon Ergo is a row, and a ranged read of a GGUF header is how it got here
+
+**`ergo-1.1t-iq2-s` is in `data/models.json`**, the largest model this site prices and the only one that runs on exactly
+one machine. [Amazon-FMR/Ergo](https://huggingface.co/Amazon-FMR/Ergo) (released 2026-12-01, 2,697 likes) is 1.1T
+parameters with 55B active from 8 of 256 routed experts plus one shared, text only, a 1M window with output capped at
+128k, knowledge to June 2026, under Amazon's own open-weights licence. Both open questions the 2026-12-07 watch left
+closed today.
+
+**The geometry came off the file by a ranged request**, which is the useful half of this run for later ones:
+`curl -H "Range: bytes=0-40000000"` against `Ergo-IQ2_S-00001-of-00009.gguf` returns the magic, the 48 key-value pairs
+and the first shard's 123 tensor records in 40 MB of a 37 GB shard, so a 361 GB file's header is one request. It reads
+`general.architecture ergo`, `block_count` 64, `embedding_length` 8192, `head_count` 64, `head_count_kv` 8,
+`key_length` and `value_length` 128, `attention.sliding_window` 512 with `sliding_window_pattern` true on 48 layers and
+false on 16 in a repeating group of four, `leading_dense_block_count` 1, `expert_count` 256, `expert_used_count` 8,
+`expert_shared_count` 1, `context_length` 1048576 and `rope.freq_base` 1000000. So 16 layers grow at 4,096 bytes a
+token each, 65,536 across the model, and the other 48 stop at 0.10 GB: **0.638 GB per 8k, 2.25 GB at 32k and 68.8 GB at
+the whole 1M window**. The quantiser's own card reports ~4.3 GiB of FP16 cache at 65,536 tokens; this geometry gives
+4,395,630,592 bytes, 4.09 GiB, and the difference is llama.cpp padding the windowed allocation rather than a
+disagreement about the shape. llama.cpp master registers `ergo` in `src/llama-arch.cpp` and builds it
+in `src/models/ergo.cpp`, both read today; the loader calls `load_swa_pattern` with a stride of four and sets
+`rope_pattern` from the window pattern, so the growing layers are NoPE. Support merged as
+[ggml-org/llama.cpp#33485](https://github.com/ggml-org/llama.cpp/pull/33485) on 2026-12-02.
+
+**Which file to price was the other question, and four repositories publish one.** Amazon's released MXFP4 is
+[ggml-org/Ergo-GGUF](https://huggingface.co/ggml-org/Ergo-GGUF) at 621,969,479,840 bytes, which nothing here holds.
+[Firworks/Ergo-IQ2_S-GGUF](https://huggingface.co/Firworks/Ergo-IQ2_S-GGUF) (27,313 downloads) is nine shards totalling
+**361,226,377,120 bytes**, 2.61 bits over the GGUF's own count of 1,105,550,933,760 parameters, with the routed experts
+at imatrix `IQ2_S`, attention and shared experts at `Q4_K`, the output head at `Q6_K` and the routers at `F32`; its card
+reports perplexity 3.2706 on 1,024 tokens and says it runs on master with no `--override-kv`. `antirez/ergo-gguf` has
+seven times the downloads at 368,112,467,968 bytes, but it is an `IQ2_XXS`/`Q2_K` build for his own DwarfStar runtime
+and expects SSD streaming, so it is not a llama.cpp file. `Tomd7/Ergo-1.0-Compact-GGUF` is 207.49 GB over a
+**731,260,545,336**-parameter tensor table, so it is a pruned model rather than this one and wants its own read.
+unsloth publishes nothing for Ergo. **So the row is Firworks' IQ2_S**, the one its publisher verified end to end.
+
+Price is an exact match: 14 OpenRouter endpoints rent Ergo, cheapest **$0.765 and $2.385** at Chutes at MXFP4 and the
+full 1M window, against Amazon's own Bedrock listing at $1 and $3. Artificial Analysis scores it **38 on Intelligence
+Index v5.0.2**. The fit is the page: 361.23 GB of weights clear the 384 GB the roomiest machine here hands a model by
+about 23 GB, and the windowed layers keep the cache small enough that it still fits at 256k, the longest the slider
+reaches. At the native 1M it does not — 430 GB in all.
+
+**Three other names, none of them a row yet.**
+[inclusionAI/Ling-3.2-flash](https://huggingface.co/inclusionAI/Ling-3.2-flash) (2026-12-07, 73 likes, MIT) is the
+closest to one: `bailing_moe_v3_vl`, 72 layers, latent attention at `kv_lora_rank` 512, 512 experts with 8 per token, a
+262,144 window and a vision tower, and the family already has four rows here. It is published at FP8 only, and the one
+GGUF of it today is `Baekpica/Ling-3.2-flash-VQ-GGUF` at nought downloads, so the weights figure has nowhere to come
+from. Re-read the week a real GGUF appears.
+[black-forest-labs/flung-8b](https://huggingface.co/black-forest-labs/flung-8b) (2026-12-04, 351 likes) is Black Forest
+Labs' first language model, a `FlungModel` "language-flow" architecture under CC-BY-NC-4.0: non-commercial, no GGUF, and
+nothing in llama.cpp's architecture table, so it is out on all three counts for now.
+`SyzygyResearch/Majorana-1` (2026-12-07) is not a model but a modelopt quantisation of Inkling 2 Mini for vLLM, so it
+changes nothing about what fits here.
 
 ### 2026-12-07 · MedGemma 2 E4B is a row, and Amazon's Ergo is the first candidate that nearly outgrows this site
 
