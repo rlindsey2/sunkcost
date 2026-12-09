@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-08
+Last checked: 2026-12-09
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,58 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-09 · Nanbeige4.3-3B is read in full and blocked on one line of arithmetic this agent may not change
+
+**[Nanbeige/Nanbeige4.3-3B](https://huggingface.co/Nanbeige/Nanbeige4.3-3B)** (2026-12-08, Apache 2.0, 363 likes) is the sibling of
+the Nanbeige4.3 33B row already here, distilled from it, and every field a row needs is in hand. It is **not addable today**, and
+the reason is worth writing down because it will come up again.
+
+What was read, all of it off the files:
+
+- **Looped Transformer.** `config.json` states `num_loops: 2` over `num_hidden_layers: 22`, and the publisher's own GGUF carries the
+  same as `nanbeige.num_loops = 2`. `modeling_nanbeige.py` calls its attention "parameter-free dispatch with a distinct KV cache
+  index for each loop", and llama.cpp master bears it out from the other side: `src/models/nanbeige.cpp` expands
+  `hparams.n_layer_all` to `n_layer_phys * n_loops` before the KV cache is allocated. So **a token is held in 44 slots from 22
+  layers of weights**, which is the Inkling 2 Mini shape and what `loop_layers: 22, loop_passes: 2` would state.
+- **Cache.** `head_count_kv` 8, `key_length` and `value_length` 128 on every layer, no sliding window of any kind: 4,096 bytes a
+  token a slot, 180,224 across the 44. **1.476 GB per 8k, 5.91 GB at 32k, 94.49 GB at the whole 512k window**, which passes the
+  weights at about 15,500 tokens — 34 times the weights at the ceiling, the widest ratio any row here would have.
+- **Weights.** The publisher's own GGUF repository, [Nanbeige4.3-3B-GGUF](https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF):
+  `Nanbeige4.3-3B-Q4_K_M.gguf` is 2,793,675,360 bytes, `general.file_type` 15, so **2.79 GB**. Q6_K is 3,722,832,480 and Q8_0
+  4,434,786,912 beside it. The header's 201 tensor records count **4,169,800,704 parameters**, of which 1,020,788,736 are the
+  untied `token_embd` and `output` pair at Q6_K, so 3.15B are the "3B non-embedding parameters" the card claims. 5.36 bits a
+  parameter, high for a Q4_K_M and explained by those two tensors.
+- **The rest.** 512k window (`context_length` 524288, stated on both cards). Apache 2.0. Text only. Artificial Analysis
+  [scores it 15 on Intelligence Index v5.0.2](https://artificialanalysis.ai/models/nanbeige4-3-3b) and records no public API, so
+  the price would be the Granite 4.2 8B stand-in the other small rows carry. Architecture `nanbeige`, which master has had since
+  the 33B row went in, and the GGUF card asks only for a release new enough to carry it.
+
+**The blocker is the speed estimate, and it is in a file this agent may not touch.** `bytesReadPerTokenGb()` in `src/fit.ts` is
+`weights_gb × (active_params_b / params_b)`, and `validate-data.ts` refuses `active_params_b` above `params_b`. A loop needs a
+multiplier above one: this model reads its 22 layers twice a token, 2 × 1.96 GB of layer weights plus the 0.42 GB output head,
+**4.33 GB a token against the 2.79 GB the formula would use**, so every tok/s figure on its page and on 50-odd machine pages would
+read 55% fast and the pay-back with them. Inkling 2 Mini is in the data only because it is a mixture of experts, where the loop
+folds into an active fraction still below the total — its 5.4B effective against 26.39B — and a dense looped model has no such
+room. This is the same fault SenseNova-Loop-9B was rejected for on 2026-11-16, so the ruling is consistent, but it now blocks a
+model that is otherwise the best-sourced candidate on this list. **It is one field in `src/fit.ts` and therefore Ryan's**: a
+`bytes_read_per_token_gb` the formula prefers where a row states it, or a loop term in it, would add this row and unblock
+SenseNova-Loop-9B and any dense looped model after them. Logged in seo/LOG.md.
+
+**Next in the queue: [internlm/Sage-Evolve-35B](https://huggingface.co/internlm/Sage-Evolve-35B)** (2026-12-03), whose config
+declares `qwen3_5_moe` — an architecture master has carried since the Qwen3.5 rows went in — with
+[bartowski/Sage-Evolve-35B-GGUF](https://huggingface.co/bartowski/Sage-Evolve-35B-GGUF) beside it, and a family name this site
+already prices in Sage S2.1 Flash. Its own `config.json` nests the geometry under a sub-config, so the read starts there.
+Behind it, `abhisheke203/cadence-9b` (2026-12-06) is a `qwen3_5_text` build of 32 layers at a 262,144 window with four GGUFs
+including bartowski's, which is addable on the same reasoning and is one person's finetune rather than a lab's.
+
+**Ling-3.2-flash has GGUFs now and none of them is the one to price.** Of the five that appeared since 2026-12-08, the best read is
+`Lowkey-Loki/Ling-3.2-flash-IQ2_M-GGUF` at 119 downloads, beside a nought-download `Xylolabs` build and the `VQ` one already
+noted. `bailing_moe_v3_vl` is still not in master's table. Re-read the week bartowski, unsloth or ggml-org publishes one.
+
+**Nothing else this week.** Qwen4-35B-A3B went in on 2026-12-05 and Amazon Ergo on 2026-12-08. `black-forest-labs/flung-8b`
+(2026-12-04) declares a `flung` architecture master does not carry and has no publisher GGUF; `MinimaLabs/KLM-1.6-Chat` has no
+GGUF at all.
 
 ### 2026-12-08 · Amazon Ergo is a row, and a ranged read of a GGUF header is how it got here
 

@@ -20,7 +20,7 @@ import {
   pricePerUsableGb, priceWithScope, priceWithScopeText, publishedPriceLine, rowFor, tokenCost, tokenCosts, type ModelCost, type TokenCost,
   runnersFor, runsOnNote, runsOnlyOn, runsOnlyThere, sameSilicon, sharedHeadroom, shortHardwareLabel, shownTps, SIZE_BANDS, slug,
   SECTIONS, sourceLinks, sourceName, speedFrom, speedWithBasis, splitCapabilityNote, splitHardwareNote, noteSentences, stack,
-  lazyWeightsFleetLine, lazyWeightsSpec, scoredModels, scoresReadLine, strongestShared, supersededIndexLine, swapSentence, tierLabel, tierName, tierScale, titleHardwareLabel, TITLE_MAX, titleOf, unplacedIndexNote, verdictLine, visionFleetLine, visionSpec, widestHeadroom, withModified, type Runner,
+  lazyWeightsFleetLine, lazyWeightsSpec, patchedRuntimeFleetLine, patchedRuntimeLede, patchedRuntimeSpec, scoredModels, scoresReadLine, strongestShared, supersededIndexLine, swapSentence, tierLabel, tierName, tierScale, titleHardwareLabel, TITLE_MAX, titleOf, unplacedIndexNote, verdictLine, visionFleetLine, visionSpec, widestHeadroom, withModified, type Runner,
   type MissedMachine, type SharedMachine, type ShorterFit, type ShorterMachine,
 } from '../src/pagekit';
 import {
@@ -2412,6 +2412,58 @@ function checkLazyWeights() {
   );
 }
 
+/**
+ * A row whose file no installable llama.cpp opens says so on its own page.
+ *
+ * The honesty cost of getting this wrong is the largest on the site: a reader
+ * follows a page that prices a 2.08 GB download, downloads it, and a stock build
+ * stops before it reads a tensor. The same fact is why three candidates are out
+ * of this data altogether, so the one row that stays says what opens it, names
+ * the architecture its header declares, links llama.cpp's own table and links
+ * the build that does load it — and the leaderboard, which sends readers to a
+ * model by what it costs to hold, says which row that is.
+ */
+function checkPatchedRuntime() {
+  const problems: string[] = [];
+  const words = (html: string) => unesc(mainOf(html).replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ');
+  const rows = data.models.filter((m) => m.needs_patched_runtime);
+  for (const m of data.models) {
+    const page = meta.find((p) => p.path === `/models/${m.id}/`);
+    if (!page) continue;
+    const text = words(page.html);
+    const r = m.needs_patched_runtime;
+    const says = /unknown model architecture/.test(text);
+    if (!r) {
+      if (says) problems.push(`${page.path} says a stock llama.cpp refuses this file and the row states no such fault`);
+      continue;
+    }
+    if (!says) problems.push(`${page.path} prices a file no llama.cpp release opens and does not say so`);
+    if (!text.includes(r.architecture)) {
+      problems.push(`${page.path} says the architecture is not in llama.cpp's table and does not name it`);
+    }
+    if (!text.includes(r.loads_in)) problems.push(`${page.path} says a stock build refuses the file and does not name what opens it`);
+    for (const url of [r.loads_in_url, r.master_url]) {
+      if (!new RegExp(`<a href="${url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`).test(page.html)) {
+        problems.push(`${page.path} states what opens the file and does not link ${url}`);
+      }
+    }
+  }
+  const said = patchedRuntimeFleetLine(data);
+  const board = meta.find((p) => p.path === '/leaderboard/');
+  if (said && board && !words(board.html).includes(said.replace(/<[^>]*>/g, ''))) {
+    problems.push('/leaderboard/ ranks a model whose file no llama.cpp release opens and does not say which one');
+  }
+  if (problems.length) {
+    console.error(problems.slice(0, 5).map((x) => `  ${x}`).join('\n'));
+    throw new Error(`${problems.length} fault${problems.length === 1 ? '' : 's'} in what the pages say about the builds that open these files`);
+  }
+  console.log(
+    rows.length
+      ? `  ${rows.length} model${rows.length === 1 ? '' : 's'} priced off a file no llama.cpp release opens name${rows.length === 1 ? 's' : ''} the architecture and the build that does, and the leaderboard says so too`
+      : '  every file priced here opens in a llama.cpp you can install',
+  );
+}
+
 function checkLeaderboardLinks() {
   const html = meta.find((p) => p.path === '/leaderboard/')?.html ?? '';
   const problems: string[] = [];
@@ -3049,7 +3101,7 @@ ${shortened.length || offMarket.length ? `<p class="note">Each machine named is 
 ${unplaced.length ? `<h2>Models the index has not scored yet</h2>
 <p class="note">${unplaced.length} more open models on this site are not in the table above: ${unplaced.map((m) => `<a href="/models/${esc(m.id)}/">${esc(m.display_name)}</a>`).join(', ')}. Their pages show what each one needs and what runs it.</p>` : ''}
 <h2>How to read the scores</h2>
-<p class="note">${esc(data.defaults.frontier_basis?.estimated_note ?? '')} Scores are the ${data.defaults.frontier_basis?.url ? `<a href="${esc(data.defaults.frontier_basis.url)}" rel="noopener">${esc(data.defaults.frontier_basis?.name ?? '')}</a>` : esc(data.defaults.frontier_basis?.name ?? '')}, ${scoresReadLine(data)}. ${supersededIndexLine(data)} Hybrid models are shown at their reasoning or highest-effort score, with the alternative noted on each model's page and, on the hosted rows above, beside the score itself. Weights are the download; a running model also needs a cache the size of your context window, so see <a href="/how-much-memory/">how much memory each size really takes</a>. ${lazyWeightsFleetLine(data) ?? ''} ${visionFleetLine(data) ?? ''}</p>
+<p class="note">${esc(data.defaults.frontier_basis?.estimated_note ?? '')} Scores are the ${data.defaults.frontier_basis?.url ? `<a href="${esc(data.defaults.frontier_basis.url)}" rel="noopener">${esc(data.defaults.frontier_basis?.name ?? '')}</a>` : esc(data.defaults.frontier_basis?.name ?? '')}, ${scoresReadLine(data)}. ${supersededIndexLine(data)} Hybrid models are shown at their reasoning or highest-effort score, with the alternative noted on each model's page and, on the hosted rows above, beside the score itself. Weights are the download; a running model also needs a cache the size of your context window, so see <a href="/how-much-memory/">how much memory each size really takes</a>. ${lazyWeightsFleetLine(data) ?? ''} ${patchedRuntimeFleetLine(data) ?? ''} ${visionFleetLine(data) ?? ''}</p>
 </article>`;
 
   return pageShell(
@@ -4238,14 +4290,14 @@ ${stack(`<table class="board">
 <tbody>${hwRows}</tbody>
 </table>`, { fig: 4 })}
 ${reachLine}
-<p class="note">One machine per family, cheapest first. Speeds are measured where a public benchmark exists and estimated from memory bandwidth otherwise; the calculator says which for any configuration. The longest context is the longest setting the calculator offers that the machine still holds this model at, cache included${m.max_context_tokens ? `, and no machine is shown taking it past its own ${ctxLabel(m.max_context_tokens)} limit` : ''}. Each one opens the calculator on that machine at that length.</p>${hostedLine ? `\n<p class="note">${hostedLine}</p>` : ''}${sizeLine ? `\n<p class="note">${sizeLine}</p>` : ''}${smallestLine ? `\n<p class="note">${smallestLine}</p>` : ''}
+<p class="note">One machine per family, cheapest first. Speeds are measured where a public benchmark exists and estimated from memory bandwidth otherwise; the calculator says which for any configuration. The longest context is the longest setting the calculator offers that the machine still holds this model at, cache included${m.max_context_tokens ? `, and no machine is shown taking it past its own ${ctxLabel(m.max_context_tokens)} limit` : ''}. Each one opens the calculator on that machine at that length.</p>${patchedRuntimeLede(m) ? `\n<p class="note">${esc(patchedRuntimeLede(m)!)}</p>` : ''}${hostedLine ? `\n<p class="note">${hostedLine}</p>` : ''}${sizeLine ? `\n<p class="note">${sizeLine}</p>` : ''}${smallestLine ? `\n<p class="note">${smallestLine}</p>` : ''}
 ${furthest != null && furthest > ctx ? `<p><a class="cta" href="${esc(calcLink({ hw: atLength(furthest).hw.id, model: m.id, ctx: furthest }, data))}">Run ${esc(m.display_name)} at ${ctxLabel(furthest)} on the ${esc(hardwareLabel(atLength(furthest).hw))}</a></p>` : ''}` : ''}
 
 ${contextCostSection(m)}${measuredWithSection(m, perFamily)}${cheapest ? shorterMachinesSection(m, shorterMachines, cheapest, ctx) : ''}${missedMachinesSection(m, missed, holders.length === 1 ? holders[0] : null, ctx)}${precisionSection(m)}<h2>The specifics</h2>
 <dl class="specs">
   <dt>Parameters</dt><dd>${fmtNum(m.params_b, 1)}B${m.active_params_b && m.active_params_b < m.params_b ? `, of which ${fmtNum(m.active_params_b, 1)}B are active per token` : ''}</dd>
   <dt>Quantisation</dt><dd>${esc(m.quantisation)}${alsoAt.map((o) => ` — also listed here at <a href="/models/${esc(o.id)}/">${esc(o.quantisation)}</a>, which is ${fmtGb(o.weights_gb)}`).join('')}</dd>
-  <dt>Weights on disk</dt><dd>${lazyWeightsSpec(m) ?? fmtGb(m.weights_gb)}</dd>${visionSpec(m) ? `\n  <dt>Images</dt><dd>${visionSpec(m)}</dd>` : ''}
+  <dt>Weights on disk</dt><dd>${lazyWeightsSpec(m) ?? fmtGb(m.weights_gb)}</dd>${patchedRuntimeSpec(m) ? `\n  <dt>What loads it</dt><dd>${patchedRuntimeSpec(m)}</dd>` : ''}${visionSpec(m) ? `\n  <dt>Images</dt><dd>${visionSpec(m)}</dd>` : ''}
   <dt>KV cache</dt><dd>${endStop(`${fmtGb(kvCacheGb(m, ctx))} at ${Math.round(ctx / 1024)}k context${m.architecture?.note ? ` — ${esc(m.architecture.note)}` : ''}`)} <a href="${SECTIONS.weightsAndCache}">How weights and cache add up</a>.</dd>
   <dt>Maximum context</dt><dd>${m.max_context_tokens ? `${ctxLabel(m.max_context_tokens)} tokens` : 'unknown'}${maxContextNote(m) ? ` (${esc(maxContextNote(m)!)})` : ''}</dd>
   <dt>Licence</dt><dd>${esc(m.license)}</dd>
@@ -11156,6 +11208,7 @@ checkModelGenerations();
 checkIndexBasis();
 checkVisionNotes();
 checkLazyWeights();
+checkPatchedRuntime();
 checkLeaderboardLinks();
 checkLeaderboardBuilds();
 checkBestGpu();

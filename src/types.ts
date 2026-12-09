@@ -185,6 +185,28 @@ export interface ModelLazyWeights {
   checked: string;
 }
 
+export interface ModelNeedsPatchedRuntime {
+  /**
+   * The file this row prices loads in no llama.cpp build a reader can install.
+   *
+   * Every GGUF names its own architecture, and llama.cpp loads a file only where that
+   * name is in its own table; a publisher who converts weights with a branch of their
+   * own ships a file whose name master has never heard of, and a stock build stops at
+   * `unknown model architecture` before it reads a tensor. The memory figures are the
+   * file's own and do not change with the build that reads it, so the row stays and the
+   * page says what loads it. Absent on every row whose file a released build opens.
+   */
+  architecture: string;
+  /** what does load the file, named the way a reader would go and find it */
+  loads_in: string;
+  loads_in_url: string;
+  /** llama.cpp's own architecture table, where the name is not */
+  master_url: string;
+  /** where the conversion was read: usually the GGUF repository's own card */
+  source_url: string;
+  checked: string;
+}
+
 export interface Model {
   id: string;
   display_name: string;
@@ -208,6 +230,8 @@ export interface Model {
   vision?: ModelVision | null;
   /** a part of the download the runtime leaves on disk, so weights_gb is less than the file */
   lazy_weights?: ModelLazyWeights | null;
+  /** set where no installable llama.cpp build loads the file this row prices */
+  needs_patched_runtime?: ModelNeedsPatchedRuntime | null;
   capabilities: Record<CapabilityKey, Rating>;
   capability_note: string;
   cloud_equivalent: CloudEquivalent;

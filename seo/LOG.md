@@ -36,6 +36,14 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
 ## Ryan's side
 
 - [ ] Links from outside: the two news articles, r/LocalLLaMA, hardware reviewers who publish tok/s.
+- [ ] **A dense looped model cannot be priced here, and the fix is one line in `src/fit.ts`.** `bytesReadPerTokenGb()` is
+      `weights_gb × (active_params_b / params_b)` and `validate-data.ts` refuses an active count above the total, so a model
+      that reads its layers twice a token has no way to say so. Nanbeige4.3-3B, read in full on 2026-12-09 and otherwise the
+      best-sourced candidate on the watch, reads 4.33 GB a token against the 2.79 GB the formula would use, which is 55% fast
+      on its own page and on every machine page that holds it; SenseNova-Loop-9B is out for the same reason. Inkling 2 Mini
+      got in only because a mixture of experts can fold the loop into an active fraction below its total. A
+      `bytes_read_per_token_gb` the formula prefers where a row states it, or a loop term in it, adds both models. `fit.ts` is
+      off limits to the agent, so this one is yours.
 
 ## Backlog (ordered by expected traffic impact)
 
@@ -79,16 +87,24 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       watch on 2026-11-30 and wants re-reading the week a GGUF of it appears: 286.5B, which four-bit would fit here.
       **`inclusionAI/Ling-3.2-flash`** is new on 2026-12-08, MIT, and the family already has four rows, so it is the first
       name to re-read: 72 layers of `bailing_moe_v3_vl` with latent attention and 512 experts, published at FP8 only, and
-      its one GGUF today is a nought-download `VQ` build. The week a real GGUF of it lands it is a row.
+      its one GGUF today is a nought-download `VQ` build. Five GGUFs of it exist as of 2026-12-09 and none is the one to price:
+      the best read is a 119-download `IQ2_M`, and `bailing_moe_v3_vl` is still not in master's table, so it waits on bartowski,
+      unsloth or ggml-org. **Nanbeige4.3-3B (2026-12-08) is out on a ruling none of these share**: every field is in hand, read
+      off the files on 2026-12-09, and the blocker is that `src/fit.ts` cannot express a dense model that reads its layers twice
+      a token, which is now a line on Ryan's side. **internlm/Sage-Evolve-35B** (2026-12-03) is the next name to read: a
+      `qwen3_5_moe` build, an architecture master has carried since the Qwen3.5 rows, with bartowski's GGUF beside it and a
+      family this site already prices in Sage S2.1 Flash. `abhisheke203/cadence-9b` (2026-12-06) is a `qwen3_5_text` build of 32
+      layers at 262,144 behind it, addable on the same reasoning and one person's finetune rather than a lab's.
 
-- [ ] **The Raon-1 nano row prices a file a stock llama.cpp cannot load, and nothing on its page says so.** That file's
-      header declares `raon1nano`, master's architecture table has no such name (read 2026-12-03), and KRAFTON's own nano GGUF
-      card says the files were converted with the company's `raon-1-nano` branch. The same fact is the whole reason
-      GigaChat4-37B-A4B and Solar-Open2-250B are out of the data, so one row is being held to a weaker standard than the
-      candidates this site rejects, and a reader who downloads the 2.08 GB priced here and runs a current build gets
-      `unknown model architecture`. Raon-1 mini, added the same day, is the other way round: master carries `raon1`. Either the
-      nano row's note says what it needs, or the row comes out with a 301. Nothing in the data holds a runtime claim either way,
-      which is the same unheld-field shape as the licence item below.
+- [ ] **`needs_patched_runtime` is held by its own shape and by nothing outside it.** The field went in 2026-12-09 on
+      Raon-1 nano and holds five strings, a date and both links against the row's Sources, and the build check holds the page
+      to printing them; what no check reaches is the two things that matter most. Deleting the whole entry passes validate,
+      496 tests and the build, which is how the fault stood for 26 days, and it is the same assertion-by-absence on the other
+      92 rows: each one says, by stating nothing, that a released llama.cpp opens its file, and not one of them has been
+      read for it. And `architecture` can say any word — moving `raon1nano` to `raon1` passes everything — because the only
+      thing that could contradict it is the GGUF's own header. A ranged read of a header gives both halves in one request
+      (seo/MODEL-WATCH.md, 2026-12-08), so a pass over the 93 rows would fill the field and catch a wrong name at once; it is
+      93 reads, so several runs, and the field and the guard are already in.
 
 - [ ] **Two rows give their licence as "other (see repo)", which is the one field on a model page that answers a
       question of law.** Devstral 2 123B and MiniMax M2.7 print that string in their own specifics and in every
@@ -242,6 +258,19 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
 
 ## Runs
 
+### 2026-12-09 — The one row here priced off a file llama.cpp will not open now says so on its page
+`needs_patched_runtime` is a new field in `data/models.json`, set on Raon-1 nano and absent everywhere else: the architecture the
+file declares, what does open it, llama.cpp's own table to read the name against, the GGUF card the conversion was read off, and
+the date. Read off the files today, not off a write-up: the 2.08 GB `Q4_K_M` header declares `raon1nano`, and master's
+`llama-arch.cpp` carries `raon1` for Raon-1 mini and no nano of any spelling, so a released build stops at
+`unknown model architecture` before it reads a tensor. The page says it twice now — a note above the specifics and a
+`What loads it` row in them, naming KRAFTON's own branch — and the leaderboard, which calls the weights column a download, says
+which row it is. The figures do not move: the memory a file asks for is the file's, whatever opens it. Straight to main.
+Verified: 496 tests including 4 new, typecheck, validate and the whole build with `build:functions` clean, 404 pages and the new
+check passing, both page sentences read rendered; of 5 mutations 4 caught, the fifth — deleting the entry — a backlog line with
+the 92 rows that assert by absence. Watch done: Nanbeige4.3-3B read in full and blocked on `src/fit.ts`, now Ryan's.
+Two oldest entries archived. Next: internlm/Sage-Evolve-35B, or the `needs_patched_runtime` pass over the rows behind it.
+
 ### 2026-12-08 — Amazon Ergo is priced here, and exactly one machine on this site holds 1.1T parameters
 `ergo-1.1t-iq2-s` is in `data/models.json`, the largest row here by a factor of two: Amazon's first open-weights model, 1.1T parameters with 55B active from 8 of 256 routed experts plus
 one shared, text only, a 1M window, under a licence that allows running, fine-tuning and selling the weights and wants an agreement only from a model-as-a-service business over $20M a
@@ -267,30 +296,3 @@ what that row borrows: gpt-oss-20b, repriced today to $0.017 and $0.085 at Darkb
 typecheck, validate and the whole build with build:functions clean, 402 pages every guard passing, 2 added and none retired, the model page and the new head-to-head
 read rendered; of 20 mutations 9 caught and the control clean, 9 of the 11 misses backlog lines already and the two new ones folded in. Watch done: Amazon's Ergo is the
 new candidate, 1.1T parameters whose two-bit build is 361.23 GB against 384 GB of usable memory. Two oldest entries archived. Next: Ergo, or Lumine2 behind it.
-
-### 2026-12-06 — MedGemma 2 26B-A4B is priced here, and its memory is Gemma 4 26B-A4B's to the byte
-`medgemma-2-26b-a4b-q4` is in `data/models.json`: Google's medical post-training of Gemma 4 26B-A4B, 25.2B parameters with 3.8B active a token, 17.55 GB at ggml-org's `Q4_K_M`
-(17,545,884,832 bytes, 5.56 bits a parameter) and a 0.81 GB projector beside it. Row or alias was the open question: two pairs of rows here already sit at one weights figure and
-one geometry, so it is a row. The shape is the base model's byte for byte, the same 25,805,936,206 parameters google/gemma-4-26B-A4B-it publishes, so the page is about the licence
-and what it reads. These weights carry Google's Health AI Developer Foundations terms, not the base model's Apache 2.0, and the health regulatory authorisation is yours to seek.
-Google's repository is gated, so the geometry is the ungated ggml-org file's own GGUF header: `gemma4`, 30 layers, 5 growing at 4,096 bytes a token and 25 capped at a 1,024-token
-window, 0.377 GB per 8k and 5.58 GB at the whole 256k window. Those five ship a key and no value tensor at all, and `gemma4.cpp` falls back to the key and writes both halves of the
-cache anyway, so the missing tensor saves weights and not cache. Nobody rents it on OpenRouter, DeepInfra or Vercel, so it stands in on its base model, repriced today to $0.04 and
-$0.15 at Chutes, cheapest of 16, which carried the base row with it. Straight to main. Verified: 492 tests, typecheck, validate and the whole build with build:functions clean, 400
-pages every guard passing, 3 added and 1 retired with a 301 (18.43 GB at 32k is nearer Qwen3.8 27B than the Inkling 2 Mini it had been paired with), the model page and the new
-head-to-head read rendered; 24 mutations, 13 caught and the control clean, the one new miss closed in the same push and the other 11 backlog lines already. Watch done: Bienenelfe
-1.1 is out, on its own card's word that llama.cpp cannot load it until PR #32891 merges. Oldest entry archived. Next: MedGemma 2 E4B.
-
-### 2026-12-05 — Qwen4 35B-A3B is priced here, and a third of its download never enters memory
-`qwen4-35b-a3b-q4` is in `data/models.json`: Qwen's first open Qwen4 model, Apache 2.0, out 2026-12-03 with 5,060 likes in two days, and the first row whose weights figure is not its
-download. ggml-org's `Q4_K_M` is three files totalling 32,897,838,496 bytes, and 11,520,258,048 of that is `per_layer_token_embd.weight`, the 20B n-gram table the card names beside its
-35B trunk and its 2B MTP head. llama.cpp does not keep it in memory: `--lazy-mode` defaults to `auto`, which reads a per-layer embedding tensor above 4 GiB from disk on demand
-(`common/arg.cpp` on master), ggml-org's own card says it is not resident in RAM, and unsloth's engram folder runs it with `-ot per_layer_token_embd=CPU`. So the row carries the file's
-own resident tensors, 35,037,607,040 parameters in 21,366,575,616 bytes at 4.88 bits a parameter, and a new `lazy_weights` field holds the download, the part left on disk and the memory
-figure against each other, in `validate-data.ts`, in the model page's specifics and in the leaderboard note that calls the weights column the download. The cache is the other half of the
-page: 10 of 40 layers cache anything, each at 2,048 bytes of keys and values plus 512 of indexer keys, 25,600 a token, so 32k costs 0.84 GB and the native 1M window 26.84 GB, which
-passes the weights at about 835,000 tokens; the other 30 are Gated DeltaNet, about 0.07 GB of fixed state. Price is an exact match for once: nine OpenRouter endpoints, cheapest $0.03 and
-$0.18 at PrimeIntellect at the full window. Straight to main. Verified: 492 tests including 5 new, typecheck, validate and the whole build with build:functions clean, 398 pages every
-guard passing, 5 added and 3 retired with a 301 (the new row needs 22.21 GB at 32k, between KAT-Coder V2.5 and Nemotron 3.5 Bolt), the model page and the leaderboard note read rendered;
-of 17 mutations 13 caught, one of the four misses closed in the same push (an off-row `lazy_weights.source_url`) and the other three backlog lines, two of them new. Watch done:
-MedGemma 2 26B-A4B and Lumine2 are new candidates, both with GGUFs. Next: Aleph-Alpha/Bienenelfe-1.1, or MedGemma 2 behind it.

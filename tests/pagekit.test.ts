@@ -22,7 +22,7 @@ import {
   modelSoftware, otherQuantisations, pageGraph, pageShell, powerSourceLabel, powerWithSource, priceRivals, pricePerUsableGb,
   priceWithScope, priceWithScopeText, publishedPriceLine, rowFor, runnersFor, tokenCost, tokenCosts,
   runsOnNote, runsOnlyOn, runsOnlyThere, sharedHeadroom, shortHardwareLabel, shownTps, SIZE_BANDS, speedFrom, speedWithBasis, stack,
-  sourceLinks, sourceName, holdHyphens, hostedSpeedLine, splitCapabilityNote, splitHardwareNote, noteSentences, endStop, indexBasisNote, scoredModels, scoresReadLine, strongestShared, supersededIndexLine, tierLabel, tierName, titleHardwareLabel, unplacedIndexNote, verdictLine, lazyWeightsFleetLine, lazyWeightsSpec, visionFleetLine, visionSpec, widestHeadroom, withModified, type LdNode,
+  sourceLinks, sourceName, holdHyphens, hostedSpeedLine, splitCapabilityNote, splitHardwareNote, noteSentences, endStop, indexBasisNote, scoredModels, scoresReadLine, strongestShared, supersededIndexLine, tierLabel, tierName, titleHardwareLabel, unplacedIndexNote, verdictLine, lazyWeightsFleetLine, lazyWeightsSpec, patchedRuntimeFleetLine, patchedRuntimeLede, patchedRuntimeSpec, visionFleetLine, visionSpec, widestHeadroom, withModified, type LdNode,
 } from '../src/pagekit';
 import { fingerprint, mainOf } from '../src/page-dates';
 import {
@@ -3429,6 +3429,59 @@ describe('a download larger than what the model holds in memory', () => {
     for (const bad of ['undefined', 'NaN', 'null']) expect(said.includes(bad)).toBe(false);
     for (const m of lazy) expect(said.includes(fmtGb(m.lazy_weights!.download_gb)) || lazy.length > 1).toBe(true);
     expect(lazyWeightsFleetLine({ ...data, models: (models as Model[]).filter((m) => !m.lazy_weights) })).toBe(null);
+  });
+});
+
+describe('a file no llama.cpp you can install will open', () => {
+  const patched = (models as Model[]).filter((m) => m.needs_patched_runtime);
+
+  it('names the architecture the header declares, what opens it, and both links', () => {
+    expect(patched.length).toBeGreaterThan(0);
+    for (const m of patched) {
+      const r = m.needs_patched_runtime!;
+      // the specifics row is HTML and the lede is plain text, so both are read as words
+      const words = (x: string) => x.replace(/<[^>]*>/g, '').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+      for (const said of [words(patchedRuntimeSpec(m)!), patchedRuntimeLede(m)!]) {
+        expect([m.id, said.includes(r.architecture)]).toEqual([m.id, true]);
+        expect([m.id, said.includes(r.loads_in)]).toEqual([m.id, true]);
+        expect([m.id, said.endsWith('.')]).toEqual([m.id, true]);
+        for (const bad of ['undefined', 'NaN', 'null', '  ']) {
+          expect([m.id, bad, said.includes(bad)]).toEqual([m.id, bad, false]);
+        }
+      }
+      const spec = patchedRuntimeSpec(m)!;
+      expect([m.id, spec.includes(r.loads_in_url)]).toEqual([m.id, true]);
+      expect([m.id, spec.includes(r.master_url)]).toEqual([m.id, true]);
+      // the error a reader meets is the point of the sentence, so it is in it
+      expect([m.id, spec.includes('unknown model architecture')]).toEqual([m.id, true]);
+    }
+  });
+
+  it('cites the architecture string and both links among the row’s own sources', () => {
+    for (const m of patched) {
+      const r = m.needs_patched_runtime!;
+      expect([m.id, /^\S+$/.test(r.architecture)]).toEqual([m.id, true]);
+      expect([m.id, /^\d{4}-\d{2}-\d{2}$/.test(r.checked)]).toEqual([m.id, true]);
+      for (const url of [r.loads_in_url, r.master_url]) {
+        expect([m.id, url, (m.sources ?? []).includes(url)]).toEqual([m.id, url, true]);
+      }
+    }
+  });
+
+  it('says nothing of the kind on a row whose file a released build opens', () => {
+    for (const m of (models as Model[]).filter((x) => !x.needs_patched_runtime)) {
+      expect([m.id, patchedRuntimeSpec(m)]).toEqual([m.id, null]);
+      expect([m.id, patchedRuntimeLede(m)]).toEqual([m.id, null]);
+    }
+  });
+
+  it('tells the leaderboard, which sends a reader to a model by what it costs to hold', () => {
+    const said = patchedRuntimeFleetLine(data)!;
+    expect(said.endsWith('.')).toBe(true);
+    expect(said[0]).toBe(said[0].toUpperCase());
+    for (const bad of ['undefined', 'NaN', 'null']) expect(said.includes(bad)).toBe(false);
+    if (patched.length === 1) expect(said.includes(patched[0].display_name)).toBe(true);
+    expect(patchedRuntimeFleetLine({ ...data, models: (models as Model[]).filter((m) => !m.needs_patched_runtime) })).toBe(null);
   });
 });
 

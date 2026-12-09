@@ -207,6 +207,37 @@ for (const m of models) {
       errors.push(`${m.id}: lazy_weights.source_url is ${lazy.source_url}, which is not in this row's sources`);
     }
   }
+  // A row whose file no installable llama.cpp opens says so, and the claim is held to a
+  // shape rather than to a figure, because the one thing that could contradict it is
+  // llama.cpp's own table on the day it is read. What is holdable: the architecture the
+  // file declares, something named that does load it, llama.cpp's table to read the name
+  // against, the date it was read, and a source this row already cites.
+  const patched = m.needs_patched_runtime;
+  if (patched) {
+    for (const k of ['architecture', 'loads_in', 'loads_in_url', 'master_url', 'source_url'] as const) {
+      if (!patched[k]?.trim()) {
+        errors.push(`${m.id}: needs_patched_runtime.${k} says nothing, and a file a stock build refuses has to say what opens it`);
+      }
+    }
+    if (/\s/.test(patched.architecture ?? '')) {
+      errors.push(`${m.id}: needs_patched_runtime.architecture is "${patched.architecture}", which is not the one word a GGUF header declares`);
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(patched.checked ?? '')) errors.push(`${m.id}: needs_patched_runtime.checked must be YYYY-MM-DD`);
+    for (const k of ['loads_in_url', 'master_url', 'source_url'] as const) {
+      if (patched[k] && !/^https:\/\//.test(patched[k])) {
+        errors.push(`${m.id}: needs_patched_runtime.${k} is ${patched[k]}, which is not a link`);
+      }
+    }
+    const repo = patched.source_url?.match(/^https:\/\/huggingface\.co\/([^/]+\/[^/]+)/)?.[1] ?? null;
+    if (!(m.sources ?? []).some((u) => (repo ? u.includes(repo) : u === patched.source_url))) {
+      errors.push(`${m.id}: needs_patched_runtime.source_url is ${patched.source_url}, which is not in this row's sources`);
+    }
+    for (const k of ['loads_in_url', 'master_url'] as const) {
+      if ((m.sources ?? []).every((u) => u !== patched[k])) {
+        errors.push(`${m.id}: needs_patched_runtime.${k} is ${patched[k]}, and the page links it without citing it in Sources`);
+      }
+    }
+  }
   // A projector size written into prose is a figure nothing reads back: Muse Glimmer's
   // note said "~1.4 GB" against the 3.85 GB file bartowski publishes, and stood because
   // no check could see it. The vision field states the size now, so the notes do not.

@@ -4406,6 +4406,14 @@
       "sliding_window_layers": 0,
       "note": "Hybrid: 18 of the 24 layers are Raon Delta Attention, which holds a fixed-size state however long the context, and only the 6 latent-attention layers cache a token at all. Each of those keeps one 512-wide compressed vector plus 64 key channels its heads share, 1,152 bytes a token, so 6,912 bytes a token across the six, which rounds to the 7 KiB a token KRAFTON states for this build. The whole 256k window is 1.8 GB of cache against 2.08 GB of weights."
     },
+    "needs_patched_runtime": {
+      "architecture": "raon1nano",
+      "loads_in": "KRAFTON's own raon-1-nano branch of llama.cpp",
+      "loads_in_url": "https://github.com/krafton-ai/llama.cpp/tree/raon-1-nano",
+      "master_url": "https://github.com/ggml-org/llama.cpp/blob/master/src/llama-arch.cpp",
+      "source_url": "https://huggingface.co/KRAFTON/Raon-1-nano-gguf",
+      "checked": "2026-12-09"
+    },
     "vision": null,
     "capabilities": {
       "summarisation": "unknown",
@@ -4445,6 +4453,8 @@
       "https://huggingface.co/KRAFTON/Raon-1-nano",
       "https://huggingface.co/KRAFTON/Raon-1-nano/raw/main/config.json",
       "https://huggingface.co/KRAFTON/Raon-1-nano-gguf",
+      "https://github.com/krafton-ai/llama.cpp/tree/raon-1-nano",
+      "https://github.com/ggml-org/llama.cpp/blob/master/src/llama-arch.cpp",
       "https://openrouter.ai/ibm-granite/granite-4.2-8b"
     ],
     "TODO": "Capability ratings needed. Parameters are the main model's 3.1B, which both cards state, and leave out the 55M multi-token-prediction module, because the Q4_K_M file priced here does not carry it. The 1.5B of active parameters is what KRAFTON calls effective: 1.6B of the 3.1B is the per-layer embedding table, of which a token reads 24 rows of 256."

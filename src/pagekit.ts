@@ -1570,6 +1570,54 @@ export function lazyWeightsFleetLine(data: Dataset): string | null {
   return `On ${numberWord(lazy.length)} rows it is less than that, because llama.cpp reads part of those files from disk as it runs rather than holding them in memory; each one's own page has both figures.`;
 }
 
+/**
+ * Why no llama.cpp a reader can install opens the file this row prices, or null
+ * where one does.
+ *
+ * Every GGUF names its own architecture in its header, and llama.cpp loads a file
+ * only where that name is in its own table. A publisher who converts weights with
+ * a branch of their own ships a file whose name master has never carried, and a
+ * released build stops at `unknown model architecture` before it reads a tensor.
+ * The memory this site works from is the file's own and does not change with the
+ * build that reads it, so the row and its arithmetic stand; what cannot stand is
+ * a page that prices a 2 GB download and leaves a reader to find that out.
+ */
+export function patchedRuntimeSpec(m: Model): string | null {
+  const r = m.needs_patched_runtime;
+  if (!r) return null;
+  return [
+    `The file priced here declares itself a <code>${esc(r.architecture)}</code> build, and that name is not in`,
+    `<a href="${esc(r.master_url)}" rel="noopener">llama.cpp's own architecture table</a>:`,
+    'a released build stops at <code>unknown model architecture</code> before it reads a tensor.',
+    `It loads in <a href="${esc(r.loads_in_url)}" rel="noopener">${esc(r.loads_in)}</a>, built from source.`,
+    "The figures on this page are the file's own and do not change with the build that reads it.",
+  ].join(' ');
+}
+
+/**
+ * The same fact, short, for the note under the machine table, where a reader is
+ * about to click a machine and a speed. The long form is in the specifics.
+ */
+export function patchedRuntimeLede(m: Model): string | null {
+  const r = m.needs_patched_runtime;
+  if (!r) return null;
+  return `A llama.cpp you can install will not open this file. It is a ${r.architecture} build, an architecture llama.cpp's own table does not carry, and it loads in ${r.loads_in}, built from source. The memory and the speeds on this page are the file's own either way.`;
+}
+
+/**
+ * The leaderboard sends readers to a model by what it costs to hold, so the row
+ * whose file no released build opens says so there as well as on its own page.
+ */
+export function patchedRuntimeFleetLine(data: Dataset): string | null {
+  const rows = data.models.filter((m) => m.needs_patched_runtime);
+  if (!rows.length) return null;
+  if (rows.length === 1) {
+    const m = rows[0];
+    return `One row prices a file no llama.cpp release opens: ${m.display_name}'s build names an architecture llama.cpp does not carry, and its page says what does load it.`;
+  }
+  return `No llama.cpp release opens the files ${numberWord(rows.length)} of these rows price, because those builds name architectures llama.cpp does not carry; each page says what does load it.`;
+}
+
 export function visionSpec(m: Model): string | null {
   const v = m.vision;
   if (!v) return null;
