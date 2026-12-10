@@ -5643,5 +5643,76 @@
       "https://artificialanalysis.ai/models/amazon-ergo"
     ],
     "TODO": "Capability ratings needed. Parameters are the GGUF tensor table's own count, 1,105,550,933,760, which the card's 1.1T rounds to, and 55B active is the card's figure for 8 of 256 routed experts plus one shared. Weights are the nine shards of Firworks/Ergo-IQ2_S-GGUF summed, 361,226,377,120 bytes over 1,149 tensors, read 2026-12-08: 2.61 bits a parameter, which the repository's recipe accounts for, with the routed experts at IQ2_S and attention, shared experts, the one dense layer and the token embeddings at Q4_K, the output head at Q6_K and the routers, biases and norms left at F32. ggml-org publishes the released MXFP4 at 621,969,479,840 bytes and unsloth publishes nothing for this model; antirez's 368,112,467,968-byte IQ2_XXS/Q2_K build is for his own DwarfStar runtime and expects SSD streaming, so the file priced here is the one its publisher verified end to end on llama.cpp. The cache geometry is that file's own GGUF header, read today by a ranged request against the first shard: general.architecture ergo, block_count 64, embedding_length 8192, attention.head_count 64, head_count_kv 8, attention.key_length and value_length 128, attention.sliding_window 512 with attention.sliding_window_pattern true on 48 layers and false on 16 in a repeating group of four, leading_dense_block_count 1, expert_count 256, expert_used_count 8, expert_shared_count 1, context_length 1048576 and rope.freq_base 1000000. llama.cpp master registers ergo in src/llama-arch.cpp and builds it in src/models/ergo.cpp, both read 2026-12-08; the loader calls load_swa_pattern with a stride of four, sets rope_pattern from the window pattern so the growing layers are NoPE, and creates every tensor the quantiser's recipe lists, ffn_post_shexp_norm included. Support merged as ggml-org/llama.cpp#33485 on 2026-12-02. The licence terms are the repository's own LICENSE.md at https://huggingface.co/Amazon-FMR/Ergo/raw/main/LICENSE.md, read 2026-12-08; it is not in the Sources line because sourceKind() has no marker for a licence file in a Hugging Face repository and the line would print Amazon-FMR/Ergo twice."
+  },
+  {
+    "id": "sage-evolve-35b-q4",
+    "display_name": "Sage-Evolve 35B",
+    "family": "Sage",
+    "generation": "current",
+    "params_b": 34.66,
+    "active_params_b": 3.0,
+    "quantisation": "Q4_K_M",
+    "weights_gb": 21.62,
+    "kv_cache_gb_per_8k": 0.168,
+    "architecture": {
+      "n_layers": 40,
+      "n_kv_heads": 2,
+      "head_dim": 256,
+      "full_attention_layers": 10,
+      "sliding_window_layers": 0,
+      "note": "Hybrid: three linear-attention layers to every full-attention one, so 10 of the 40 hold a growing cache and the other 30 keep a state of a fixed size, about 0.07 GB between them however long the conversation runs. Each of the ten caches 2,048 bytes a token, at 2 KV heads by a 256-wide head, which is 20,480 bytes a token across the model: 0.67 GB at 32k, and the full 256k window costs 5.37 GB against 21.62 GB of weights. The GGUF header and config.json agree on every one of those counts, and so does Qwen3.5 35B-A3B's own config."
+    },
+    "vision": {
+      "reads_images": true,
+      "projector_gb": 0.9,
+      "projector_bytes": 899283264,
+      "projector_file": "mmproj-Sage-Evolve-35B-f16.gguf",
+      "projector_source_url": "https://huggingface.co/bartowski/Sage-Evolve-35B-GGUF",
+      "source_url": "https://huggingface.co/internlm/Sage-Evolve-35B",
+      "checked": "2026-12-10"
+    },
+    "capabilities": {
+      "summarisation": "unknown",
+      "translation": "unknown",
+      "everyday_coding": "unknown",
+      "complex_reasoning": "unknown",
+      "agentic": "unknown"
+    },
+    "capability_note": "Not yet rated: released after our last ratings pass. Shanghai Artificial Intelligence Laboratory's post-training of Qwen3.5 35B-A3B, trained by a loop that diagnoses its own weak spots and builds data against them, and aimed at long documents: the card puts it first among models its size on ten of fourteen benchmarks, with its largest gains on long-context comprehension and competitive programming. Its config.json matches Qwen3.5 35B-A3B's field for field, so the memory arithmetic here is that model's to the layer. The weights are 21.62 GB at bartowski's Q4_K_M and the cache is cheap, because only ten of the forty layers hold one: 32k of context costs 0.67 GB and the whole 256k window costs 5.37 GB, so the weights and the longest context the model takes come to about 27 GB together. Each token reads about 3B of the 35B parameters in memory, from 8 of 256 routed experts plus one shared, so a machine holds a 35B model and runs at closer to a 3B one's speed. It reads images and video as well as text. Thinking is on by default and the chat template can turn it off. Half a gigabyte of the file is a block that predicts a second token ahead, for speculative decoding; llama.cpp loads it only when you start it with --mtp, so a machine running the model the ordinary way has 0.48 GB more room than the figures here give it. Nobody rents these weights, so the rented side of every sum on this page is Qwen3.5 35B-A3B, the model this one was built from. The licence is MIT.",
+    "cloud_equivalent": {
+      "name": "Qwen3.5-35B-A3B",
+      "input_price_per_mtok": 0.065,
+      "output_price_per_mtok": 0.75,
+      "source": "OpenRouter, cheapest active endpoint: Darkbloom",
+      "source_url": "https://openrouter.ai/qwen/qwen3.5-35b-a3b",
+      "is_exact_match": false,
+      "checked": "2026-12-10",
+      "stand_in": true,
+      "stand_in_hosted": "Qwen3.5-35B-A3B",
+      "stand_in_basis": "base_model",
+      "note": "Nobody rents Sage-Evolve 35B by the token: it is on none of OpenRouter's 474 models today. Its config.json matches Qwen3.5-35B-A3B's field for field and the card measures it against that model, so it is priced as that: $0.065 and $0.75 per million tokens at Darkbloom, the cheapest of six endpoints on both prices."
+    },
+    "license": "MIT",
+    "max_context_tokens": 262144,
+    "max_context_note": "256k native, which config.json and the GGUF header both state; the deployment guide reaches further with YaRN scaling",
+    "frontier_equivalent": {
+      "tier": null,
+      "score": null,
+      "score_note": null,
+      "estimated": null,
+      "basis": "Not listed on the Artificial Analysis index.",
+      "url": null,
+      "checked": "2026-12-10",
+      "index_version": "v4.3"
+    },
+    "sources": [
+      "https://huggingface.co/internlm/Sage-Evolve-35B",
+      "https://huggingface.co/internlm/Sage-Evolve-35B/raw/main/config.json",
+      "https://huggingface.co/bartowski/Sage-Evolve-35B-GGUF",
+      "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/main/config.json",
+      "https://github.com/ggml-org/llama.cpp/blob/master/src/llama-model.cpp",
+      "https://openrouter.ai/qwen/qwen3.5-35b-a3b"
+    ],
+    "TODO": "Capability ratings needed. Parameters are the 34,660,610,688 the priced file's own tensor table counts outside its multi-token-prediction block, which is what the card calls 35B total with 3B active and what the Clover and KAT-Coder rows on the same base carry; the block adds 844,640,768 more, so the table counts 35,505,251,456 in all and the file is 4.87 bits a parameter across them. Weights are bartowski's Sage-Evolve-35B-Q4_K_M.gguf, 21,621,065,440 bytes, read 2026-12-10; the same repository publishes IQ2_XXS at 11.27 GB through Q8_0 at 37.81 GB and a two-part bf16 build, none of which this row prices. llama.cpp does not load the multi-token-prediction block unless --mtp is passed: nextn_flags() sets TENSOR_SKIP on it where load_mtp is false, llama_model_default_params leaves load_mtp false, and a skipped tensor is logged as unused and subtracted from the reported model size (src/llama-model.cpp and src/llama-model-loader.cpp on master, read 2026-12-10), so the 476,956,672 bytes of blk.40 leave 21,133,117,952 resident. weights_gb is the whole file, which is the safe side of that by 0.48 GB. The cache geometry is the priced file's own GGUF metadata, read 2026-12-10 by a ranged request for 40 MB of the file: general.architecture qwen35moe, block_count 41 with nextn_predict_layers 1, attention.head_count 16, attention.head_count_kv 2, attention.key_length and value_length 256, attention.recurrent_layers false on layers 3, 7, 11 and every fourth to 39 and true on the other 30, full_attention_interval 4, expert_count 256, expert_used_count 8, ssm.conv_kernel 4, ssm.state_size 128, ssm.group_count 16, ssm.inner_size 4096, context_length 262144. config.json agrees on every one of them and matches Qwen/Qwen3.5-35B-A3B's config.json in all sixty of its fields, flattened and compared key by key. The 30 linear-attention layers hold a conv state of 3 by ssm.inner_size plus two groups of ssm.state_size and a recurrent state of ssm.state_size by ssm.inner_size, both at F32, which is about 0.07 GB between them. The vision tower is 333 tensors under model.visual in the repository's safetensors index; bartowski publishes it as mmproj-Sage-Evolve-35B-f16.gguf, 899,283,264 bytes, with a bf16 one 3.5 MB larger, and its header gives 27 blocks of 1,152 at projector type qwen3vl_merger. llama.cpp master carries qwen35moe in src/llama-arch.cpp, so no patched runtime is needed. Artificial Analysis lists no page for it: /models/sage-evolve-35b answered 404 on 2026-12-10."
   }
 ]

@@ -91,10 +91,11 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       the best read is a 119-download `IQ2_M`, and `bailing_moe_v3_vl` is still not in master's table, so it waits on bartowski,
       unsloth or ggml-org. **Nanbeige4.3-3B (2026-12-08) is out on a ruling none of these share**: every field is in hand, read
       off the files on 2026-12-09, and the blocker is that `src/fit.ts` cannot express a dense model that reads its layers twice
-      a token, which is now a line on Ryan's side. **internlm/Sage-Evolve-35B** (2026-12-03) is the next name to read: a
-      `qwen3_5_moe` build, an architecture master has carried since the Qwen3.5 rows, with bartowski's GGUF beside it and a
-      family this site already prices in Sage S2.1 Flash. `abhisheke203/cadence-9b` (2026-12-06) is a `qwen3_5_text` build of 32
-      layers at 262,144 behind it, addable on the same reasoning and one person's finetune rather than a lab's.
+      a token, which is now a line on Ryan's side. Sage-Evolve-35B went in on
+      2026-12-10, so **`abhisheke203/cadence-9b`** (2026-12-06) is the next name to read: a `qwen3_5_text` build of 32 layers at
+      262,144 with four GGUFs including bartowski's, addable on the same reasoning and one person's finetune rather than a lab's.
+      Two names came out of the 2026-12-10 watch behind it: `higurashi-ai/Haru-122B-A10B-Preview` (2026-11-25, 415 likes), whose
+      shape is the Qwen3.5 122B row's, and `weightspacelabs/theta-3B` (2026-12-04, 284 likes).
 
 - [ ] **`needs_patched_runtime` is held by its own shape and by nothing outside it.** The field went in 2026-12-09 on
       Raon-1 nano and holds five strings, a date and both links against the row's Sources, and the build check holds the page
@@ -173,7 +174,9 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       Ling 3.2 air's, whose new family neighbour added one more. Recounted 2026-12-08 with Amazon Ergo in, which is scored
       38 on v5.0.2, counting a page as naming a row where it links that row's page: **seven rows are now placed on a later
       version, 39 pages print the lede and 11 of them name one of the seven**. Thirteen runs of new rows have grown the
-      rows and nothing has shrunk them; the page count has been 39 since 2026-12-04.
+      rows and nothing has shrunk them. Recounted 2026-12-10 with Sage-Evolve 35B in, which the index does not list at all:
+      **40 pages print the lede and the same 11 name one of the seven**, so an unscored row added now widens the first count and
+      not the second.
 
 - [ ] Sixteen measurements carry the source's own figure at 32k in their `notes` and nothing reads it.
       Each row in `data/throughput.json` is quoted at one window, usually empty or 4k, and this site
@@ -186,7 +189,10 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
 - [ ] A price ending in one decimal reads unfinished where money is expected: "and $0.5 per million output" on
       the MiniMax M3.1 Flash page, "$0.7" on LFM2.5 24B-A2B, "$1" on Beam, across 33 of the 79 rows and
       every head-to-head row that prints one, on 22 distinct pairs, counted 2026-11-23. The site writes a price as the data states
-      it, with no padding to two places. The fix is in `src/format.ts`, which the calculator reads too, so it is a PR, not
+      it, with no padding to two places. **The same file rounds the same price two ways on one page**, counted 2026-12-10: the
+      API-price line prints the figure the data holds and `fmtUsd` rounds it to cents in the per-million and per-month sums below
+      it, so Amazon Ergo reads "$0.765" and then "$0.77", the row added 2026-12-10 reads "$0.065" and then "$0.07", and 35 of the
+      94 rows carry a price that cents rounding moves. The fix is in `src/format.ts`, which the calculator reads too, so it is a PR, not
       a push. One more line in the same file belongs in the same PR: `sourceKind()` tells two links to one repository
       apart only where the path matches a known marker, so a row citing a repository's README or its KNOWN_ISSUES.md
       beside the repository itself prints the same name twice in its Sources line, which is why this row cites neither.
@@ -220,7 +226,7 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       does, so what holds them is a cross-read — the card's own modality line for one, a named superseding row in the
       data for the other, which is the same thing the Bonsai 2 item above needs from the other direction. **`lazy_weights.tensor` joined them on 2026-12-05**: it is
       the tensor a model page names as the part llama.cpp reads from disk, the page prints whatever the field says, and
-      renaming it to `token_embd.weight` passed every check. The figures beside it are all held; the name is not. **`cloud_equivalent.is_exact_match` joined them on 2026-12-08**: it decides whether the page says you can rent this very model or only the nearest thing to it, and flipping the row added that day from true to false, with no stand-in fields beside it, passed validate, 492 tests and the build. The price itself is the same shape and has no offline answer: moving $0.765 to $0.165 moves every sum on the site and only a refetch could contradict it, so what a `checked` date buys is the knowledge that somebody looked, not that the figure is still right.
+      renaming it to `token_embd.weight` passed every check. The figures beside it are all held; the name is not. **`cloud_equivalent.is_exact_match` joined them on 2026-12-08**: it decides whether the page says you can rent this very model or only the nearest thing to it, and flipping the row added that day from true to false, with no stand-in fields beside it, passed validate, 492 tests and the build. **`vision` is unheld in the other direction too**, found 2026-12-10: nulling the whole entry on a row that does read images passed everything, and the page then says nothing about pictures for a model whose repository publishes 333 vision tensors and a projector, which is the same assertion-by-absence the 93 rows make about their runtime. **Two names the page prints go with the tensor name**: `vision.projector_file` is the GGUF a reader is told to download beside the weights, and renaming it to a file that does not exist passed; and the runtime flag in a `capability_note` is the same shape, since moving the new row's `--mtp` to `--nextn` left validate, 496 tests and the build clean while the page went on telling a reader which flag to start llama.cpp with. The price itself is the same shape and has no offline answer: moving $0.765 to $0.165 moves every sum on the site and only a refetch could contradict it, so what a `checked` date buys is the knowledge that somebody looked, not that the figure is still right.
 
 - [ ] **Three figures mutation walked through that the note-figure guard does not reach.** It reads cache widths
       and gigabytes; a count of layers written in words is still prose. `full_attention_layers` plus
@@ -231,7 +237,10 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       that could contradict it is the card it was read off. And Inkling 2 Mini's `loop_layers` and `loop_passes`
       only widen the ceiling the caching counts are held against, so 12 layers at 3 passes reading 13 or 4 leaves
       validate and every page clean while its note goes on saying twelve layers three times over 48 slots. That
-      note's two layer counts are the shape a prose-count guard would read, on 72 rows that state one. Mutation walked
+      note's two layer counts are the shape a prose-count guard would read, on 72 rows that state one. A fourth shape turned up on 2026-12-10: the row added
+      that day states the fixed state its 30 linear-attention layers hold between them, 0.07 GB, which is neither a window nor a
+      per-token width nor the weights, so `noteFigureFault()` does not read it and 0.77 GB passed. It is computed from the
+      `ssm.*` keys in the GGUF header and the data carries none of them, so holding it means a field first. Mutation walked
       through two more of the same shape on the row added 2026-12-07: `params_b` moves nothing a check reads, the way
       `active_params_b` does not, and dropping two of its twenty windowed layers moved the derived cache by 1.3%, inside
       the 2% the `kv_cache_gb_per_8k` check allows, while its note went on saying twenty.
@@ -251,12 +260,26 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       `weights_gb` over `params_b` and could be read back today; mutation moved it to 4.61 and nothing noticed. The
       other is the size of a build the row does not price, the publisher's own 622 GB MXFP4, which is the figure that
       explains why a two-bit file is what this page is about and has no field behind it at all: 422 GB passed
-      everything. A sibling build's size is a weights figure like any other and belongs beside the bytes. **The row added 2026-12-05 shows the same hole from the other side**: deleting its whole `lazy_weights`
+      everything. A sibling build's size is a weights figure like any other and belongs beside the bytes. **The row added 2026-12-10 has a third of that shape**: half a gigabyte of its file is a multi-token-prediction block llama.cpp does not load, the page states the 0.48 GB in prose because `fmtGb` cannot print a difference that small, and moving it to 1.48 GB passed every check. The bytes are known — 476,956,672 of 21,621,065,440 — so the field would hold it. **The row added 2026-12-05 shows the same hole from the other side**: deleting its whole `lazy_weights`
       entry passed validate, 492 tests and the build, which leaves 21.37 GB reading as the download of a 32.90 GB file
       with nothing on the page to say otherwise. A `weights_bytes` and the file's URL beside it is what would catch that,
       since the bytes and the file would then disagree with each other.
 
 ## Runs
+
+### 2026-12-10 — Sage-Evolve 35B is priced here, and half a gigabyte of its file is a block llama.cpp never loads
+`sage-evolve-35b-q4` is in `data/models.json`: Shanghai AI Laboratory's self-evolving post-training of Qwen3.5 35B-A3B, MIT, 34.66B with 3B active,
+a 256k window, images and video. Weights are bartowski's `Q4_K_M`, 21,621,065,440 bytes at 4.87 bits a parameter; the geometry is that file's own
+header, read by a ranged request: `qwen35moe`, 40 trunk layers of which ten cache 2,048 bytes a token and thirty are linear attention holding
+0.07 GB of state, so 0.168 GB per 8k and 5.37 GB at the whole 256k window, which never passes the weights. Its config.json matches
+Qwen/Qwen3.5-35B-A3B's in all sixty fields, which settles the geometry and the price both: nobody rents these weights, so $0.065 and $0.75 at
+Darkbloom, cheapest of six, as a `base_model` stand-in. New here is `blk.40`: the file carries a multi-token-prediction block, `nextn_flags()`
+marks it `TENSOR_SKIP` unless `--mtp` is passed, and `llama_model_default_params` leaves that off, so 476,956,672 bytes are never resident.
+`weights_gb` stays the whole file rather than going through `lazy_weights`, because 0.48 GB is under the resolution `fmtGb` prints and the page
+would have read "22 GB to download, 21 GB stays, the other 0.5 GB"; the note says the difference in words and errs large. Straight to main.
+Verified: 496 tests, typecheck, validate and the whole build with `build:functions` clean, 406 pages every guard passing, 2 added and none retired,
+both new pages read rendered; of 29 mutations 13 caught and the control clean, 11 of the 16 misses backlog lines already and five new ones folded
+in. Watch done: nothing new of size today. Two entries archived. Next: `abhisheke203/cadence-9b`, or the `needs_patched_runtime` pass behind it.
 
 ### 2026-12-09 — The one row here priced off a file llama.cpp will not open now says so on its page
 `needs_patched_runtime` is a new field in `data/models.json`, set on Raon-1 nano and absent everywhere else: the architecture the
@@ -270,29 +293,3 @@ Verified: 496 tests including 4 new, typecheck, validate and the whole build wit
 check passing, both page sentences read rendered; of 5 mutations 4 caught, the fifth — deleting the entry — a backlog line with
 the 92 rows that assert by absence. Watch done: Nanbeige4.3-3B read in full and blocked on `src/fit.ts`, now Ryan's.
 Two oldest entries archived. Next: internlm/Sage-Evolve-35B, or the `needs_patched_runtime` pass over the rows behind it.
-
-### 2026-12-08 — Amazon Ergo is priced here, and exactly one machine on this site holds 1.1T parameters
-`ergo-1.1t-iq2-s` is in `data/models.json`, the largest row here by a factor of two: Amazon's first open-weights model, 1.1T parameters with 55B active from 8 of 256 routed experts plus
-one shared, text only, a 1M window, under a licence that allows running, fine-tuning and selling the weights and wants an agreement only from a model-as-a-service business over $20M a
-year. Amazon's own MXFP4 is 621.97 GB and runs on nothing here, so the row prices Firworks' imatrix `IQ2_S`, nine shards totalling 361,226,377,120 bytes at 2.61 bits a parameter, the one
-build its publisher verified end to end on llama.cpp master with no overrides. The geometry came off that 361 GB file in a single ranged request for 40 MB of the first shard, which
-returned the whole key-value block: 64 layers, 48 capped at a 512-token window and 16 growing at 4,096 bytes a token, 0.638 GB per 8k. That is the page: 361.23 GB of weights clear the
-384 GB the roomiest machine hands a model by 23 GB, and the windowed layers keep it fitting at 256k, the longest window the slider offers; the native 1M does not, at 430 GB in all. Price
-is exact, $0.765 and $2.385 at Chutes, cheapest of 14 endpoints. One build check moved with it: `checkOffMarketHolders()` rounded the size page's own footprint a second time, putting a
-seam at every half-gigabyte; it now holds both pages at a tenth. Straight to main. Verified: 492 tests, typecheck, validate and the whole build with build:functions clean, 404 pages
-every guard passing, 2 added and none retired, the model page and the new head-to-head read rendered; of 21 mutations on the new row 8 caught and the control clean, 10 of the 13 misses
-backlog lines already and 3 new ones folded in (`is_exact_match`, bits a parameter, and a sibling build's size in prose). Watch done: Ling-3.2-flash wants a GGUF, flung-8b is out on a
-non-commercial licence and an architecture llama.cpp has never heard of. Oldest entry archived. Next: Lumine2, or Ling-3.2-flash the week a GGUF appears.
-
-### 2026-12-07 — MedGemma 2 E4B is priced here, and 2.31 GB of its download stays in memory where Qwen4's did not
-`medgemma-2-e4b-q4` is in `data/models.json`: Google's medical post-training of Gemma 4 E4B, the small half of MedGemma 2 and the only one of the two that takes audio,
-5.65 GB at ggml-org's `Q4_K_M` (5,648,984,352 bytes, 6.01 bits a parameter, its embedding tables being `Q6_K`) with a 0.56 GB vision and audio encoder beside it. Where
-an E4B build's weights figure lands was yesterday's open question: `per_layer_token_embd.weight` is 2,312,110,080 bytes, 41% of the download, and where Qwen4's 11.52 GB
-table is read from disk, `lazy_read::add` on master sets `auto_min_size` at 4 GiB and the default `--lazy-mode auto` skips anything at or under it, so this one is
-resident and the download is the footprint. The rest is the base model's byte for byte: the same 7,996,156,490 parameters, 42 layers of which only the first 24 cache,
-2.17 GB at the whole 128k window. So the page is the licence, what it reads, and 7.82 GB at 128k fitting every machine here. The repository is gated, so the figures are
-the ungated GGUF's header and Google's non-gated model card, which carries the audio, the training data and the window. Nobody rents it or its base model, so it borrows
-what that row borrows: gpt-oss-20b, repriced today to $0.017 and $0.085 at Darkbloom, cheapest of 11, carrying four rows. Straight to main. Verified: 492 tests,
-typecheck, validate and the whole build with build:functions clean, 402 pages every guard passing, 2 added and none retired, the model page and the new head-to-head
-read rendered; of 20 mutations 9 caught and the control clean, 9 of the 11 misses backlog lines already and the two new ones folded in. Watch done: Amazon's Ergo is the
-new candidate, 1.1T parameters whose two-bit build is 361.23 GB against 384 GB of usable memory. Two oldest entries archived. Next: Ergo, or Lumine2 behind it.

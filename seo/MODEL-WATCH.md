@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-09
+Last checked: 2026-12-10
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,49 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-10 · Sage-Evolve-35B is a row, and half a gigabyte of its file is a block llama.cpp never loads
+
+**`sage-evolve-35b-q4` is in `data/models.json`.** [internlm/Sage-Evolve-35B](https://huggingface.co/internlm/Sage-Evolve-35B)
+(2026-12-03, MIT, 36 likes) is Shanghai Artificial Intelligence Laboratory's post-training of Qwen3.5 35B-A3B, trained by a loop
+that diagnoses its own weak spots, builds data against them and re-tests; the card puts it first among comparable-size models on
+ten of fourteen benchmarks, with its largest gains on long context and competitive programming.
+
+- **Weights.** [bartowski/Sage-Evolve-35B-GGUF](https://huggingface.co/bartowski/Sage-Evolve-35B-GGUF) (37,858 downloads),
+  `Sage-Evolve-35B-Q4_K_M.gguf`, **21,621,065,440 bytes**. Its 753 tensor records count 35,505,251,456 parameters, of which
+  844,640,768 are the multi-token-prediction block below, so **34,660,610,688** in the trunk — the 34.66B the Clover and
+  KAT-Coder rows on the same base already carry, and the card's "35B total / 3B active". 4.87 bits a parameter.
+- **Cache.** The header, read by `curl -H "Range: bytes=0-40000000"`: `general.architecture qwen35moe`, `block_count` 41 with
+  `nextn_predict_layers` 1, `head_count` 16, `head_count_kv` 2, `key_length` and `value_length` 256,
+  `attention.recurrent_layers` false on layers 3, 7, 11 and every fourth to 39, `full_attention_interval` 4, `expert_count` 256,
+  `expert_used_count` 8, `ssm.conv_kernel` 4, `ssm.state_size` 128, `ssm.group_count` 16, `ssm.inner_size` 4096,
+  `context_length` 262144. So 10 of 40 layers cache 2,048 bytes a token, 20,480 across the model: **0.168 GB per 8k, 0.67 GB at
+  32k, 5.37 GB at the whole 256k window**, which never passes the weights. The 30 linear-attention layers hold about 0.07 GB of
+  fixed state between them.
+- **`blk.40` is the one new thing.** The file carries a multi-token-prediction block and llama.cpp does not load it:
+  `nextn_flags()` in `src/llama-model.cpp` ORs `TENSOR_SKIP` into its flags where `ml.load_mtp` is false,
+  `llama_model_default_params` leaves `load_mtp` false, `--mtp` is what turns it on, and the loader logs a skipped tensor as
+  unused and subtracts it from the model size. So **476,956,672 of the file's bytes are never resident**, leaving
+  21,133,117,952. `weights_gb` stays the whole file: 0.48 GB is under the resolution `fmtGb` prints, so routing it through
+  `lazy_weights` would have given the page "22 GB to download, 21 GB stays in memory, the other 0.5 GB", which does not
+  subtract. The page says the difference in words and in the direction that is safe.
+- **The config is Qwen3.5 35B-A3B's.** Flattened and compared key by key,
+  [Sage-Evolve's config.json](https://huggingface.co/internlm/Sage-Evolve-35B/raw/main/config.json) and
+  [Qwen/Qwen3.5-35B-A3B's](https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/main/config.json) agree on all sixty fields, vision
+  tower included. That is the basis for the stand-in price as well as the geometry: nobody rents these weights, and Qwen3.5-35B-A3B
+  goes for **$0.065 and $0.75** per million at Darkbloom, cheapest of six endpoints on both prices.
+- **The rest.** 333 vision tensors under `model.visual` in the safetensors index, published as
+  `mmproj-Sage-Evolve-35B-f16.gguf` at 899,283,264 bytes, 27 blocks of 1,152 at projector type `qwen3vl_merger`. Reads video too.
+  Thinking on by default, switchable in the chat template. 262,144 native and the deployment guide reaches further with YaRN.
+  Artificial Analysis has no page for it (`/models/sage-evolve-35b` answered 404), so the row is unscored.
+
+**Nothing else today.** Of the 300 most-liked text-generation repositories on Hugging Face, one created since 2026-12-05 is new:
+Nanbeige4.3-3B, read in full yesterday and blocked on `src/fit.ts`. Two names to look at on a later run:
+[higurashi-ai/Haru-122B-A10B-Preview](https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview) (2026-11-25, 415 likes), whose
+122B-A10B shape is the Qwen3.5 122B row's, and `weightspacelabs/theta-3B` (2026-12-04, 284 likes).
+`sliderforthewin/Looped-Qwen4-35B-A3B` is the `src/fit.ts` blocker again, and `Lucebox/LuceQwen4-35B-Fast-GGUF` is a
+third-party `qwen4exp` quant of weights this site already prices. `abhisheke203/cadence-9b` is still the next unread name in the
+queue.
 
 ### 2026-12-09 · Nanbeige4.3-3B is read in full and blocked on one line of arithmetic this agent may not change
 
