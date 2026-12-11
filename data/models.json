@@ -5714,5 +5714,68 @@
       "https://openrouter.ai/qwen/qwen3.5-35b-a3b"
     ],
     "TODO": "Capability ratings needed. Parameters are the 34,660,610,688 the priced file's own tensor table counts outside its multi-token-prediction block, which is what the card calls 35B total with 3B active and what the Clover and KAT-Coder rows on the same base carry; the block adds 844,640,768 more, so the table counts 35,505,251,456 in all and the file is 4.87 bits a parameter across them. Weights are bartowski's Sage-Evolve-35B-Q4_K_M.gguf, 21,621,065,440 bytes, read 2026-12-10; the same repository publishes IQ2_XXS at 11.27 GB through Q8_0 at 37.81 GB and a two-part bf16 build, none of which this row prices. llama.cpp does not load the multi-token-prediction block unless --mtp is passed: nextn_flags() sets TENSOR_SKIP on it where load_mtp is false, llama_model_default_params leaves load_mtp false, and a skipped tensor is logged as unused and subtracted from the reported model size (src/llama-model.cpp and src/llama-model-loader.cpp on master, read 2026-12-10), so the 476,956,672 bytes of blk.40 leave 21,133,117,952 resident. weights_gb is the whole file, which is the safe side of that by 0.48 GB. The cache geometry is the priced file's own GGUF metadata, read 2026-12-10 by a ranged request for 40 MB of the file: general.architecture qwen35moe, block_count 41 with nextn_predict_layers 1, attention.head_count 16, attention.head_count_kv 2, attention.key_length and value_length 256, attention.recurrent_layers false on layers 3, 7, 11 and every fourth to 39 and true on the other 30, full_attention_interval 4, expert_count 256, expert_used_count 8, ssm.conv_kernel 4, ssm.state_size 128, ssm.group_count 16, ssm.inner_size 4096, context_length 262144. config.json agrees on every one of them and matches Qwen/Qwen3.5-35B-A3B's config.json in all sixty of its fields, flattened and compared key by key. The 30 linear-attention layers hold a conv state of 3 by ssm.inner_size plus two groups of ssm.state_size and a recurrent state of ssm.state_size by ssm.inner_size, both at F32, which is about 0.07 GB between them. The vision tower is 333 tensors under model.visual in the repository's safetensors index; bartowski publishes it as mmproj-Sage-Evolve-35B-f16.gguf, 899,283,264 bytes, with a bf16 one 3.5 MB larger, and its header gives 27 blocks of 1,152 at projector type qwen3vl_merger. llama.cpp master carries qwen35moe in src/llama-arch.cpp, so no patched runtime is needed. Artificial Analysis lists no page for it: /models/sage-evolve-35b answered 404 on 2026-12-10."
+  },
+  {
+    "id": "cadence-9b-q4",
+    "display_name": "Cadence 9B",
+    "family": "Cadence",
+    "generation": "current",
+    "params_b": 8.954,
+    "active_params_b": 8.954,
+    "quantisation": "Q4_K_M",
+    "weights_gb": 5.8,
+    "kv_cache_gb_per_8k": 0.268,
+    "architecture": {
+      "n_layers": 32,
+      "n_kv_heads": 4,
+      "head_dim": 256,
+      "full_attention_layers": 8,
+      "sliding_window_layers": 0,
+      "note": "Hybrid: three linear-attention layers to every full-attention one, so 8 of the 32 hold a cache that grows with the context and the other 24 keep a state of a fixed size however long the conversation runs. Each of the eight holds 4,096 bytes a token, at 4 KV heads by a 256-wide head, which is 32,768 bytes a token across the model: 1.07 GB at 32k, and the whole 256k window costs 8.59 GB against 5.80 GB of weights, which the cache passes at about 177,000 tokens. The GGUF header and config.json agree on every one of those counts, and so does Qwen3.5 9B's own config."
+    },
+    "vision": null,
+    "capabilities": {
+      "summarisation": "unknown",
+      "translation": "unknown",
+      "everyday_coding": "unknown",
+      "complex_reasoning": "unknown",
+      "agentic": "unknown"
+    },
+    "capability_note": "Not yet rated: released after our last ratings pass. New Measure's finetune of Qwen3.5 9B, aimed at prose rather than benchmarks: the card says it was trained on human writing collected before November 2022, in two stages of LoRA supervised finetuning and then on-policy contrastive DPO, with AI-detection models kept out of both the training and the filtering. What it loads is the base model's text layers and nothing else. Qwen ships a 333-tensor vision tower and a block that predicts a second token ahead beside those layers; this checkpoint carries neither, so it counts 8.95B parameters against the base model's 9.65B and it is text in, text out. The weights are 5.80 GB at bartowski's Q4_K_M, and the cache stays cheap however far the window runs, because only 8 of the 32 layers hold one that grows: 32k of context costs 1.07 GB and the whole 256k window 8.59 GB, so the model and the longest context it takes come to about 14 GB together. The chat template has a thinking mode and the card asks for it switched off. The licence is the thing to settle before buying a machine for it: CC BY-NC 4.0 allows personal, academic and non-commercial research use with attribution and prohibits commercial use, so anything that earns money needs a separate agreement with the publisher. Nobody rents these weights, so the rented side of every sum on this page is Qwen3.5 9B, the model this one was built from.",
+    "cloud_equivalent": {
+      "name": "Qwen3.5 9B",
+      "input_price_per_mtok": 0.0425,
+      "output_price_per_mtok": 0.0625,
+      "source": "OpenRouter, cheapest active endpoint",
+      "source_url": "https://openrouter.ai/qwen/qwen3.5-9b",
+      "is_exact_match": false,
+      "checked": "2026-12-11",
+      "stand_in": true,
+      "stand_in_for": "qwen3.5-9b-q4",
+      "stand_in_basis": "finetune",
+      "note": "Nobody rents Cadence 9B by the token: it is on none of OpenRouter's 466 models today. It is a finetune of Qwen3.5 9B and carries that model's text layers at the same width and depth, so it is priced as Qwen3.5 9B: $0.0425 and $0.0625 per million tokens at PrimeIntellect, the cheapest of ten active endpoints on both prices, re-read today and unchanged."
+    },
+    "license": "CC BY-NC 4.0 (non-commercial)",
+    "max_context_tokens": 262144,
+    "max_context_note": "256k native, which config.json and the GGUF header both state",
+    "frontier_equivalent": {
+      "tier": null,
+      "score": null,
+      "score_note": null,
+      "estimated": null,
+      "basis": "Not listed on the Artificial Analysis index.",
+      "url": null,
+      "checked": "2026-12-11",
+      "index_version": "v4.3"
+    },
+    "sources": [
+      "https://huggingface.co/abhisheke203/cadence-9b",
+      "https://huggingface.co/abhisheke203/cadence-9b/raw/main/config.json",
+      "https://huggingface.co/bartowski/abhisheke203_cadence-9b-GGUF",
+      "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "https://huggingface.co/Qwen/Qwen3.5-9B/raw/main/config.json",
+      "https://openrouter.ai/qwen/qwen3.5-9b"
+    ],
+    "TODO": "Capability ratings needed. Parameters are the 8,953,803,264 both repositories' own safetensors metadata counts and the priced file's 379 tensor records come to, read 2026-12-11; Qwen/Qwen3.5-9B counts 9,653,104,368 in the same place, of which 456,010,480 are the 333 vision tensors under model.visual and 243,290,624 the 15 mtp.* tensors, and this finetune's single model.safetensors holds neither, so its total is the base model's trunk to the parameter. Weights are bartowski/abhisheke203_cadence-9b-GGUF's abhisheke203_cadence-9b-Q4_K_M.gguf, 5,800,286,720 bytes with general.file_type 15, which is 5.18 bits a parameter, high for a Q4_K_M and explained by the untied token_embd and output pair, 1,017,118,720 parameters each at Q4_K and Q6_K; the same repository publishes IQ2_M at 3.53 GB through Q8_0 at 9.53 GB and a bf16 conversion at 17.92 GB, none of which this row prices. The cache geometry is that file's own GGUF header, read the same day by a ranged request for 40 MB of it: general.architecture qwen35, block_count 32 and no nextn_predict_layers, attention.head_count 16, attention.head_count_kv 4, attention.key_length and value_length 256, attention.recurrent_layers false on layers 3, 7, 11 and every fourth to 31 and true on the other 24, full_attention_interval 4, ssm.conv_kernel 4, ssm.state_size 128, ssm.group_count 16, ssm.inner_size 4096, context_length 262144. config.json agrees on every one of them, and the GGUF carries general.base_model.0.repo_url pointing at Qwen/Qwen3.5-9B. llama.cpp master carries qwen35 in src/llama-arch.cpp, read 2026-12-11, so a released build opens the file. Artificial Analysis lists no page for it: /models/cadence-9b answered 404 on 2026-12-11."
   }
 ]

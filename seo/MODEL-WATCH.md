@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-10
+Last checked: 2026-12-11
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,48 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-11 · Cadence 9B is a row, and it is Qwen3.5 9B's trunk with the vision tower and the MTP block cut off
+
+**`cadence-9b-q4` is in `data/models.json`.** [abhisheke203/cadence-9b](https://huggingface.co/abhisheke203/cadence-9b)
+(2026-12-06, CC BY-NC 4.0, 274 likes, 1,924 downloads) is New Measure's finetune of Qwen3.5 9B for prose. The card states the
+recipe: two stages of LoRA supervised finetuning and then on-policy contrastive DPO over human writing collected before November
+2022 (OpenWebText, EnronSent, SHP), with AI detectors kept out of both the training and the filtering. Its own write-up is at
+newmeasure.ai/research/cadence-9b, which answers 200 and was not read for figures; everything below is off the files.
+
+- **What it is.** Both repositories' safetensors metadata settle it. This checkpoint's single `model.safetensors` counts
+  **8,953,803,264** parameters; [Qwen/Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) counts 9,653,104,368, and summing the
+  four shard headers by name gives 8,953,803,264 in the trunk, **456,010,480 in the 333 `model.visual.*` tensors** and
+  **243,290,624 in the 15 `mtp.*` ones**. So the finetune is the base model's trunk to the parameter, with the vision tower and
+  the multi-token-prediction block gone: `model_type` is `qwen3_5_text` where the base is `qwen3_5` with a `vision_config` and a
+  `text_config`, and the row is text only where the Qwen3.5 9B row here reads images. That also settles the Lumine2 question in
+  the backlog: 9,653,104,368 is the whole checkpoint, tower included, not the trunk plus a tower.
+- **Weights.** [bartowski/abhisheke203_cadence-9b-GGUF](https://huggingface.co/bartowski/abhisheke203_cadence-9b-GGUF)
+  (4,645 downloads), `abhisheke203_cadence-9b-Q4_K_M.gguf`, **5,800,286,720 bytes**, `general.file_type` 15. Its 379 tensor
+  records count the same 8,953,803,264, so **5.18 bits a parameter** — high for a Q4_K_M and explained by the untied
+  `token_embd` (Q4_K) and `output` (Q6_K) at 1,017,118,720 parameters each. IQ2_M at 3.53 GB through Q8_0 at 9.53 GB and a bf16
+  conversion at 17.92 GB sit beside it. `IQ4_NL` is byte-for-byte the same size as the Q4_K_M, which is a coincidence of two
+  4.5-bit block layouts and not a mislabelled file: the headers differ only in `general.file_type` and in whether the 111
+  quantised tensors are `Q4_K` or `IQ4_NL`.
+- **Cache.** The header, read by `curl -H "Range: bytes=0-40000000"`: `general.architecture qwen35`, `block_count` 32 with no
+  `nextn_predict_layers`, `head_count` 16, `head_count_kv` 4, `key_length` and `value_length` 256,
+  `attention.recurrent_layers` false on layers 3, 7, 11 and every fourth to 31 and true on the other 24,
+  `full_attention_interval` 4, `ssm.conv_kernel` 4, `ssm.state_size` 128, `ssm.group_count` 16, `ssm.inner_size` 4096,
+  `context_length` 262144. So 8 of 32 layers cache 4,096 bytes a token, 32,768 across the model: **0.268 GB per 8k, 1.07 GB at
+  32k, 8.59 GB at the whole 256k window**, which the cache passes at about 177,000 tokens. `config.json` agrees on every count,
+  and it is the geometry the Qwen3.5 9B and Ornith 1.5 9B rows already carry.
+- **The rest.** `qwen35` is in llama.cpp master's `src/llama-arch.cpp` (read 2026-12-11), so a released build opens the file and
+  no patched runtime is needed. 262,144 native on both the config and the header. Thinking is in the chat template and the card
+  asks for it off. Nobody rents it — none of OpenRouter's 466 models today — so the price is the Qwen3.5 9B row's $0.0425 and
+  $0.0625 at PrimeIntellect, cheapest of ten endpoints on both, re-read today and unchanged. Artificial Analysis has no page for
+  it (`/models/cadence-9b` answered 404), so the row is unscored.
+
+**Nothing else today.** Of the 300 most-liked text-generation repositories on Hugging Face, one created since 2026-12-08 is new:
+[slm4all/SLM4ALL-v1](https://huggingface.co/slm4all/SLM4ALL-v1) (2026-12-10, 643 likes, 33,687 downloads), a Llama of
+**134,515,008** parameters with no GGUF of its own. It is an edge model an order of magnitude below the 1.708B smallest row here,
+so no machine on this site is what stops it running and it is not this site's subject. Of the 200 most-downloaded, nothing
+created since 2026-12-04 but Qwen4-35B-A3B derivatives, whose base went in on 2026-12-05. The two names from the 2026-12-10
+watch are still unread: `higurashi-ai/Haru-122B-A10B-Preview` and `weightspacelabs/theta-3B`.
 
 ### 2026-12-10 · Sage-Evolve-35B is a row, and half a gigabyte of its file is a block llama.cpp never loads
 

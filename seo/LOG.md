@@ -73,8 +73,9 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       **A ranged read of a GGUF header is a tool this watch now has**: `curl -H "Range: bytes=0-40000000"` against the first
       shard of Ergo's 361 GB file gave the whole key-value block, so no candidate is blocked on a file too big to download
       again. Next is `LumineResearch/Lumine2` (2026-12-02,
-      Apache 2.0) counts 9,653,104,368 parameters, the Qwen3.5 9B row's own total, so the read is whether it is those weights
-      with a vision tower on top, and its GGUFs are third-party only. **Aleph-Alpha/Bienenelfe-1.1 is out**, on the ruling
+      Apache 2.0) counts 9,653,104,368 parameters, which the 2026-12-11 read settles as Qwen/Qwen3.5-9B's whole checkpoint:
+      8,953,803,264 in the trunk, 456,010,480 in the 333 vision tensors, 243,290,624 in the 15 `mtp.*` ones. So Lumine2 at that
+      count holds the tower rather than adding one, and the read left is what the post-training changed; GGUFs third-party only. **Aleph-Alpha/Bienenelfe-1.1 is out**, on the ruling
       GigaChat4 and Solar-Open2 already hold, and its own GGUF card is the source: llama.cpp cannot load it until
       ggml-org/llama.cpp#32891 merges, which is open and not merged (read 2026-12-06). Master bears it out from the other side.
       The `Q4_K_M` file declares `kolibri1`, which master carries, but `attention.kv_source_map` sends six of its 50 layers to
@@ -91,10 +92,8 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       the best read is a 119-download `IQ2_M`, and `bailing_moe_v3_vl` is still not in master's table, so it waits on bartowski,
       unsloth or ggml-org. **Nanbeige4.3-3B (2026-12-08) is out on a ruling none of these share**: every field is in hand, read
       off the files on 2026-12-09, and the blocker is that `src/fit.ts` cannot express a dense model that reads its layers twice
-      a token, which is now a line on Ryan's side. Sage-Evolve-35B went in on
-      2026-12-10, so **`abhisheke203/cadence-9b`** (2026-12-06) is the next name to read: a `qwen3_5_text` build of 32 layers at
-      262,144 with four GGUFs including bartowski's, addable on the same reasoning and one person's finetune rather than a lab's.
-      Two names came out of the 2026-12-10 watch behind it: `higurashi-ai/Haru-122B-A10B-Preview` (2026-11-25, 415 likes), whose
+      a token, which is now a line on Ryan's side. Sage-Evolve-35B went in on 2026-12-10 and Cadence 9B on 2026-12-11, which
+      leaves two names from the 2026-12-10 watch unread: `higurashi-ai/Haru-122B-A10B-Preview` (2026-11-25, 415 likes), whose
       shape is the Qwen3.5 122B row's, and `weightspacelabs/theta-3B` (2026-12-04, 284 likes).
 
 - [ ] **`needs_patched_runtime` is held by its own shape and by nothing outside it.** The field went in 2026-12-09 on
@@ -114,9 +113,11 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       with a licence that forbids commercial use, so the distinction now matters on this site. Read the two texts and
       name them. **Nothing holds the field at all either**: changing the new row's MIT to Apache 2.0 on 2026-11-29
       passed validate, 487 tests and the whole build, so the name of a licence is as unheld as the prose counts below.
-      **A stand-in's basis is the same shape**: swapping the row added 2026-11-30 from `base_model` to `nearest_size`
-      moved the words the page prints about where its price came from and no check noticed, because only `predecessor`
-      is held. And on an unscored row `index_version` is read by nothing at all, so it can say any index.
+      **A stand-in's basis is the same shape, and the 2026-11-30 entry read it wrong**: `stand_in_basis` is printed on no page
+      at all (grepped 2026-12-11: `src/types.ts` and the `predecessor` check in `validate-data.ts`, nowhere else), so swapping
+      `base_model` for `nearest_size` moves nothing a reader sees, and the words about where a borrowed price came from are all
+      in `cloud_equivalent.note`, which nothing reads back either. Either the field should be what the page prints or the note
+      should be held against it. And on an unscored row `index_version` is read by nothing at all, so it can say any index.
 
 - [ ] **Two Flint rows sit 6.8% apart in memory and no page puts them side by side.** `familyMemoryPairs()` cuts the
       pair on the one condition that does not fit it: both sides have to carry the same quantisation label, and Flint is
@@ -212,7 +213,9 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       and the whole build stayed clean, because the guard was pointed at the shorter note. 30 of the 89 rows state a
       figure in gigabytes or bytes in `capability_note`. The crossover is the one new shape in it, the weights divided
       by what a token costs across the model; the rest are the window and footprint forms the architecture-note
-      regexes already read, so the fix is to run the same figures over both fields. **One figure outside either note goes with it**: `frontier_equivalent.basis` is printed
+      regexes already read, so the fix is to run the same figures over both fields. **A parameter count joined them on
+      2026-12-11**: the row added that day opens on 8.95B parameters against the base model's 9.65B, which is `params_b`
+      and the field the base row holds, and 7.95B passed everything. **One figure outside either note goes with it**: `frontier_equivalent.basis` is printed
       under the score on every scored row's page and in full on an unscored one, and on a row the index has placed on a
       later version it is the only place the score appears. Raising this row's "scores it 11" to 31 passed everything,
       so the number a reader sees for a model's intelligence is held by nothing where `score` is null.
@@ -267,6 +270,20 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
 
 ## Runs
 
+### 2026-12-11 — Cadence 9B is priced here, and the file is the base model's text layers and nothing else
+`cadence-9b-q4` is in `data/models.json`: New Measure's finetune of Qwen3.5 9B for prose, trained on human writing collected before
+November 2022, under CC BY-NC 4.0, which makes it the second row here whose licence says non-commercial in so many words. Weights are
+bartowski's `Q4_K_M`, 5,800,286,720 bytes at 5.18 bits a parameter. What it is settles off two safetensors counts: 8,953,803,264
+parameters against the base model's 9,653,104,368, the difference being the 333 vision tensors (456,010,480) and the 15 `mtp.*` ones
+(243,290,624) this checkpoint does not carry, so it is text only where its base reads images and 9B is the trunk alone. Geometry off
+the file's own header by a ranged request: `qwen35`, which master carries, 32 layers of which 8 cache 4,096 bytes a token and 24 are
+linear attention, 0.268 GB per 8k and 8.59 GB at the 256k window, which the cache passes at 177,000 tokens. Nobody rents it: $0.0425
+and $0.0625 at PrimeIntellect, cheapest of ten, a `finetune` stand-in on the Qwen3.5 9B row. Straight to main.
+Verified: 496 tests, typecheck, validate and the whole build with `build:functions` clean, 408 pages every guard passing, 2 added and
+none retired, both new pages read rendered; of 18 mutations 9 caught and the control clean, the 8 misses all backlog lines already,
+with a prose parameter count and a wrong reading of `stand_in_basis` folded in. Watch done: `slm4all/SLM4ALL-v1` is 134.5M parameters,
+too small to be this site's subject. Next: `higurashi-ai/Haru-122B-A10B-Preview`, or the `needs_patched_runtime` pass.
+
 ### 2026-12-10 — Sage-Evolve 35B is priced here, and half a gigabyte of its file is a block llama.cpp never loads
 `sage-evolve-35b-q4` is in `data/models.json`: Shanghai AI Laboratory's self-evolving post-training of Qwen3.5 35B-A3B, MIT, 34.66B with 3B active,
 a 256k window, images and video. Weights are bartowski's `Q4_K_M`, 21,621,065,440 bytes at 4.87 bits a parameter; the geometry is that file's own
@@ -280,16 +297,3 @@ would have read "22 GB to download, 21 GB stays, the other 0.5 GB"; the note say
 Verified: 496 tests, typecheck, validate and the whole build with `build:functions` clean, 406 pages every guard passing, 2 added and none retired,
 both new pages read rendered; of 29 mutations 13 caught and the control clean, 11 of the 16 misses backlog lines already and five new ones folded
 in. Watch done: nothing new of size today. Two entries archived. Next: `abhisheke203/cadence-9b`, or the `needs_patched_runtime` pass behind it.
-
-### 2026-12-09 — The one row here priced off a file llama.cpp will not open now says so on its page
-`needs_patched_runtime` is a new field in `data/models.json`, set on Raon-1 nano and absent everywhere else: the architecture the
-file declares, what does open it, llama.cpp's own table to read the name against, the GGUF card the conversion was read off, and
-the date. Read off the files today, not off a write-up: the 2.08 GB `Q4_K_M` header declares `raon1nano`, and master's
-`llama-arch.cpp` carries `raon1` for Raon-1 mini and no nano of any spelling, so a released build stops at
-`unknown model architecture` before it reads a tensor. The page says it twice now — a note above the specifics and a
-`What loads it` row in them, naming KRAFTON's own branch — and the leaderboard, which calls the weights column a download, says
-which row it is. The figures do not move: the memory a file asks for is the file's, whatever opens it. Straight to main.
-Verified: 496 tests including 4 new, typecheck, validate and the whole build with `build:functions` clean, 404 pages and the new
-check passing, both page sentences read rendered; of 5 mutations 4 caught, the fifth — deleting the entry — a backlog line with
-the 92 rows that assert by absence. Watch done: Nanbeige4.3-3B read in full and blocked on `src/fit.ts`, now Ryan's.
-Two oldest entries archived. Next: internlm/Sage-Evolve-35B, or the `needs_patched_runtime` pass over the rows behind it.
