@@ -10,6 +10,7 @@ import {
   cachedLayerFault,
   cachedLayerSlots,
   kvTotalGeometryFault,
+  licenceDeferralFault,
   noteFigureFault,
   machinesThatHold,
   memoryLevels,
@@ -1521,6 +1522,32 @@ describe('what memory buys once two machines hold the same models', () => {
       expect([m.id, ceilingNoteFault({ ...m, max_context_tokens: m.max_context_tokens / 2 })]).not.toEqual([m.id, null]);
     }
     expect(held).toBeGreaterThan(60);
+  });
+
+  it('refuses a licence that points at a repository instead of naming the terms', () => {
+    // Six rows carried one of these and built clean: the specifics and every head-to-head
+    // table printed "other (see repo)" beside rows naming Apache 2.0 or MIT, so a reader
+    // weighing two models could not tell which of them may be used at work.
+    const fault = (license: string) => licenceDeferralFault({ ...data.models[0], license });
+    expect(fault('other (see repo)')).toMatch(/sends a reader to look it up/);
+    expect(fault('LFM 1.0 (see repo)')).toMatch(/sends a reader to look it up/);
+    expect(fault('Modified MIT (see the repository)')).toMatch(/sends a reader to look it up/);
+    expect(fault('see licence')).toMatch(/sends a reader to look it up/);
+    expect(fault('bespoke; see the model card')).toMatch(/sends a reader to look it up/);
+    expect(fault('other')).toMatch(/absence of a name/);
+    expect(fault('unknown')).toMatch(/no terms a reader could act on/);
+    expect(fault('TODO')).toMatch(/no terms a reader could act on/);
+    expect(fault('')).toMatch(/says nothing/);
+    expect(fault('   ')).toMatch(/says nothing/);
+    // a named licence passes, with or without the catch it carries spelled out
+    expect(fault('MIT')).toBeNull();
+    expect(fault('Apache 2.0')).toBeNull();
+    expect(fault('LFM Open License v1.0 (commercial use under $10M a year)')).toBeNull();
+    expect(fault('Modified MIT License (not above $20M a month in revenue)')).toBeNull();
+    expect(fault('MiniMax Non-Commercial License')).toBeNull();
+    expect(fault('EXAONE AI Model License 1.2 - NC (non-commercial)')).toBeNull();
+    // and every row on the site names its own
+    for (const m of data.models) expect([m.id, licenceDeferralFault(m)]).toEqual([m.id, null]);
   });
 
   it('holds a whole-model cache figure against the layers it is summed over', () => {

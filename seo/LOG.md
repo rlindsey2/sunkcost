@@ -106,13 +106,12 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       (seo/MODEL-WATCH.md, 2026-12-08), so a pass over the 93 rows would fill the field and catch a wrong name at once; it is
       93 reads, so several runs, and the field and the guard are already in.
 
-- [ ] **Two rows give their licence as "other (see repo)", which is the one field on a model page that answers a
-      question of law.** Devstral 2 123B and MiniMax M2.7 print that string in their own specifics and in every
-      head-to-head table they appear in, beside rows that name Apache 2.0 or MIT, and a reader comparing them cannot
-      tell whether either may be used at work. Both repositories publish terms; EXAONE 4.5 33B went in on 2026-11-28
-      with a licence that forbids commercial use, so the distinction now matters on this site. Read the two texts and
-      name them. **Nothing holds the field at all either**: changing the new row's MIT to Apache 2.0 on 2026-11-29
-      passed validate, 487 tests and the whole build, so the name of a licence is as unheld as the prose counts below.
+- [ ] **A licence's name is held by nothing, and three of the 25 rows that need one cite them.** Six rows that
+      pointed at a repository were named on 2026-12-12 and `licenceDeferralFault()` now refuses a deferral, but changing
+      a row's MIT to Apache 2.0 still passes everything, so the field is only as good as the read behind it. Of the 25
+      rows whose licence is not a plain MIT or Apache 2.0, three link the terms themselves — the two MedGemma 2 rows and
+      GLM-5.3-SLIM; the other 22 link the repository and leave the licence file a click away. Citing it wants the
+      `sourceKind()` fix in the format.ts PR first, or the Sources line prints the publisher's name twice.
       **A stand-in's basis is the same shape, and the 2026-11-30 entry read it wrong**: `stand_in_basis` is printed on no page
       at all (grepped 2026-12-11: `src/types.ts` and the `predecessor` check in `validate-data.ts`, nowhere else), so swapping
       `base_model` for `nearest_size` moves nothing a reader sees, and the words about where a borrowed price came from are all
@@ -270,6 +269,19 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
 
 ## Runs
 
+### 2026-12-12 — Six rows name the licence they were pointing at
+`license` on six rows said where to look rather than what the terms are, on the one field of a model page that answers a question
+of law. All six texts were read today. Mistral's two are the same file to the word, a Modified MIT License that withdraws every
+right where a company's global consolidated monthly revenue exceeds $20 million, so Devstral 2 123B and Mistral Medium 3.5 128B
+read "Modified MIT License (not above $20M a month in revenue)". Liquid's three are the LFM Open License v1.0, whose commercial
+grant stops at annual revenue of $10 million or more. MiniMax M2.7's own file is titled NON-COMMERCIAL LICENSE and needs written
+authorisation for any commercial use, which a reader weighing it against an Apache 2.0 row can now see. `licenceDeferralFault()`
+refuses a licence that defers, says "other" or says nothing; it holds the shape, not the name. Straight to main.
+Verified: 497 tests, typecheck, validate and the whole build with `build:functions` clean, 408 pages with 40 re-dated, the
+specifics and two compare tables read rendered, and the guard caught "other (see repo)" put back on MiniMax M2.7. Watch done:
+Haru-122B wants llama.cpp built with its own router-bias patch and is speech-to-speech besides, theta-3B is a weight-space
+autoencoder, so both are out. One entry archived. Next: Reka Edge 2603, Apodex 1.1 Mini, MiMo-V2.6-Flash or Index-Translate-35B-A3B.
+
 ### 2026-12-11 — Cadence 9B is priced here, and the file is the base model's text layers and nothing else
 `cadence-9b-q4` is in `data/models.json`: New Measure's finetune of Qwen3.5 9B for prose, trained on human writing collected before
 November 2022, under CC BY-NC 4.0, which makes it the second row here whose licence says non-commercial in so many words. Weights are
@@ -283,17 +295,3 @@ Verified: 496 tests, typecheck, validate and the whole build with `build:functio
 none retired, both new pages read rendered; of 18 mutations 9 caught and the control clean, the 8 misses all backlog lines already,
 with a prose parameter count and a wrong reading of `stand_in_basis` folded in. Watch done: `slm4all/SLM4ALL-v1` is 134.5M parameters,
 too small to be this site's subject. Next: `higurashi-ai/Haru-122B-A10B-Preview`, or the `needs_patched_runtime` pass.
-
-### 2026-12-10 — Sage-Evolve 35B is priced here, and half a gigabyte of its file is a block llama.cpp never loads
-`sage-evolve-35b-q4` is in `data/models.json`: Shanghai AI Laboratory's self-evolving post-training of Qwen3.5 35B-A3B, MIT, 34.66B with 3B active,
-a 256k window, images and video. Weights are bartowski's `Q4_K_M`, 21,621,065,440 bytes at 4.87 bits a parameter; the geometry is that file's own
-header, read by a ranged request: `qwen35moe`, 40 trunk layers of which ten cache 2,048 bytes a token and thirty are linear attention holding
-0.07 GB of state, so 0.168 GB per 8k and 5.37 GB at the whole 256k window, which never passes the weights. Its config.json matches
-Qwen/Qwen3.5-35B-A3B's in all sixty fields, which settles the geometry and the price both: nobody rents these weights, so $0.065 and $0.75 at
-Darkbloom, cheapest of six, as a `base_model` stand-in. New here is `blk.40`: the file carries a multi-token-prediction block, `nextn_flags()`
-marks it `TENSOR_SKIP` unless `--mtp` is passed, and `llama_model_default_params` leaves that off, so 476,956,672 bytes are never resident.
-`weights_gb` stays the whole file rather than going through `lazy_weights`, because 0.48 GB is under the resolution `fmtGb` prints and the page
-would have read "22 GB to download, 21 GB stays, the other 0.5 GB"; the note says the difference in words and errs large. Straight to main.
-Verified: 496 tests, typecheck, validate and the whole build with `build:functions` clean, 406 pages every guard passing, 2 added and none retired,
-both new pages read rendered; of 29 mutations 13 caught and the control clean, 11 of the 16 misses backlog lines already and five new ones folded
-in. Watch done: nothing new of size today. Two entries archived. Next: `abhisheke203/cadence-9b`, or the `needs_patched_runtime` pass behind it.

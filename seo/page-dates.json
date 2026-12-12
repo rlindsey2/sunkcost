@@ -54,24 +54,24 @@
       "changed": "2026-10-29"
     },
     "/compare/deepseek-v4-flash-ud-q4-vs-minimax-m2-7-q4/": {
-      "hash": "c4a42f5b93bec922",
-      "changed": "2026-10-29"
+      "hash": "bfcccad1b2838868",
+      "changed": "2026-12-12"
     },
     "/compare/deepseek-v4-flash-ud-q4-vs-qwen3-8-27b-q4/": {
       "hash": "83d6beddfc68cedf",
       "changed": "2026-12-06"
     },
     "/compare/devstral-2-123b-q4-vs-deepseek-r1-distill-qwen-32b-q4/": {
-      "hash": "185520f52e75e198",
-      "changed": "2026-12-07"
+      "hash": "ecab476324e03651",
+      "changed": "2026-12-12"
     },
     "/compare/devstral-2-123b-q4-vs-ling-3-2-air-q4/": {
-      "hash": "18b6d9332381756b",
-      "changed": "2026-11-25"
+      "hash": "ac7befacee82da44",
+      "changed": "2026-12-12"
     },
     "/compare/devstral-2-123b-q4-vs-mistral-medium-3-5-128b-q4/": {
-      "hash": "130145e88999ad3e",
-      "changed": "2026-11-24"
+      "hash": "3c2e4eff47ad3249",
+      "changed": "2026-12-12"
     },
     "/compare/devstral-small-2-24b-q4-vs-gemma-3-27b-q4/": {
       "hash": "0814c5b772c402f2",
@@ -158,8 +158,8 @@
       "changed": "2026-11-28"
     },
     "/compare/gemma-4-e4b-q4-vs-devstral-2-123b-q4/": {
-      "hash": "110dfe84e23e61dd",
-      "changed": "2026-12-07"
+      "hash": "da5e5d007f671a34",
+      "changed": "2026-12-12"
     },
     "/compare/glm-4-5-air-q4-vs-ling-3-2-air-q4/": {
       "hash": "d7a4530f8f104acb",
@@ -242,28 +242,28 @@
       "changed": "2026-12-05"
     },
     "/compare/lfm2-5-2-6b-q4-vs-devstral-small-2-24b-q4/": {
-      "hash": "b5b312ece0e77a0e",
-      "changed": "2026-12-07"
+      "hash": "09fa4e1791ea94ae",
+      "changed": "2026-12-12"
     },
     "/compare/lfm2-5-2-6b-q4-vs-raon-1-nano-q4/": {
-      "hash": "6d2fa7c74007cc28",
-      "changed": "2026-11-13"
+      "hash": "a27968aedabb7f7c",
+      "changed": "2026-12-12"
     },
     "/compare/lfm2-5-24b-a2b-q4-vs-apriel-1-6-15b-thinker-q4/": {
-      "hash": "95c1b5a8fcc250ea",
-      "changed": "2026-11-29"
+      "hash": "5936f01be6d33c67",
+      "changed": "2026-12-12"
     },
     "/compare/lfm3-1-7b-q4-vs-spark-x2-6-1-7b-q4/": {
-      "hash": "4f89c9a5b810941b",
-      "changed": "2026-11-16"
+      "hash": "5fd3af14f68c975a",
+      "changed": "2026-12-12"
     },
     "/compare/ling-3-0-flash-q4-vs-lingsante-3-1-air-vl-q4/": {
       "hash": "1d51d7a4efaeadbc",
       "changed": "2026-11-25"
     },
     "/compare/ling-3-0-flash-q4-vs-minimax-m2-7-q4/": {
-      "hash": "791ad2d8406de966",
-      "changed": "2026-11-25"
+      "hash": "c8bdfd036e86fcc7",
+      "changed": "2026-12-12"
     },
     "/compare/ling-3-0-flash-q4-vs-ornith-1-5-122b-q4/": {
       "hash": "314afa275a107de7",
@@ -286,8 +286,8 @@
       "changed": "2026-12-08"
     },
     "/compare/ling-3-2-air-q4-vs-mistral-medium-3-5-128b-q4/": {
-      "hash": "dc50a47e48c797ee",
-      "changed": "2026-11-25"
+      "hash": "813c6c935234dd3b",
+      "changed": "2026-12-12"
     },
     "/compare/lingsante-3-1-air-vl-q4-vs-ling-3-2-air-q4/": {
       "hash": "a9cd6544e57de09d",
@@ -302,8 +302,8 @@
       "changed": "2026-11-07"
     },
     "/compare/llama-3-3-70b-q4-vs-lfm2-5-2-6b-q4/": {
-      "hash": "2378d4beb266520c",
-      "changed": "2026-11-13"
+      "hash": "caaac75c1c8a74a0",
+      "changed": "2026-12-12"
     },
     "/compare/llama-4-scout-q4-vs-ministral-3-14b-q4/": {
       "hash": "f7632fe95da20664",
@@ -566,12 +566,12 @@
       "changed": "2026-11-16"
     },
     "/compare/minimax-m2-7-q4-vs-qwen3-235b-a22b-2507-q4/": {
-      "hash": "b1af92f60bac16d1",
-      "changed": "2026-10-07"
+      "hash": "e0cc7296cd098a49",
+      "changed": "2026-12-12"
     },
     "/compare/minimax-m2-7-q4-vs-qwen3-6-27b-q4/": {
-      "hash": "26c06d3b4ffecc5b",
-      "changed": "2026-11-22"
+      "hash": "8ba5f38ed023104d",
+      "changed": "2026-12-12"
     },
     "/compare/minimax-m3-1-flash-ud-q4-vs-glm-5-3-flash-ud-q4/": {
       "hash": "76d2923094d340d4",
@@ -1290,8 +1290,8 @@
       "changed": "2026-12-11"
     },
     "/models/devstral-2-123b-q4/": {
-      "hash": "405cf1f99aded4e4",
-      "changed": "2026-12-11"
+      "hash": "f8914c9690ebd8fe",
+      "changed": "2026-12-12"
     },
     "/models/devstral-small-2-24b-q4/": {
       "hash": "6cd7eaac1220ada0",
@@ -1398,16 +1398,16 @@
       "changed": "2026-12-11"
     },
     "/models/lfm2.5-2.6b-q4/": {
-      "hash": "22b329535daec773",
-      "changed": "2026-12-11"
+      "hash": "5f4d15047e829bbb",
+      "changed": "2026-12-12"
     },
     "/models/lfm2.5-24b-a2b-q4/": {
-      "hash": "f26a27cf68110161",
-      "changed": "2026-12-11"
+      "hash": "47a8506239a6afdf",
+      "changed": "2026-12-12"
     },
     "/models/lfm3-1.7b-q4/": {
-      "hash": "f6c0c8abfe013651",
-      "changed": "2026-12-11"
+      "hash": "ae3e6c5fc80a902b",
+      "changed": "2026-12-12"
     },
     "/models/ling-3.0-flash-q4/": {
       "hash": "37472b846e22ad23",
@@ -1466,8 +1466,8 @@
       "changed": "2026-12-11"
     },
     "/models/minimax-m2.7-q4/": {
-      "hash": "1d376689fd9294d1",
-      "changed": "2026-12-11"
+      "hash": "d33ae79637f07ed8",
+      "changed": "2026-12-12"
     },
     "/models/minimax-m3.1-flash-ud-q4/": {
       "hash": "d477c3f3619ccb88",
@@ -1482,8 +1482,8 @@
       "changed": "2026-12-11"
     },
     "/models/mistral-medium-3.5-128b-q4/": {
-      "hash": "97cb45a913221ce0",
-      "changed": "2026-12-11"
+      "hash": "44c84a27d464ee58",
+      "changed": "2026-12-12"
     },
     "/models/mistral-small-3.2-24b-q4/": {
       "hash": "cd0e06f2ea75ff90",

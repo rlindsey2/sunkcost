@@ -1616,7 +1616,7 @@
       "checked": "2026-10-31",
       "note": "Liquid is the only provider and lists the model twice: this endpoint at $0.35 / $0.50 with the full 128k context, and a free one capped at 64k. The paid listing is the price here, because a free endpoint leaves no bill for a machine to beat."
     },
-    "license": "LFM 1.0 (see repo)",
+    "license": "LFM Open License v1.0 (commercial use under $10M a year)",
     "max_context_tokens": 131072,
     "max_context_note": "128k",
     "frontier_equivalent": {
@@ -1676,7 +1676,7 @@
       "stand_in_basis": "nearest_size",
       "note": "Nobody rents LFM3 1.7B by the token, and it has no intelligence score. Priced as Granite 4.2 8B, the smallest current model on this list that anyone hosts, which is what the other small models here are priced as."
     },
-    "license": "LFM 1.0 (see repo)",
+    "license": "LFM Open License v1.0 (commercial use under $10M a year)",
     "max_context_tokens": 262144,
     "max_context_note": "256k",
     "frontier_equivalent": {
@@ -3158,7 +3158,7 @@
       "is_exact_match": true,
       "checked": "2026-10-29"
     },
-    "license": "other (see repo)",
+    "license": "Modified MIT License (not above $20M a month in revenue)",
     "max_context_tokens": 262144,
     "max_context_note": "256k",
     "frontier_equivalent": {
@@ -3525,7 +3525,7 @@
       "is_exact_match": true,
       "checked": "2026-10-29"
     },
-    "license": "other (see repo)",
+    "license": "MiniMax Non-Commercial License",
     "max_context_tokens": 204800,
     "max_context_note": "200k",
     "frontier_equivalent": {
@@ -3759,7 +3759,7 @@
       "is_exact_match": true,
       "checked": "2026-10-29"
     },
-    "license": "LFM 1.0 (see repo)",
+    "license": "LFM Open License v1.0 (commercial use under $10M a year)",
     "max_context_tokens": 131072,
     "max_context_note": "128k",
     "frontier_equivalent": {
@@ -4892,7 +4892,7 @@
       "is_exact_match": true,
       "checked": "2026-11-23"
     },
-    "license": "Modified MIT (see repo)",
+    "license": "Modified MIT License (not above $20M a month in revenue)",
     "max_context_tokens": 262144,
     "max_context_note": "256k, reached by YaRN scaling from a 4,096-token base, which the file priced here carries",
     "frontier_equivalent": {

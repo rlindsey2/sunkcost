@@ -7,7 +7,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { kvCacheGbPer8kFromArchitecture } from '../src/fit';
-import { cachedLayerFault, ceilingNoteFault, kvTotalGeometryFault, noteFigureFault } from '../src/pagekit';
+import { cachedLayerFault, ceilingNoteFault, kvTotalGeometryFault, licenceDeferralFault, noteFigureFault } from '../src/pagekit';
 import { CAPABILITY_KEYS, type Hardware, type Model, type Throughput, type Defaults } from '../src/types';
 
 const read = (f: string) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), 'utf8'));
@@ -260,6 +260,11 @@ for (const m of models) {
   // describes. Caught by mutation 2026-11-13 and again 2026-11-21. See noteFigureFault().
   const figures = noteFigureFault(m);
   if (figures) errors.push(`${m.id}: ${figures}`);
+  // The licence is printed in the specifics and in every head-to-head table the row
+  // appears in, and six rows pointed at a repository instead of naming the terms.
+  // See licenceDeferralFault().
+  const licence = licenceDeferralFault(m);
+  if (licence) errors.push(`${m.id}: ${licence}`);
   const fe = m.frontier_equivalent;
   if (!fe) warnings.push(`${m.id}: no frontier_equivalent`);
   else if (fe.score != null) {

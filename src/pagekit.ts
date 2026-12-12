@@ -1413,6 +1413,33 @@ export function ceilingNoteFault(m: Model): string | null {
 }
 
 /**
+ * Why a row's licence cannot be printed as it stands, or null where it can.
+ *
+ * The licence is the one field on a model page that answers a question of law, and
+ * it is printed as the data states it in the specifics and in every head-to-head
+ * table the row appears in. Six rows stated it as a pointer rather than an answer —
+ * "other (see repo)" on Devstral 2 123B and MiniMax M2.7, "LFM 1.0 (see repo)" on
+ * the three Liquid rows, "Modified MIT (see repo)" on Mistral Medium 3.5 — and a
+ * reader comparing one of those against a row that says Apache 2.0 could not tell
+ * whether it may be used at work, which is the whole reason the field is there.
+ * Every one of those terms is published; the words are a read away, so a deferral
+ * is a gap in the data rather than a limit on it.
+ *
+ * What this holds is the shape, not the name: a row may still say Apache 2.0 where
+ * its repository says MIT, and only a re-read of the terms could contradict that.
+ */
+export function licenceDeferralFault(m: Model): string | null {
+  const l = m.license?.trim() ?? '';
+  if (!l) return 'the licence says nothing, and every page that prints it is answering a question of law';
+  const deferral = /\bsee\s+(?:the\s+)?(?:repo\b|repository|licen[cs]e|terms|card|model\s+card)/i.exec(l);
+  if (deferral) return `the licence reads "${l}", which sends a reader to look it up rather than naming it`;
+  if (/^other\b/i.test(l)) return `the licence reads "${l}", and "other" is the absence of a name rather than one`;
+  const empty = /\b(?:unknown|TODO|tbd|n\/a)\b/i.exec(l);
+  if (empty) return `the licence reads "${l}", which states no terms a reader could act on`;
+  return null;
+}
+
+/**
  * The widths a note may truthfully call the cost of a cached token, in bytes.
  *
  * There are only ever a few: what one layer that grows with the context holds, what a

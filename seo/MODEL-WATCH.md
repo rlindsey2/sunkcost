@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-11
+Last checked: 2026-12-12
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,32 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-12 · Both names the queue was holding are out, one on the patched-runtime ruling and one for not being a language model
+
+**[higurashi-ai/Haru-122B-A10B-Preview](https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview)** (2026-11-25, Apache 2.0,
+489 likes) is **out**, on the ruling GigaChat4, Solar-Open2 and Bienenelfe already hold, and its own publisher is the source.
+[higurashi-ai/Haru-122B-A10B-Preview-GGUF](https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview-GGUF) (2026-12-02, 50,511
+downloads) ships `llamacpp_router_bias.patch` beside the files, 28 lines against `src/models/qwen35moe.cpp` that add an optional
+`ffn_exp_probs_b` per layer and switch the gating to `LLAMA_EXPERT_GATING_FUNC_TYPE_SOFTMAX_WEIGHT` where it is present. The card's
+own instructions are `python -m haru_llama.build`, which builds llama.cpp with that patch, so a released build does not open the
+file: the architecture it declares is one master carries, which makes this the first candidate blocked by a tensor master's loader
+never creates rather than by a name it does not know. Two things would be in hand the week the router bias merges: continued
+pretraining from [Qwen/Qwen3.5-122B-A10B](https://huggingface.co/Qwen/Qwen3.5-122B-A10B), whose shape the Qwen3.5 122B row here
+already carries, and the publisher's own memory table — 48.5 GiB of file for the IQ2_S + IQ4_XS build and 72.3 GiB for the NVFP4
+one. What would still want a judgement is what the row would be *for*: this is a full-duplex speech-to-speech model, the GGUF is
+its language half alone, and the audio codec and MeanFlow head are separate safetensors at the top of the repository, so a row
+priced against per-token API text prices would be answering a question nobody typed.
+
+**`weightspacelabs/theta-3B`** (2026-12-04, MIT, 380 likes) is **out** and not this site's subject at all. Its `config.json` and
+its card make it a weight-space autoencoder — a model whose input and output are other models' weights, published with a `lape`
+preprocessing index and the pipeline tag `other`. There is no text to generate and no API price to compare against.
+
+**Nothing new of size today.** Of the 300 most-liked text-generation repositories on Hugging Face, the one created since
+2026-12-09 is `slm4all/SLM4ALL-v1`, ruled out yesterday at 134.5M parameters. The 60 newest text-generation repositories are
+re-quantisations and language splits of models already here. That empties the two names the 2026-12-10 watch left, so the next
+unread entries are the older ones the backlog points at: Reka Edge 2603, Apodex 1.1 Mini, MiMo-V2.6-Flash and
+Index-Translate-35B-A3B, each an entry whose only gap was a judgement.
 
 ### 2026-12-11 · Cadence 9B is a row, and it is Qwen3.5 9B's trunk with the vision tower and the MTP block cut off
 
