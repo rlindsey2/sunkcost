@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-12
+Last checked: 2026-12-13
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,62 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-13 · Apodex 1.1 mini is a row, and its config.json is the base model's in all sixty fields
+
+**`apodex-1.1-mini-q4` is in `data/models.json`.** [apodex/Apodex-1.1-mini](https://huggingface.co/apodex/Apodex-1.1-mini)
+(2026-08-17, Apache 2.0, 162 likes) is Apodex AI's smaller agent model, a post-training of
+[Qwen/Qwen3.5-35B-A3B](https://huggingface.co/Qwen/Qwen3.5-35B-A3B) for long-horizon work with files, data, code and tools. It
+is the oldest candidate this watch has ever added and the whole of what it was waiting on was a judgement: the entry has sat
+here since 2026-10-07 short of an index score that the 2026-10-08 read showed does not exist.
+
+- **What it is.** The card's own description is a model that works from papers, spreadsheets, images and code to a finished
+  deliverable, splits a task across subagents running in parallel, and checks its claims against their sources before it
+  answers. Its `config.json` is Qwen3.5 35B-A3B's **in all sixty fields**, flattened and compared key by key, with no field on
+  either side the other lacks, so the memory arithmetic is that model's to the layer. The licence is the plain Apache 2.0
+  text, head and tail, not a modified one.
+- **Weights.** [apodex/Apodex-1.1-mini-GGUF](https://huggingface.co/apodex/Apodex-1.1-mini-GGUF) (1,198 downloads),
+  `apodex1.1-35b-Q4_K_M-MTP.gguf`, **21,713,462,496 bytes**, `general.file_type` 15, which is the only GGUF the publisher
+  ships and is covered with the projector by the repository's own `SHA256SUMS`. Its 753 tensor records count
+  **35,505,251,456** parameters, of which blk.40 — the `nextn` block — is 844,640,768 and 546,703,360 bytes of file, leaving
+  the **34,660,610,688** of trunk the Sage-Evolve, Clover and KAT-Coder rows on this base already carry. That is 4.89 bits a
+  parameter across the table. The card's own `llama-server` command does not pass `--mtp`, so the row prices the whole file
+  and says on the page that a machine running it the ordinary way has 0.55 GB more room.
+- **Geometry, off the file's own header by a ranged request for 40 MB.** `general.architecture` `qwen35moe`, which master
+  carries in `src/llama-arch.cpp`; `block_count` 41 with `nextn_predict_layers` 1; `head_count_kv` 2, `key_length` and
+  `value_length` 256; `full_attention_interval` 4; `expert_count` 256 at `expert_used_count` 8. The tensor table names the
+  cached layers outright: blocks 3, 7, 11 and every fourth to 39 carry `attn_k` and `attn_v`, the other 30 carry `ssm_a` and a
+  conv1d of 4 by 8,192. So 10 of 40 layers cache 2,048 bytes a token, 20,480 across the model, 0.168 GB per 8k and 5.37 GB at
+  the 256k window.
+- **Vision.** 333 tensors under `model.visual` in the repository's safetensors index, published by the publisher itself as
+  `mmproj-apodex1.1-35b-F16.gguf`, **899,283,168 bytes**, whose header gives 27 blocks of 1,152 at projector type
+  `qwen3vl_merger` and 446,571,248 parameters. One of the few rows here whose projector figure comes from the model's own
+  publisher rather than a third-party quantiser.
+- **Nobody rents it**, on OpenRouter's 466 models today, so the price is the base model's: $0.065 and $0.75 at Darkbloom,
+  cheapest of six endpoints on both, re-read today and unchanged from the Sage-Evolve read of 2026-12-10. Artificial
+  Analysis has no page for it — `/models/apodex-1-1-mini` answered 404 today, where `/models/apodex-1-1`, the full-size model
+  this site does not price, answered 200, which is the third source to say the Mini has no score.
+
+**[Zyphra/ZAYA1.5-8B-Diffusion](https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion) (2026-12-09, Apache 2.0, 141 likes) is the
+front of the queue and wants one judgement, not a figure.** The publisher ships its own GGUF ladder at
+[Zyphra/ZAYA1.5-8B-Diffusion-GGUF](https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion-GGUF) (10,528 downloads) and the card
+states more arithmetic than most rows here carry: Q4_K_M at 5.61 GB and 5.07 bits a weight, Q5_K_M, Q6_K, Q8_0 and bf16 beside
+it; 8.84B total with 1.29B active a token, 0.75B of that outside the tied 262k by 2,048 embedding; weight memory and active
+weight memory per token for every quantisation; and a cache of 40 KiB a token, 1.25 GiB at 32k and 5.0 GiB at the 131,072
+ceiling. A ranged read of the Q4_K_M confirms the header: `general.architecture` **`zaya1`**, which llama.cpp master does carry
+(`src/llama-arch.cpp` and `src/models/zaya1.cpp`, read today), `block_count` 40, `head_count_kv` 2, `key_length` and
+`value_length` 128, `expert_count` 16 at `expert_used_count` 1, `context_length` 131072, 1,163 tensors counting 8,840,069,624
+parameters in 5,598,608,272 bytes of tensor data. **The judgement** is what the GGUF card says in a line: these files run the
+model in autoregressive mode and diffusion decoding is not supported in llama.cpp, so the speeds this site would print are the
+one-token-at-a-time ones, which is the reading the Clover 35B-A3B row already states on its own page for the same reason.
+Worth writing that sentence rather than borrowing it, since here the publisher is the one saying it.
+
+**Nothing else new of size today.** Of the 300 most-liked text-generation repositories, the ones created since 2026-12-08 are
+derivatives of models already priced here — Qwen4-35B-A3B and Nanbeige4.3-3B between them account for nine of the fifteen —
+plus ZAYA1.5 above and `Rhine-AI/basil-1b` (2026-12-08, 53 likes), a looped block-diffusion model of 1B whose `basil_duodit`
+architecture is in no llama.cpp table and which has no GGUF of its own; a looped model is also the shape `src/fit.ts` cannot
+price, which is Ryan's line. The 100 newest text-generation repositories are re-quantisations, abliterations and language
+splits of rows already here.
 
 ### 2026-12-12 · Both names the queue was holding are out, one on the patched-runtime ruling and one for not being a language model
 

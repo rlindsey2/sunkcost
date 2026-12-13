@@ -1,6 +1,6 @@
 # SEO log
 
-Read this file and seo/SEARCH-CONSOLE.md before doing anything. The log before 2026-10-21 is in
+Read this file and seo/SEARCH-CONSOLE.md before doing anything. The log before today is in
 seo/archive/ and is not required reading; it grew to 10,000 lines, which is why this one has rules.
 
 ## Rules for this file
@@ -51,9 +51,10 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       page and sitemap entry; seo/MODEL-WATCH.md has the figures and the open field for each. **Read the older watch
       entries too.** Mellum2.1 Thinking sat there from 2026-10-13 as short of the fields its entry listed, and both
       were the stand-in price and the index score, which stopped being blockers on 2026-10-20; it went in on
-      2026-11-21 with no new research. Kolibri 1, Reka Edge 2603, Apodex 1.1 Mini, MiMo-V2.6-Flash and
-      Index-Translate-35B-A3B are entries from those same weeks and want the same read: an entry whose only gap is
-      a judgement is addable now. **Of the recent queue, every candidate is blocked today.** **Whittle-Next-27B-A3B** (2026-11-16) is the one to re-read first: its figures
+      2026-11-21 with no new research. Apodex 1.1 mini was the same: it went in on 2026-12-13 on figures that had been
+      readable since August. Kolibri 1, MiMo-V2.6-Flash and Index-Translate-35B-A3B are entries from those same weeks and
+      want the same read, and **Reka Edge 2603 is not among them** — it has been out on licence since 2026-11-09 and the
+      line here went on naming it for a month, so a name in this item is worth checking against its own watch entry first. **Of the recent queue, every candidate is blocked today.** **Whittle-Next-27B-A3B** (2026-11-16) is the one to re-read first: its figures
       are there and its cache is two kinds at once. **Maxwell-V1-Flash** and **Tencent Hy4-flash** both ship a
       four-bit file that needs an unmerged llama.cpp patch, and Hy4-flash's compressed indexer is not a geometry
       this site can state yet. **SenseNova-Loop-9B** runs its middle layers twice, so the bandwidth estimate would
@@ -92,9 +93,13 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       the best read is a 119-download `IQ2_M`, and `bailing_moe_v3_vl` is still not in master's table, so it waits on bartowski,
       unsloth or ggml-org. **Nanbeige4.3-3B (2026-12-08) is out on a ruling none of these share**: every field is in hand, read
       off the files on 2026-12-09, and the blocker is that `src/fit.ts` cannot express a dense model that reads its layers twice
-      a token, which is now a line on Ryan's side. Sage-Evolve-35B went in on 2026-12-10 and Cadence 9B on 2026-12-11, which
-      leaves two names from the 2026-12-10 watch unread: `higurashi-ai/Haru-122B-A10B-Preview` (2026-11-25, 415 likes), whose
-      shape is the Qwen3.5 122B row's, and `weightspacelabs/theta-3B` (2026-12-04, 284 likes).
+      a token, which is now a line on Ryan's side. Sage-Evolve-35B went in on 2026-12-10, Cadence 9B on 2026-12-11 and Apodex
+      1.1 mini on 2026-12-13, and Haru-122B and theta-3B both went out on 2026-12-12. **The front of the queue is now
+      `Zyphra/ZAYA1.5-8B-Diffusion`** (2026-12-09, Apache 2.0): the publisher ships its own GGUF ladder, master carries
+      `zaya1`, and the card states the parameter split, the weight memory at every quantisation and the cache at three
+      windows. What it wants is the judgement, not a figure — llama.cpp runs these files autoregressively and not as a
+      diffusion model, which is the reading the Clover 35B-A3B row already states for the same reason, and here the
+      publisher is the one saying it. Read the 2026-12-13 watch entry: the header is already read.
 
 - [ ] **`needs_patched_runtime` is held by its own shape and by nothing outside it.** The field went in 2026-12-09 on
       Raon-1 nano and holds five strings, a date and both links against the row's Sources, and the build check holds the page
@@ -269,29 +274,15 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
 
 ## Runs
 
-### 2026-12-12 — Six rows name the licence they were pointing at
-`license` on six rows said where to look rather than what the terms are, on the one field of a model page that answers a question
-of law. All six texts were read today. Mistral's two are the same file to the word, a Modified MIT License that withdraws every
-right where a company's global consolidated monthly revenue exceeds $20 million, so Devstral 2 123B and Mistral Medium 3.5 128B
-read "Modified MIT License (not above $20M a month in revenue)". Liquid's three are the LFM Open License v1.0, whose commercial
-grant stops at annual revenue of $10 million or more. MiniMax M2.7's own file is titled NON-COMMERCIAL LICENSE and needs written
-authorisation for any commercial use, which a reader weighing it against an Apache 2.0 row can now see. `licenceDeferralFault()`
-refuses a licence that defers, says "other" or says nothing; it holds the shape, not the name. Straight to main.
-Verified: 497 tests, typecheck, validate and the whole build with `build:functions` clean, 408 pages with 40 re-dated, the
-specifics and two compare tables read rendered, and the guard caught "other (see repo)" put back on MiniMax M2.7. Watch done:
-Haru-122B wants llama.cpp built with its own router-bias patch and is speech-to-speech besides, theta-3B is a weight-space
-autoencoder, so both are out. One entry archived. Next: Reka Edge 2603, Apodex 1.1 Mini, MiMo-V2.6-Flash or Index-Translate-35B-A3B.
-
-### 2026-12-11 — Cadence 9B is priced here, and the file is the base model's text layers and nothing else
-`cadence-9b-q4` is in `data/models.json`: New Measure's finetune of Qwen3.5 9B for prose, trained on human writing collected before
-November 2022, under CC BY-NC 4.0, which makes it the second row here whose licence says non-commercial in so many words. Weights are
-bartowski's `Q4_K_M`, 5,800,286,720 bytes at 5.18 bits a parameter. What it is settles off two safetensors counts: 8,953,803,264
-parameters against the base model's 9,653,104,368, the difference being the 333 vision tensors (456,010,480) and the 15 `mtp.*` ones
-(243,290,624) this checkpoint does not carry, so it is text only where its base reads images and 9B is the trunk alone. Geometry off
-the file's own header by a ranged request: `qwen35`, which master carries, 32 layers of which 8 cache 4,096 bytes a token and 24 are
-linear attention, 0.268 GB per 8k and 8.59 GB at the 256k window, which the cache passes at 177,000 tokens. Nobody rents it: $0.0425
-and $0.0625 at PrimeIntellect, cheapest of ten, a `finetune` stand-in on the Qwen3.5 9B row. Straight to main.
-Verified: 496 tests, typecheck, validate and the whole build with `build:functions` clean, 408 pages every guard passing, 2 added and
-none retired, both new pages read rendered; of 18 mutations 9 caught and the control clean, the 8 misses all backlog lines already,
-with a prose parameter count and a wrong reading of `stand_in_basis` folded in. Watch done: `slm4all/SLM4ALL-v1` is 134.5M parameters,
-too small to be this site's subject. Next: `higurashi-ai/Haru-122B-A10B-Preview`, or the `needs_patched_runtime` pass.
+### 2026-12-13 — Apodex 1.1 mini is priced here, and its config is Qwen3.5 35B-A3B's in all sixty fields
+`apodex-1.1-mini-q4` is in `data/models.json`: Apodex AI's agent model for long jobs with files, code and tools, Apache 2.0, and
+the oldest name this watch has added, waiting since 2026-10-07 on an index score the 2026-10-08 read had already shown does not
+exist. Weights are the publisher's own `Q4_K_M`, 21,713,462,496 bytes at 4.89 bits a parameter, of which 546,703,360 are the
+nextn block the card's own `llama-server` command does not load. Geometry off that file's header by a ranged request:
+`qwen35moe`, which master carries, 41 blocks of which 10 cache 2,048 bytes a token and 30 carry `ssm_a`, 0.168 GB per 8k and
+5.37 GB at the 256k window; config.json is Qwen/Qwen3.5-35B-A3B's in all sixty fields, compared key by key. The projector is the
+publisher's own, 899,283,168 bytes over 333 vision tensors, and nobody rents the model: $0.065 and $0.75 at Darkbloom, cheapest
+of six, a `base_model` stand-in. Two Ornith head-to-heads went to a 301, the new row being Ornith's footprint to the hundredth.
+Straight to main. Verified: 497 tests, typecheck, validate and the whole build with `build:functions` clean, 410 pages with 4 added
+and 2 retired, the model page and a head-to-head read rendered; of 10 mutations 9 caught, the miss the rented price, a backlog
+line. Watch done: ZAYA1.5-8B-Diffusion is next, and wants a judgement rather than a figure. Two entries archived.

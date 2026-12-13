@@ -7951,6 +7951,11 @@ const RETIRED_PAGES: [from: string, to: string][] = [
   // so the nearest model of another family to the Qwen row is MedGemma rather than the
   // Inkling 2 Mini at 18.87 it had been paired with.
   ['/compare/qwen3-8-27b-q4-vs-inkling-2-mini-iq4/', '/models/qwen3.8-27b-q4/'],
+  // 2026-12-13: Apodex 1.1 mini needs 22.38 GB at 32k, which is Ornith 1.5 35B-A3B's figure
+  // to the hundredth of a gigabyte, so the nearest model of another family to the Ornith row
+  // is Apodex rather than the two Olmo 3.1 32B builds at 22.43 it had been paired with.
+  ['/compare/ornith-1-5-35b-a3b-q4-vs-olmo-3-1-32b-instruct-q4/', '/models/ornith-1.5-35b-a3b-q4/'],
+  ['/compare/ornith-1-5-35b-a3b-q4-vs-olmo-3-1-32b-think-q4/', '/models/ornith-1.5-35b-a3b-q4/'],
 ];
 const redirectLines = ([from, to]: [string, string]) => `${from.replace(/\/$/, '')} ${to} 301\n${from} ${to} 301`;
 const redirectsTxt = `${[...PARENT_REDIRECTS, ...RETIRED_PAGES].map(redirectLines).join('\n')}\n`;
