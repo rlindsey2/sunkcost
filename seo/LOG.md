@@ -93,13 +93,16 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       the best read is a 119-download `IQ2_M`, and `bailing_moe_v3_vl` is still not in master's table, so it waits on bartowski,
       unsloth or ggml-org. **Nanbeige4.3-3B (2026-12-08) is out on a ruling none of these share**: every field is in hand, read
       off the files on 2026-12-09, and the blocker is that `src/fit.ts` cannot express a dense model that reads its layers twice
-      a token, which is now a line on Ryan's side. Sage-Evolve-35B went in on 2026-12-10, Cadence 9B on 2026-12-11 and Apodex
-      1.1 mini on 2026-12-13, and Haru-122B and theta-3B both went out on 2026-12-12. **The front of the queue is now
-      `Zyphra/ZAYA1.5-8B-Diffusion`** (2026-12-09, Apache 2.0): the publisher ships its own GGUF ladder, master carries
-      `zaya1`, and the card states the parameter split, the weight memory at every quantisation and the cache at three
-      windows. What it wants is the judgement, not a figure — llama.cpp runs these files autoregressively and not as a
-      diffusion model, which is the reading the Clover 35B-A3B row already states for the same reason, and here the
-      publisher is the one saying it. Read the 2026-12-13 watch entry: the header is already read.
+      a token, which is now a line on Ryan's side. Sage-Evolve-35B went in on 2026-12-10, Cadence 9B on 2026-12-11, Apodex
+      1.1 mini on 2026-12-13 and ZAYA1.5-8B-Diffusion on 2026-12-15, and Haru-122B and theta-3B both went out on 2026-12-12.
+      **The front of the queue is now `deepseek-ai/DeepSeek-V4.1-Flash-1214`** (2026-12-12, MIT, 2,754 likes), and it is the
+      largest thing on this board. The 2026-12-15 watch entry has the read: `deepseek41` is in llama.cpp master, unsloth ships
+      eleven ladders of which four fit the 384 GB the roomiest machine here hands a model, and the family's own earlier releases
+      — V4.1-Flash of 2026-09-10 and `-1017` of 2026-10-17 at 489,715 downloads — went past this watch unnoticed, so the site
+      prices V4-Flash-0731 and nothing newer. What it wants is the cache: `compress_ratios`, `kv_source_layer_ids` and a second
+      sparse index, which is the geometry the **V4-Flash row's own `kv_layer_groups` still carries a `bytes_per_token_TODO`
+      for**. Finishing that reading prices both rows, and the engram and dspark files have to be placed before `weights_gb` can
+      be a figure. A run of its own.
 
 - [ ] **`needs_patched_runtime` is held by its own shape and by nothing outside it.** The field went in 2026-12-09 on
       Raon-1 nano and holds five strings, a date and both links against the row's Sources, and the build check holds the page
@@ -219,7 +222,9 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       by what a token costs across the model; the rest are the window and footprint forms the architecture-note
       regexes already read, so the fix is to run the same figures over both fields. **A parameter count joined them on
       2026-12-11**: the row added that day opens on 8.95B parameters against the base model's 9.65B, which is `params_b`
-      and the field the base row holds, and 7.95B passed everything. **One figure outside either note goes with it**: `frontier_equivalent.basis` is printed
+      and the field the base row holds, and 7.95B passed everything. A count of tensors joined it on 2026-12-15: that row's
+      note says the diffusion draft heads are in none of the file's 1,163 tensor records, and 1,063 passed everything, which is
+      the same shape as the parameter count and has no field behind it either. **One figure outside either note goes with it**: `frontier_equivalent.basis` is printed
       under the score on every scored row's page and in full on an unscored one, and on a row the index has placed on a
       later version it is the only place the score appears. Raising this row's "scores it 11" to 31 passed everything,
       so the number a reader sees for a model's intelligence is held by nothing where `score` is null.
@@ -274,15 +279,17 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
 
 ## Runs
 
-### 2026-12-13 — Apodex 1.1 mini is priced here, and its config is Qwen3.5 35B-A3B's in all sixty fields
-`apodex-1.1-mini-q4` is in `data/models.json`: Apodex AI's agent model for long jobs with files, code and tools, Apache 2.0, and
-the oldest name this watch has added, waiting since 2026-10-07 on an index score the 2026-10-08 read had already shown does not
-exist. Weights are the publisher's own `Q4_K_M`, 21,713,462,496 bytes at 4.89 bits a parameter, of which 546,703,360 are the
-nextn block the card's own `llama-server` command does not load. Geometry off that file's header by a ranged request:
-`qwen35moe`, which master carries, 41 blocks of which 10 cache 2,048 bytes a token and 30 carry `ssm_a`, 0.168 GB per 8k and
-5.37 GB at the 256k window; config.json is Qwen/Qwen3.5-35B-A3B's in all sixty fields, compared key by key. The projector is the
-publisher's own, 899,283,168 bytes over 333 vision tensors, and nobody rents the model: $0.065 and $0.75 at Darkbloom, cheapest
-of six, a `base_model` stand-in. Two Ornith head-to-heads went to a 301, the new row being Ornith's footprint to the hundredth.
-Straight to main. Verified: 497 tests, typecheck, validate and the whole build with `build:functions` clean, 410 pages with 4 added
-and 2 retired, the model page and a head-to-head read rendered; of 10 mutations 9 caught, the miss the rented price, a backlog
-line. Watch done: ZAYA1.5-8B-Diffusion is next, and wants a judgement rather than a figure. Two entries archived.
+### 2026-12-15 — ZAYA1.5 is priced, and the diffusion decoding its name sells is not in the file
+`zaya1.5-8b-diffusion-q4` is in `data/models.json`: Zyphra's self-speculative diffusion model, Apache 2.0, the front of the queue
+since 2026-12-09 and waiting on a judgement rather than a figure. The judgement is on the page and the file settles it, not the
+card: the publisher's GGUF card says these builds decode autoregressively, and the 1,163 tensor records carry nothing named for
+drafting or masking, so the 0.67B of draft heads in the 9.5B checkpoint are not in the 8.84B this row prices and every speed here
+is one token at a time. Weights are the publisher's own `Q4_K_M`, 5,614,457,952 bytes at 5.08 bits a parameter. Geometry off that
+file's header by a ranged request: `zaya1`, 40 blocks all carrying `attn_k` and `attn_v`, 2 KV heads by 128, so 40,960 bytes a
+token — the card's own 40 KiB — 1.34 GB at 32k and 5.37 GB at the 128k ceiling. `src/models/zaya1.cpp` was read as well as the
+arch table: its required tensors are this file's to the name, `ffn_router_eda` optional on layer 0 and shipped on 39 of 40.
+Nobody rents it and the index has no page for it, so the price is Granite 4.2 8B's $0.06 and $0.15, re-read today.
+Straight to main. Verified: validate, 497 tests and the whole build with `build:functions` clean, 412 pages with 2 added and none
+retired, the model page and the new head-to-head read rendered — which is how "a 16 GB machine holds both" came out of the lede,
+false by half a gigabyte. Of 15 mutations 9 caught; the 6 misses are all backlog items already.
+Watch done, and it turned up the bigger find: DeepSeek V4.1-Flash is three releases old and this site prices none of them. Next.

@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-13
+Last checked: 2026-12-15
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,81 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-15 · ZAYA1.5 is a row, and the diffusion the name sells is not in the file
+
+**`zaya1.5-8b-diffusion-q4` is in `data/models.json`.** [Zyphra/ZAYA1.5-8B-Diffusion](https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion)
+(2026-12-09, Apache 2.0, 141 likes) is a self-speculative diffusion model: one set of weights drafts a block of tokens with
+one-step masked diffusion and verifies it autoregressively in the same forward pass, which the card measures at 2.1 times plain
+decoding for a single request on one NVIDIA B200. The judgement the 2026-12-13 entry left is now on the page, and the file
+settles it rather than the card: the publisher's own GGUF card says these builds run in autoregressive mode and that llama.cpp
+does not support diffusion decoding, and the 1,163 tensor records carry nothing named for drafting, masking or the rank-256
+Markov head, so the 0.67B of draft heads the 9.5B checkpoint holds are not in the 8.84B this row prices. Every speed on the page
+is one token at a time, and the page says why.
+
+- **Weights.** [Zyphra/ZAYA1.5-8B-Diffusion-GGUF](https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion-GGUF) (17,665 downloads),
+  `Zaya1.5-8B-Diffusion-Q4_K_M.gguf`, **5,614,457,952 bytes**, `general.file_type` 15, which is 5.08 bits a parameter against the
+  5.07 the card's own table states. Q5_K_M at 6.48 GB through a bf16 conversion at 17.78 GB sit beside it, none of them priced
+  here. The high bits-per-parameter is the tied `token_embd` at Q6_K: 1.89B of the 8.84B are Q6_K and 6.91B are Q4_K.
+- **Geometry, off the file's own header by a ranged request for 40 MB.** `general.architecture` **`zaya1`**, `block_count` 40,
+  `head_count` 8, `head_count_kv` 2, `key_length` and `value_length` 128, `expert_count` 16 at `expert_used_count` 1,
+  `embedding_length` 2048, `ssm.conv_kernel` 2, `router_hidden_size` 256, `context_length` 131072. All 40 blocks carry `attn_k`
+  and `attn_v`, so all 40 cache: 1,024 bytes a token each, **40,960 across the model**, which is the card's own 40 KiB a token,
+  1.34 GB at 32k and 5.37 GB at the 128k ceiling. The cache never passes the weights, because that would take about 137,000
+  tokens and the window stops at 131,072.
+- **The loader was read as well as the table.** `zaya1` is in master's `src/llama-arch.cpp` and `src/models/zaya1.cpp` loads it
+  (both read today), and the loader's required tensors are this file's to the name: 29 per-layer tensors including
+  `cca_conv_grp`, `cca_temp`, `ssm_conv1d` and the five router tensors, with `ffn_router_eda` not required on layer 0 and
+  shipped on 39 of the 40 blocks, and `output.weight` optional with `token_embd` duplicated in its place, which is how this
+  file is built. That is the Kolibri 1 check run from the other side: a name in the table is not the same as a build that opens
+  the file, and here both hold.
+- **Nobody rents it** — none of OpenRouter's 470 models today — and Artificial Analysis answered 404 for
+  `/models/zaya1-5-8b-diffusion`, `/models/zaya1-5-8b` and `/models/zaya1-8b`. So the price is Granite 4.2 8B's $0.06 and $0.15
+  at CoreWeave, its one endpoint, re-read today and unchanged, on the same reading that prices Ling 3.0 Tiny, the nearest row
+  here in shape at 7.89B with 1.3B active.
+- **One figure worth knowing for later.** The card states the active weight memory of this file as 0.96 GiB of 5.62, where the
+  site's own formula takes `weights_gb × active/total` and gets 0.82 GB, so the speeds here read about a quarter fast against
+  the publisher's own number. The cause is the quantisation mix, not a second read of the layers: the tied embedding counts in
+  the 1.29B active and is stored at six bits where most of the model is at four. Nothing on the page is invented by it — the
+  formula is printed beside the figure — but a `bytes_read_per_token_gb` would close it, which is the field the Nanbeige4.3
+  line in the backlog already asks for.
+
+### 2026-12-15 · DeepSeek V4.1-Flash is three releases old here and this site prices none of them
+
+**[deepseek-ai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) (2026-12-12, MIT, 2,754
+likes) is the front of the queue**, and the find today is wider than the one model: `DeepSeek-V4.1-Flash` shipped 2026-09-10 and
+`-1017` on 2026-10-17 at 489,715 downloads, and the only DeepSeek this site prices at that scale is **V4-Flash-0731**. Three
+releases of a flagship open model have gone past the watch, which is the Mistral Medium 3.5 lesson again: the queue looks at
+what came out yesterday.
+
+- **What was read today.** The card: an upgrade on both earlier releases, `temperature` 1.0, a 1M context window and a
+  recommended `max_tokens` of 256k, scored against Minimax M4, Kimi K3.1 Pro, GPT 6.2 Sol and Claude Opus 5.5. `config.json`:
+  `model_type` `deepseek_v41`, 40 text layers, `num_key_value_heads` 1 at `head_dim` 512, 384 routed experts with 6 used and one
+  shared, `max_position_embeddings` 1048576, FP8 with FP4 experts, a `vision_config` of 32 layers, `num_nextn_predict_layers` 3,
+  and a dspark block over layers 37 to 39. **`deepseek41` is in llama.cpp master's `src/llama-arch.cpp`** (read today).
+- **Files.** [unsloth/DeepSeek-V4.1-Flash-1214-GGUF](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) (2026-12-14,
+  32,508 downloads) ships eleven ladders. Summing each folder's own blob sizes: UD-IQ1_S **232.98 GB**, UD-IQ1_M 250.40,
+  UD-IQ2_XXS 300.48, UD-Q2_K_XL 334.79, UD-IQ3_XXS 394.74, UD-IQ3_S 423.63, UD-Q3_K_XL 491.21, UD-Q4_K_XL 506.85, UD-Q8_K_XL
+  508.38, Q8_0 514.52, BF16 698.85, plus a `dspark/` file of 8.51 GB and six `engram/` files published with a `.gguf_file`
+  suffix. Four of the eleven come in under the 384 GB the roomiest machine here hands a model, which is the Amazon Ergo
+  precedent at 361.23 GB.
+- **What it wants, and why it is not today's row.** The cache. `compress_ratios` runs 0 on the first two layers, 2 on layers 2
+  to 19 and 1 on 20 to 39; `kv_source_layer_ids` is `[2, 8, 14, 20]`, so most layers read another layer's keys and values rather
+  than holding their own, and `index_source_layer_ids`, `index_n_heads` 32 and `index_topk` 512 are a second, sparser index
+  beside it. That is the geometry the **V4-Flash row's own `kv_layer_groups` still carries a `bytes_per_token_TODO` for**, so
+  pricing V4.1 means finishing the reading that row deferred, off the inference code and the GGUF header together. The
+  parameter counts were not read today either, and the engram and dspark files have to be placed before `weights_gb` can be a
+  figure: a row that says 334.79 GB while a reader also downloads an 8.51 GB speculator would be wrong about the thing this
+  site is for. A run of its own, and the biggest one on the board.
+
+**Nothing else new of size today.** Of the 300 most-liked text-generation repositories, fourteen were created since
+2026-12-10, and every one is built on a model already priced here or on a family already ruled out: three on DeepSeek
+V4.1-Flash-1214; four on Qwen4-35B-A3B, three of them abliterations and the fourth `nvidia/Qwen4-35B-NVFP4` at a precision this
+site does not price; `joshuaswarren/SelfForge-35B`, a LoRA on the same base; `Akahsizrr/voltron-1.3-mini` on LFM3 1.7B;
+`UltimateIntent/DommyMommy-12B` on an abliterated Gemma 4 12B; `rapid-mlx/Adaptive-Harmonic-Inkling-2-Mini` on Inkling 2 Mini;
+`ego-ai/Gemma-4-31B-Persona-Voice-GGUF` on Gemma 4 31B; a Llama 3 roleplay build; and `Aleph-Alpha/Bienenelfe-Mini-GGUF`, the
+family ruled out on the patched-runtime reading. The 60 newest text-generation repositories are adapters, classifiers and
+re-quantisations of rows already here.
 
 ### 2026-12-13 · Apodex 1.1 mini is a row, and its config.json is the base model's in all sixty fields
 
