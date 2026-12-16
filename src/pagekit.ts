@@ -1263,7 +1263,8 @@ const figureFloor = (f: { value: number; base: number; places: number }) => (f.v
  *
  * So the figure is held against the geometry it was summed over. The groups have to account
  * for every layer the row claims, no more and no fewer, and where a source states each
- * group's width they have to multiply out to the total exactly. The note is held to the same
+ * group's width they have to multiply out to the total exactly, a group that fills a fixed
+ * window and then grows by nothing counting its zero. The note is held to the same
  * figure: both rows state what the whole model costs a token in so many words, so that
  * figure is read back, and a figure larger than the total is refused outright, since no
  * group of layers can cost more a token than the whole model does.
@@ -1294,7 +1295,9 @@ export function kvTotalGeometryFault(m: Model): string | null {
       allKnown = false;
       continue;
     }
-    if (typeof g.bytes_per_token !== 'number' || g.bytes_per_token <= 0) return `a cache group holding ${g.bytes_per_token} bytes a token is not a width`;
+    // zero is a width: a group of fixed-window layers fills its window and then grows by nothing
+    if (typeof g.bytes_per_token !== 'number' || !Number.isFinite(g.bytes_per_token) || g.bytes_per_token < 0)
+      return `a cache group holding ${g.bytes_per_token} bytes a token is not a width`;
     summed += g.layers * g.bytes_per_token;
   }
   if (counted !== a.n_layers) {
@@ -1447,6 +1450,11 @@ export function licenceDeferralFault(m: Model): string | null {
  * them, and, on a row whose layers do not cache alike, the one whole-model figure it
  * states. A note writes one or two of those and nothing else, so a figure in prose that
  * is none of them is a figure that has come loose from the arithmetic beside it.
+ *
+ * A row whose layers cache in groups states each group's width too, because the whole-model
+ * figure is the only thing those groups are held against and a reader is owed the working:
+ * DeepSeek V4-Flash caches 320 bytes a token in 21 layers and 8 in another 20, and until
+ * those two widths were data the note could say neither of them.
  */
 function cacheWidths(a: ModelArchitecture): number[] {
   const bytes = a.kv_bytes_per_value ?? KV_BYTES_PER_VALUE;
@@ -1457,6 +1465,7 @@ function cacheWidths(a: ModelArchitecture): number[] {
   }
   const out: number[] = [];
   if (a.kv_bytes_per_token_total != null) out.push(a.kv_bytes_per_token_total);
+  for (const g of a.kv_layer_groups ?? []) if (g.bytes_per_token != null) out.push(g.bytes_per_token);
   if (full != null) {
     out.push(full);
     if (a.bytes_per_token_sliding != null) out.push(a.bytes_per_token_sliding);

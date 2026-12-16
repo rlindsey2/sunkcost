@@ -3428,7 +3428,7 @@
     "generation": "current",
     "params_b": 284.0,
     "active_params_b": 13.0,
-    "quantisation": "UD-Q4_K_M",
+    "quantisation": "UD-Q4_K_XL",
     "weights_gb": 155.1,
     "kv_cache_gb_per_8k": 0.056,
     "architecture": {
@@ -3439,21 +3439,18 @@
       "kv_layer_groups": [
         {
           "layers": 21,
-          "bytes_per_token": null,
-          "bytes_per_token_TODO": "The layers that keep one entry per four tokens. The inference code states the ratio each group compresses by and the 6,880 bytes a token the whole model comes to, not what a layer in this group costs on its own."
+          "bytes_per_token": 320
         },
         {
           "layers": 20,
-          "bytes_per_token": null,
-          "bytes_per_token_TODO": "The layers that keep one entry per 128 tokens; the source states the ratio and not the bytes a token."
+          "bytes_per_token": 8
         },
         {
           "layers": 2,
-          "bytes_per_token": null,
-          "bytes_per_token_TODO": "The two fixed 128-entry window layers, whose cache stops growing and so costs less a token the longer the context; the source states the window and not a per-token figure."
+          "bytes_per_token": 0
         }
       ],
-      "note": "Every layer compresses its cache by a different ratio: 21 layers keep one entry per four tokens, 20 keep one per 128, and two are a fixed 128-entry window. Summed, that is about 6.9 KB a token for the whole model — roughly a thirteenth of what the head counts imply. Read from the repo's own inference code."
+      "note": "Every layer compresses its cache by a different ratio, and the widths are in the model's own inference code. Twenty-one layers pool four tokens into one 512-wide latent and cache index keys beside it, 320 bytes a token each. Twenty pool 128 tokens into one latent and keep no index keys, 8 bytes a token each. Two run a plain sliding window and cache nothing that grows. Summed, that is 6,880 bytes a token for the whole model, roughly a thirteenth of what the head counts imply. Every one of the 43 layers also holds a 128-slot window that stops growing once it is full, 5.64 MB of fixed state in all."
     },
     "vision": null,
     "capabilities": {
@@ -3487,9 +3484,10 @@
       "index_version": "v4.3"
     },
     "sources": [
-      "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731"
+      "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731",
+      "https://huggingface.co/unsloth/DeepSeek-V4-Flash-0731-GGUF"
     ],
-    "TODO": "Capability ratings needed. Parameter count disputed: the card says 284B, the checkpoint totals 304B because it bundles a speculative-decoding module."
+    "TODO": "Capability ratings needed."
   },
   {
     "id": "minimax-m2.7-q4",

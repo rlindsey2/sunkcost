@@ -1612,6 +1612,16 @@ describe('what memory buys once two machines hold the same models', () => {
     expect(rnote('The whole 256k window costs about 2 GB.')).toBeNull();
     expect(rnote('The whole 1M window costs about 7.2 GB.')).toMatch(/ceiling is 256k/);
 
+    // A row whose layers cache in groups may state a group's own width, because the data
+    // holds each one and the three of them multiply out to the whole-model figure. Until
+    // they were data, DeepSeek V4-Flash's note could not say what a layer in any group costs.
+    const ds = data.models.find((m) => m.id === 'deepseek-v4-flash-ud-q4')!;
+    const dnote = (text: string) => noteFigureFault({ ...ds, architecture: { ...ds.architecture!, note: text } });
+    expect(dnote('Twenty-one layers cache 320 bytes a token and twenty cache 8 bytes a token.')).toBeNull();
+    expect(dnote('6,880 bytes a token for the whole model.')).toBeNull();
+    expect(dnote('Twenty-one layers cache 640 bytes a token.')).toMatch(/none of the widths/);
+    expect(dnote('Twenty layers cache 16 bytes a token.')).toMatch(/none of the widths/);
+
     // and every row on the site passes its own rule
     for (const m of data.models) expect([m.id, noteFigureFault(m)]).toEqual([m.id, null]);
 
@@ -1711,6 +1721,28 @@ describe('what memory buys once two machines hold the same models', () => {
     expect(arch({ kv_layer_groups: [{ layers: 2.5, bytes_per_token: 1152 }] })).toMatch(/not a count of layers/);
     expect(arch({ kv_layer_groups: [{ layers: 78, bytes_per_token: null }] })).toMatch(/nothing saying why/);
     expect(arch({ kv_layer_groups: [{ layers: 78, bytes_per_token: -1 }] })).toMatch(/not a width/);
+    // zero is a width: a group of layers that fills a fixed window grows by nothing after it,
+    // which is the shape of DeepSeek V4-Flash's two plain sliding-window layers. It buys no
+    // slack, because the groups still have to come to the total exactly.
+    expect(
+      arch({
+        n_layers: 79,
+        kv_layer_groups: [
+          { layers: 21, bytes_per_token: 1408 },
+          { layers: 57, bytes_per_token: 1152 },
+          { layers: 1, bytes_per_token: 0 },
+        ],
+      }),
+    ).toBeNull();
+    expect(
+      arch({
+        kv_layer_groups: [
+          { layers: 21, bytes_per_token: 1408 },
+          { layers: 56, bytes_per_token: 1152 },
+          { layers: 1, bytes_per_token: 0 },
+        ],
+      }),
+    ).toMatch(/come to/);
     // a note whose own per-token figure is larger than the whole model's is refused outright,
     // since no group of layers can cost more a token than every layer together does
     expect(arch({ note: 'Latent attention. Every block caches 200 KiB a token.' })).toMatch(/more than the/);

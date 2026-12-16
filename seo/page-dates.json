@@ -66,16 +66,16 @@
       "changed": "2026-12-07"
     },
     "/compare/deepseek-v4-flash-ud-q4-vs-inkling-small-ud-q4/": {
-      "hash": "023d54cc73db89dc",
-      "changed": "2026-10-29"
+      "hash": "e6460e05c2c61ffa",
+      "changed": "2026-12-16"
     },
     "/compare/deepseek-v4-flash-ud-q4-vs-minimax-m2-7-q4/": {
-      "hash": "bfcccad1b2838868",
-      "changed": "2026-12-12"
+      "hash": "0d0de4999fa3bc88",
+      "changed": "2026-12-16"
     },
     "/compare/deepseek-v4-flash-ud-q4-vs-qwen3-8-27b-q4/": {
-      "hash": "83d6beddfc68cedf",
-      "changed": "2026-12-06"
+      "hash": "ed6258530d43564f",
+      "changed": "2026-12-16"
     },
     "/compare/devstral-2-123b-q4-vs-deepseek-r1-distill-qwen-32b-q4/": {
       "hash": "ecab476324e03651",
@@ -846,8 +846,8 @@
       "changed": "2026-12-06"
     },
     "/compare/qwen3-8-flash-next-q4-vs-deepseek-v4-flash-ud-q4/": {
-      "hash": "59f9b1246fbe6887",
-      "changed": "2026-10-29"
+      "hash": "efeedcd47435077b",
+      "changed": "2026-12-16"
     },
     "/compare/qwen3-8b-q4-vs-gemma-3-12b-q4/": {
       "hash": "16337abb3186dae3",
@@ -1006,8 +1006,8 @@
       "changed": "2026-12-15"
     },
     "/hardware/framework-desktop-495-192/": {
-      "hash": "bf3d1fcd28efaa5b",
-      "changed": "2026-12-15"
+      "hash": "6753bc844fafb2e6",
+      "changed": "2026-12-16"
     },
     "/hardware/geforce-rtx-3060-12/": {
       "hash": "038cb3413cc7b42d",
@@ -1094,12 +1094,12 @@
       "changed": "2026-12-15"
     },
     "/hardware/mac-studio-m3-ultra-256/": {
-      "hash": "f36f275248e01479",
-      "changed": "2026-12-15"
+      "hash": "5e7de6fd6a8e0fa7",
+      "changed": "2026-12-16"
     },
     "/hardware/mac-studio-m3-ultra-512/": {
-      "hash": "e0f8598c5259fb88",
-      "changed": "2026-12-15"
+      "hash": "74c93230de7fbae7",
+      "changed": "2026-12-16"
     },
     "/hardware/mac-studio-m3-ultra-96/": {
       "hash": "fb3caff8061db459",
@@ -1138,12 +1138,12 @@
       "changed": "2026-12-15"
     },
     "/hardware/mac-studio-m5-ultra-256/": {
-      "hash": "5cfe6161d92b4fff",
-      "changed": "2026-12-15"
+      "hash": "65802956fb7248b8",
+      "changed": "2026-12-16"
     },
     "/hardware/mac-studio-m5-ultra-512/": {
-      "hash": "913cc20c3d20d813",
-      "changed": "2026-12-15"
+      "hash": "a0b9527ca2ab2acd",
+      "changed": "2026-12-16"
     },
     "/hardware/mac-studio-m5-ultra-96/": {
       "hash": "d5d92e7de2da3060",
@@ -1206,8 +1206,8 @@
       "changed": "2026-12-15"
     },
     "/how-much-memory/": {
-      "hash": "a23cb162db00b704",
-      "changed": "2026-12-15"
+      "hash": "4f915687e9014ba2",
+      "changed": "2026-12-16"
     },
     "/how-much-memory/128gb/": {
       "hash": "dacb8a45183907a0",
@@ -1222,16 +1222,16 @@
       "changed": "2026-12-15"
     },
     "/how-much-memory/192gb/": {
-      "hash": "7281671f396b67d2",
-      "changed": "2026-12-15"
+      "hash": "a0a95f9d13d85f36",
+      "changed": "2026-12-16"
     },
     "/how-much-memory/24gb/": {
       "hash": "dd71ceeaa687a04a",
       "changed": "2026-12-15"
     },
     "/how-much-memory/256gb/": {
-      "hash": "cdabd3322e9e31a9",
-      "changed": "2026-12-15"
+      "hash": "067013fc28360c71",
+      "changed": "2026-12-16"
     },
     "/how-much-memory/32gb/": {
       "hash": "bcc77c05ac80379b",
@@ -1246,8 +1246,8 @@
       "changed": "2026-12-15"
     },
     "/how-much-memory/512gb/": {
-      "hash": "8763ec863476b32c",
-      "changed": "2026-12-15"
+      "hash": "98943b34c85f8686",
+      "changed": "2026-12-16"
     },
     "/how-much-memory/64gb/": {
       "hash": "fbed5f8c3f7d2fb5",
@@ -1258,8 +1258,8 @@
       "changed": "2026-12-15"
     },
     "/leaderboard/": {
-      "hash": "5d879b35a825bf09",
-      "changed": "2026-12-15"
+      "hash": "2cad66faf6b3f2a4",
+      "changed": "2026-12-16"
     },
     "/local-llm-vs-api-cost/": {
       "hash": "a1f97fc4f7e0ed23",
@@ -1298,8 +1298,8 @@
       "changed": "2026-12-15"
     },
     "/models/deepseek-v4-flash-ud-q4/": {
-      "hash": "e8065aa9809649c9",
-      "changed": "2026-12-15"
+      "hash": "7604c54076562267",
+      "changed": "2026-12-16"
     },
     "/models/devstral-2-123b-q4/": {
       "hash": "f10a85816576864f",

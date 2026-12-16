@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-15
+Last checked: 2026-12-16
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,47 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-16 · DeepSeek V4.1-Flash-1214 is read in full, and it is out on the formula rather than on a figure
+
+**Every field this row needs is now in hand, firsthand, and one thing stops it.** The site reads what a token costs as
+`weights_gb × (active_params_b / params_b)`, and this file does not read that way: a token reads **10.76 GB** of it, where
+that formula gives 7.21 GB on the download and 4.30 GB on the resident figure. That is 49% to 150% fast on the model page and
+on every machine page that would hold it, which is the ruling Nanbeige4.3-3B is out on at 55% (seo/LOG.md, Ryan's side). The
+cause is not a loop this time: the trunk is Q8_0 at 1.06 bytes a parameter and the experts are two- and three-bit at 0.28, so
+one bits-a-parameter average cannot stand for both. The day `fit.ts` takes a stated bytes-a-token, this is a row with no new
+research.
+
+- **The read.** [deepseek-ai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214)
+  (2026-12-12, MIT, 3,189 likes), `safetensors.total` 763,205,315,794. The GGUF is
+  [unsloth/DeepSeek-V4.1-Flash-1214-GGUF](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) (2026-12-14, 550,650
+  downloads). Its UD-Q2_K_XL header, by a ranged request on the 5.78 MB first shard: `deepseek41`, `general.size_label`
+  **748B-A16B**, 40 blocks, 1M of context, key and value length 512, `sliding_window` 128, 384 experts with 6 used and one
+  shared, `kv_source_layers` [2, 8, 14, 20], `indexer.source_layers` [2, 8, 14, 20, 24, 28, 32, 36] at `key_length` 128 and
+  `top_k` 512, `ple.layers` [1, 14], `engram.vocab_size` 16,000,000.
+- **The file’s own parameter count**, summed off all 1,043 tensor records in the seven shard headers:
+  **748,494,643,824**, which is the size label to three figures. Routed experts 543.58B, the engram table 196.61B, trunk
+  8.30B. Bytes: 334,793,555,357 over the seven files against 334,787,696,416 of tensor records, the difference being the
+  headers, so **3.58 bits a parameter**.
+- **The engram table is `per_layer_token_embd.weight`**, 256 × 768,022,850 at Q5_K, 135.17 GB of the 334.79, and it is the
+  same tensor the Qwen4-35B-A3B row carries as `lazy_weights`: llama.cpp reads its rows from disk. So the memory figure would
+  be **199.62 GB** and the download 334.79 GB. The quant folder holds its own copy of the table and `engram/` publishes it at
+  six precisions to swap with `--ple` (llama.cpp b12233 and newer), the smallest IQ4_NL at 110.60 GB.
+- **The cache is the smallest on this board for the size.** Four layers keep a 512-wide latent (three at one per two tokens,
+  layer 20 at one per token) and eight keep 128-wide index keys, which is 2,112 values or **4,224 bytes a token**: 0.035 GB
+  per 8k, 0.138 GB at 32k, 4.43 GB at the 1M ceiling, over 199.62 GB of resident weights. Every one of the 40 layers also
+  holds a fixed 128-slot window, 5.24 MB in all. Read off `inference/model.py` and confirmed by the header keys above.
+- **No patched runtime.** `deepseek41` is in master’s `src/llama-arch.cpp`, and every tensor type in the file is a mainline
+  one: ggml type 39 is MXFP4, not MXFP8, so the seven FP4 expert tensors are the passthrough the config asks for. The
+  dspark drafter is a separate 7.98 GB file and optional, and the vision tower is `mmproj-F16.gguf` at 0.97 GB.
+- **The same reading indicts a live row.** V4-Flash-0731’s own UD-Q4_K_XL reads **10.81 GB** a token against the 7.10 GB
+  `weights_gb × 13/284` gives it, so the gap is on the site now, not only on a candidate.
+
+**Nothing else new of size today.** Of the 100 most-liked repositories of the last seven days, nine were created since
+2026-12-12 and seven are builds of V4.1-Flash-1214 or Qwen4-35B-A3B: three uncensored or EXL3 conversions of the first,
+`nvidia/Qwen4-35B-A3B-NVFP4` at a precision this site does not price, and three speech or audio models. `LoyalAI/loyal-6gb`
+(2026-12-16) and `naklecha/caramel-2` are the only other names, the second a text-to-speech model. Hugging Face’s search for
+`thinkingmachines/Inkling-2-Mini-Base` (2026-12-09) places it as the pretrained checkpoint behind a row already here.
 
 ### 2026-12-15 · ZAYA1.5 is a row, and the diffusion the name sells is not in the file
 

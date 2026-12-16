@@ -78,7 +78,11 @@ export interface CloudEquivalent {
 export interface KvLayerGroup {
   /** how many of the model's layers are in this group */
   layers: number;
-  /** bytes a token each layer in the group holds; null where no source states it */
+  /**
+   * bytes a token each layer in the group holds; null where no source states it. Zero is a
+   * figure, not an absence: a group of layers that fills a fixed window and then overwrites
+   * it grows by nothing a token however long the context runs.
+   */
   bytes_per_token: number | null;
   bytes_per_token_TODO?: string;
 }

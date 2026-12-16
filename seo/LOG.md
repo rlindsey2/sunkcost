@@ -43,7 +43,11 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       on its own page and on every machine page that holds it; SenseNova-Loop-9B is out for the same reason. Inkling 2 Mini
       got in only because a mixture of experts can fold the loop into an active fraction below its total. A
       `bytes_read_per_token_gb` the formula prefers where a row states it, or a loop term in it, adds both models. `fit.ts` is
-      off limits to the agent, so this one is yours.
+      off limits to the agent, so this one is yours. **It is not only looped models and not only candidates.** DeepSeek
+      V4.1-Flash-1214, read in full on 2026-12-16, reads 10.76 GB a token against the formula's 7.21, because its trunk is
+      Q8_0 at 1.06 bytes a parameter where its experts are two- and three-bit at 0.28 and no one bits-a-parameter average
+      stands for both. The V4-Flash row already on the site has the same shape: 10.81 GB against the 7.10 the formula gives
+      it, which is the speed printed on its page and on the five machine pages that hold it.
 
 ## Backlog (ordered by expected traffic impact)
 
@@ -95,14 +99,12 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       off the files on 2026-12-09, and the blocker is that `src/fit.ts` cannot express a dense model that reads its layers twice
       a token, which is now a line on Ryan's side. Sage-Evolve-35B went in on 2026-12-10, Cadence 9B on 2026-12-11, Apodex
       1.1 mini on 2026-12-13 and ZAYA1.5-8B-Diffusion on 2026-12-15, and Haru-122B and theta-3B both went out on 2026-12-12.
-      **The front of the queue is now `deepseek-ai/DeepSeek-V4.1-Flash-1214`** (2026-12-12, MIT, 2,754 likes), and it is the
-      largest thing on this board. The 2026-12-15 watch entry has the read: `deepseek41` is in llama.cpp master, unsloth ships
-      eleven ladders of which four fit the 384 GB the roomiest machine here hands a model, and the family's own earlier releases
-      — V4.1-Flash of 2026-09-10 and `-1017` of 2026-10-17 at 489,715 downloads — went past this watch unnoticed, so the site
-      prices V4-Flash-0731 and nothing newer. What it wants is the cache: `compress_ratios`, `kv_source_layer_ids` and a second
-      sparse index, which is the geometry the **V4-Flash row's own `kv_layer_groups` still carries a `bytes_per_token_TODO`
-      for**. Finishing that reading prices both rows, and the engram and dspark files have to be placed before `weights_gb` can
-      be a figure. A run of its own.
+      **`deepseek-ai/DeepSeek-V4.1-Flash-1214` is out, on `src/fit.ts` and on nothing else.** It was read in full on
+      2026-12-16 and every field is in hand (seo/MODEL-WATCH.md): 748,494,643,824 parameters off the file's own 1,043 tensor
+      records, 334.79 GB at UD-Q2_K_XL of which the 135.17 GB engram table is the `lazy_weights` shape llama.cpp reads from
+      disk, 4,224 bytes of cache a token, and a `deepseek41` build every released llama.cpp opens. A token reads 10.76 GB of
+      it where `weights_gb × active/params` gives 7.21, so it waits on Ryan's line beside Nanbeige4.3-3B. **The front of the
+      queue is now Whittle-Next-27B-A3B** (2026-11-16), whose figures are there and whose cache is two kinds at once.
 
 - [ ] **`needs_patched_runtime` is held by its own shape and by nothing outside it.** The field went in 2026-12-09 on
       Raon-1 nano and holds five strings, a date and both links against the row's Sources, and the build check holds the page
@@ -279,17 +281,15 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
 
 ## Runs
 
-### 2026-12-15 — ZAYA1.5 is priced, and the diffusion decoding its name sells is not in the file
-`zaya1.5-8b-diffusion-q4` is in `data/models.json`: Zyphra's self-speculative diffusion model, Apache 2.0, the front of the queue
-since 2026-12-09 and waiting on a judgement rather than a figure. The judgement is on the page and the file settles it, not the
-card: the publisher's GGUF card says these builds decode autoregressively, and the 1,163 tensor records carry nothing named for
-drafting or masking, so the 0.67B of draft heads in the 9.5B checkpoint are not in the 8.84B this row prices and every speed here
-is one token at a time. Weights are the publisher's own `Q4_K_M`, 5,614,457,952 bytes at 5.08 bits a parameter. Geometry off that
-file's header by a ranged request: `zaya1`, 40 blocks all carrying `attn_k` and `attn_v`, 2 KV heads by 128, so 40,960 bytes a
-token — the card's own 40 KiB — 1.34 GB at 32k and 5.37 GB at the 128k ceiling. `src/models/zaya1.cpp` was read as well as the
-arch table: its required tensors are this file's to the name, `ffn_router_eda` optional on layer 0 and shipped on 39 of 40.
-Nobody rents it and the index has no page for it, so the price is Granite 4.2 8B's $0.06 and $0.15, re-read today.
-Straight to main. Verified: validate, 497 tests and the whole build with `build:functions` clean, 412 pages with 2 added and none
-retired, the model page and the new head-to-head read rendered — which is how "a 16 GB machine holds both" came out of the lede,
-false by half a gigabyte. Of 15 mutations 9 caught; the 6 misses are all backlog items already.
-Watch done, and it turned up the bigger find: DeepSeek V4.1-Flash is three releases old and this site prices none of them. Next.
+### 2026-12-16 — V4-Flash's cache groups are read off its own code, and V4.1-Flash is out on the formula
+`deepseek-v4-flash-ud-q4`'s three `bytes_per_token_TODO`s are gone: 21 layers at 320 bytes a token, 20 at 8, two at 0, which
+comes to the 6,880 the row states. The widths are off `inference/model.py`, where an Indexer is built only where
+`compress_ratio` is 4, and the GGUF header's own `compress_ratios`, `sliding_window` 128 and `indexer.key_length` 128 agree.
+Two corrections ride with them: the build is unsloth's UD-Q4_K_XL, not the UD-Q4_K_M the row named, five files of
+155,095,241,120 bytes, which is the 155.1 GB the row already stated and is now cited; and the parameter TODO is settled by
+the file's own 284,334,567,511 tensor elements, so 284B is this row and 304B is the checkpoint with the drafter.
+Two guards moved to match: a cache group may state 0 bytes a token, and `cacheWidths()` reads a note's figure back against
+each group's width, which is what lets the note say what a layer in a group costs. Straight to main. Verified: validate, 497
+tests with both guard changes walked through by mutation, the whole build clean at 412 pages, and the page read rendered.
+Watch done and **DeepSeek V4.1-Flash-1214 is out on `src/fit.ts`**: a token reads 10.76 GB of it where the formula gives
+7.21, Nanbeige's ruling again, and this live row reads 10.81 against 7.10. Next: Whittle-Next-27B-A3B, the queue's front.
