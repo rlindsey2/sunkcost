@@ -5906,5 +5906,78 @@
       "https://openrouter.ai/ibm-granite/granite-4.2-8b"
     ],
     "TODO": "Capability ratings needed. Parameters are the 8,840,069,624 the priced file's 1,163 tensor records count, which is the 8.8B total and 1.29B active the card states; the 0.67B of diffusion draft heads the card counts in the 9.5B checkpoint are not among those records, and nor is any tensor named for drafting, masking or the rank-256 Markov head. Weights are Zyphra/ZAYA1.5-8B-Diffusion-GGUF's Zaya1.5-8B-Diffusion-Q4_K_M.gguf, 5,614,457,952 bytes with general.file_type 15, read 2026-12-15, which is 5.08 bits a parameter and matches the 5.07 the card's own table states; the same repository publishes Q5_K_M at 6.48 GB, Q6_K at 7.40 GB, Q8_0 at 9.53 GB and a bf16 conversion at 17.78 GB, none of which this row prices. The cache geometry is that file's own GGUF header, read the same day by a ranged request for 40 MB of it: general.architecture zaya1, block_count 40, attention.head_count 8, attention.head_count_kv 2, attention.key_length and value_length 128, expert_count 16, expert_used_count 1, embedding_length 2048, ssm.conv_kernel 2, router_hidden_size 256, context_length 131072. All 40 blocks carry attn_k and attn_v, so all 40 cache, which is the card's own 40 KiB a token, 1.25 GiB at 32k and 5.0 GiB at the 131,072 ceiling. llama.cpp master carries zaya1 in src/llama-arch.cpp and loads it with src/models/zaya1.cpp, both read 2026-12-15, and the loader's required tensors are the file's to the name, including the router_eda it does not require on layer 0 and which the file ships on 39 of 40 blocks; so a released build opens it. token_embd is tied, at Q6_K, and the loader duplicates it for the output projection where no output.weight is present, which this file has none of. Text only: the card's limitations say so and the file carries no vision tensors. Nobody rents it, on OpenRouter's 470 models read 2026-12-15, and Artificial Analysis answered 404 for /models/zaya1-5-8b-diffusion, /models/zaya1-5-8b and /models/zaya1-8b the same day."
+  },
+  {
+    "id": "whittle-next-27b-a3b-q4",
+    "display_name": "Whittle-Next 27B-A3B",
+    "family": "Whittle",
+    "generation": "current",
+    "params_b": 27.55,
+    "active_params_b": 3.4,
+    "quantisation": "Q4_K_M",
+    "weights_gb": 16.8,
+    "kv_cache_gb_per_8k": 0.19,
+    "architecture": {
+      "n_layers": 40,
+      "n_kv_heads": 2,
+      "head_dim": 256,
+      "full_attention_layers": 10,
+      "sliding_window_layers": 0,
+      "kv_bytes_per_token_total": 23040,
+      "kv_layer_groups": [
+        {
+          "layers": 10,
+          "bytes_per_token": 2304
+        },
+        {
+          "layers": 30,
+          "bytes_per_token": 0
+        }
+      ],
+      "note": "Forty layers, and only ten of them cache the conversation. The other 30 run linear attention and hold a state of a fixed size between them, about 0.07 GB however long the context runs. Each of the ten caches 2,304 bytes a token: 2,048 bytes of keys and values, at 2 KV heads by a 256-wide head, and 256 bytes more for the index key the layer keeps beside them. That is 23,040 bytes a token across the model, 0.19 GB per 8k and 0.75 GB at 32k, and the whole 256k window costs about 6.04 GB against 16.80 GB of weights, which the cache never passes."
+    },
+    "vision": null,
+    "capabilities": {
+      "summarisation": "unknown",
+      "translation": "unknown",
+      "everyday_coding": "unknown",
+      "complex_reasoning": "unknown",
+      "agentic": "unknown"
+    },
+    "capability_note": "Not yet rated: released after our last ratings pass. The weights are 16.80 GB at the publisher's own Q4_K_M, a 27.55B mixture of experts that reads 3.40B of itself for each token, and only ten of its forty layers cache the conversation, because three linear-attention layers run between each pair of attention layers and keep a state of a fixed size. So 32k of context costs 0.75 GB and the native 256k window costs about 6.04 GB, which is 22.84 GB with the weights: a 24 GB card holds this model at the longest context it takes, and a 32 GB Mac, which hands a model 21 GB, stops short of that. Two things in the file are worth knowing before you buy a machine for it. 2.0B of the parameters are a hashed n-gram memory, 1.13 GB of the download at four-bit, and every figure here counts it: llama.cpp leaves a table like that on disk only when it is larger than 4 GiB, and this one is about a quarter of that. And the ten attention layers carry a sparse-attention indexer that prunes nothing here. The checkpoint sets its budget to 262,144 tokens, the whole window, so there is nothing for it to leave out, and the file this page prices states a compression ratio of zero on every layer, which is how llama.cpp decides to run the layer densely instead; the index keys are cached all the same, 256 bytes a token on each of the ten, for a selection that is never made. The model behind the file is a research preview and says so plainly. One person built it from Qwen3.6-35B-A3B by distilling Qwen3.8-27B into it across four phases of one to ten hours each, and the published maths score, 86.5% on 200 GSM8K questions, is from an earlier checkpoint than the weights priced here; its own long-context reading gate answers all six questions at 4k, five at 8k and four between 26k and 75k, where the parent model answers all six, so the window is longer than the reading. It runs on a stock llama.cpp build with no patches. Nobody rents these weights, so the rented side of every sum on this page is Qwen3.6-35B-A3B, the model it was built from.",
+    "cloud_equivalent": {
+      "name": "Qwen3.6 35B-A3B",
+      "input_price_per_mtok": 0.05,
+      "output_price_per_mtok": 0.7,
+      "source": "OpenRouter, cheapest of eleven active endpoints: Darkbloom",
+      "source_url": "https://openrouter.ai/qwen/qwen3.6-35b-a3b",
+      "is_exact_match": false,
+      "checked": "2026-12-17",
+      "stand_in": true,
+      "stand_in_for": "qwen3.6-35b-a3b-q4",
+      "stand_in_basis": "base_model",
+      "note": "Nobody rents Whittle-Next by the token: no endpoint for it among OpenRouter's 473 models today, and Artificial Analysis has no page for it either, so there is no score to place it by. It is priced as Qwen3.6 35B-A3B, the model these weights are built from and one this site prices as a row of its own: $0.05 in and $0.70 out at Darkbloom, the cheapest of eleven active endpoints and the figure the five other rows here that borrow this price already use. Renting that buys Qwen's own model at 35.95B rather than this distillation of it at 27.55B, so the rented side of every sum here is the better-measured model of the two."
+    },
+    "license": "Apache 2.0",
+    "max_context_tokens": 262144,
+    "max_context_note": "256k native, which config.json and the GGUF header both state",
+    "frontier_equivalent": {
+      "tier": null,
+      "score": null,
+      "score_note": null,
+      "estimated": null,
+      "basis": "Not listed on the Artificial Analysis index.",
+      "url": null,
+      "checked": "2026-12-17",
+      "index_version": "v4.3"
+    },
+    "sources": [
+      "https://huggingface.co/whittleOrg/Whittle-Next-27B-A3B",
+      "https://huggingface.co/whittleOrg/Whittle-Next-27B-A3B/raw/main/config.json",
+      "https://huggingface.co/logic65/Whittle-Next-27B-A3B-GGUF",
+      "https://huggingface.co/whittleOrg/Whittle-Next-27B-A3B-NVFP4-GGUF",
+      "https://openrouter.ai/qwen/qwen3.6-35b-a3b"
+    ],
+    "TODO": "Capability ratings needed. Parameters are the 27,553,461,376 the priced file's 1,022 tensor records count, which the base repository's safetensors index puts at 27,568,288,896 and the card calls 27B with about 3B active; 2,000,158,720 of them are the per_layer_token_embd n-gram table, 25,553,302,656 are the trunk. active_params_b is computed off the same records rather than taken from the A3B label: 8 of 180 routed experts a layer is 1,006,632,960 parameters and the dense trunk outside the experts and the table is 2,395,501,696, which comes to 3,402,134,656. Weights are logic65/Whittle-Next-27B-A3B-GGUF's Whittle-Next-27B-A3B-v4.4-Q4_K_M.gguf, one file of 16,797,445,152 bytes with general.file_type 15, read 2026-12-17, of which 16,786,436,608 is tensors and 11,008,544 the header; 4.88 bits a parameter, and the NVFP4 card's 4.58 BPW for this same file does not come to its own byte count. The same repository publishes Q3_K_M at 13.31 GB, Q5_K_M at 19.65 GB, Q6_K at 22.73 GB and Q8_0 at 29.35 GB, and whittleOrg publishes an NVFP4 build at 17,094,118,432 bytes, none of which this row prices; the NVFP4 is larger than the Q4_K_M priced here and its own card measures it 4.41% worse on perplexity over 24 chunks, with no Metal backend, so it is the file to skip rather than the file to buy, which is why the watch's plan to add NVFP4 as a ninth quantisation label was dropped. per_layer_token_embd.weight is 1,125,089,280 bytes of this file at Q4_K and is not lazy_weights: llama.cpp's --lazy-mode defaults to auto, which reads a per-layer embedding tensor from disk only above 4 GiB (common/arg.cpp on master, read 2026-12-17), so this table is resident and weights_gb is the whole file. The cache geometry is that file's own GGUF header, read the same day by a ranged request for 40 MB: general.architecture qwen4exp, block_count 40, attention.head_count 16, attention.head_count_kv 2, attention.key_length and value_length 256, attention.recurrent_layers true on 30 layers and false on 3, 7, 11 and every fourth to 39, full_attention_interval 4, attention.indexer.head_count 4, attention.indexer.key_length 128, attention.indexer.top_k 262144, attention.compress_ratios 0 on all 40 layers, expert_count 180, expert_used_count 8, expert_feed_forward_length 512, hyper_connection.count 4, ple.layers [1], ple.head_vocab_sizes eight of 976,640, ssm.conv_kernel 4, ssm.state_size 128, ssm.group_count 16, ssm.inner_size 4096, context_length 262144. config.json agrees except on the indexer: it states indexer_compress_ratio 4 where the GGUF states 0, and indexer_budget 262144, which is the whole window, so the indexer selects every cell either way. llama.cpp master registers qwen4exp in src/llama-arch.cpp and builds it in src/models/qwen4exp.cpp, both read 2026-12-17: indexer_kpool is the one non-zero compress ratio and stays 0 here, so build_inp_kpool is never called and build_layer_attn runs every attention layer dense, while llama-model.cpp sets filter_idx on every non-recurrent layer whenever indexer_head_size is above zero, so the indexer cache is allocated regardless. llama-memory-hybrid-idx.cpp sizes it at indexer_head_size times indexer_kpool_row where kpool is non-zero and times one where it is not, K only, which is the 256 bytes a token on each of the ten here against the 512 the Qwen4 35B-A3B row gets. The 30 linear layers hold (ssm.conv_kernel - 1) x (ssm.inner_size + 2 x ssm.group_count x ssm.state_size) of conv state and ssm.state_size x ssm.inner_size of recurrent state, both F32, which is 2,195,456 bytes each and 65,863,680 across the 30, plus 294,912 for the PLE conv history on layer 1: 0.07 GB in all. One figure on this page is modelled rather than read: src/fit.ts works a token's reads as weights_gb x active/params, which gives 2.07 GB here where the file's own tensor table says 2.27 GB, because the trunk is at Q5_0 and Q6_K where the experts are mostly Q4_K and the n-gram table is read a row at a time. That is 9% fast, inside the spread of the 0.3 MoE efficiency factor the estimate already carries, and not the 49% to 150% that rules a candidate out. Text only: config.json is Qwen4ExpForCausalLM on model_type qwen4_exp_text with no vision config, neither GGUF repository publishes an mmproj, and the priced file carries no vision tensors. Nobody rents it, on OpenRouter's 473 models read 2026-12-17, and artificialanalysis.ai/models/whittle-next-27b-a3b answered 404 the same day."
   }
 ]

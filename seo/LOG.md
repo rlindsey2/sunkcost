@@ -58,8 +58,7 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       2026-11-21 with no new research. Apodex 1.1 mini was the same: it went in on 2026-12-13 on figures that had been
       readable since August. Kolibri 1, MiMo-V2.6-Flash and Index-Translate-35B-A3B are entries from those same weeks and
       want the same read, and **Reka Edge 2603 is not among them** — it has been out on licence since 2026-11-09 and the
-      line here went on naming it for a month, so a name in this item is worth checking against its own watch entry first. **Of the recent queue, every candidate is blocked today.** **Whittle-Next-27B-A3B** (2026-11-16) is the one to re-read first: its figures
-      are there and its cache is two kinds at once. **Maxwell-V1-Flash** and **Tencent Hy4-flash** both ship a
+      line here went on naming it for a month, so a name in this item is worth checking against its own watch entry first. **Of the recent queue, every candidate is blocked today.** **Maxwell-V1-Flash** and **Tencent Hy4-flash** both ship a
       four-bit file that needs an unmerged llama.cpp patch, and Hy4-flash's compressed indexer is not a geometry
       this site can state yet. **SenseNova-Loop-9B** runs its middle layers twice, so the bandwidth estimate would
       read about double the speed it reaches, and **Dory 1.0 4B** is gated. **The queue is not the only place a
@@ -103,8 +102,16 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       2026-12-16 and every field is in hand (seo/MODEL-WATCH.md): 748,494,643,824 parameters off the file's own 1,043 tensor
       records, 334.79 GB at UD-Q2_K_XL of which the 135.17 GB engram table is the `lazy_weights` shape llama.cpp reads from
       disk, 4,224 bytes of cache a token, and a `deepseek41` build every released llama.cpp opens. A token reads 10.76 GB of
-      it where `weights_gb × active/params` gives 7.21, so it waits on Ryan's line beside Nanbeige4.3-3B. **The front of the
-      queue is now Whittle-Next-27B-A3B** (2026-11-16), whose figures are there and whose cache is two kinds at once.
+      it where `weights_gb × active/params` gives 7.21, so it waits on Ryan's line beside Nanbeige4.3-3B. **Whittle-Next-27B-A3B went in on 2026-12-17**, at Q4_K_M rather than the
+      NVFP4 the queue named, which is worth remembering: the file a candidate entry picks is not always the file to price.
+      No candidate is at the front today; the four names of 2026-12-17 each wait on something.
+
+- [ ] **One rented price is six rows old and a cheaper endpoint is live.** Qwen3.6 35B-A3B is the hosted model six rows
+      here price against, at $0.05 in and $0.70 out at Darkbloom, five of them checked 2026-10-29. Read again 2026-12-17:
+      eleven endpoints, and PrimeIntellect is cheapest on both at **$0.05 and $0.375**, which halves the output side of
+      every sum on those six pages. Moving it is one edit over `qwen3.6-35b-a3b-q4`, `ornith-1.5-35b-a3b-q4`,
+      `kat-coder-v2.5-q4`, both Flint rows, `clover-35b-a3b-q4` and the row added today, which all have to move together
+      or the site prints two prices for one rented model.
 
 - [ ] **`needs_patched_runtime` is held by its own shape and by nothing outside it.** The field went in 2026-12-09 on
       Raon-1 nano and holds five strings, a date and both links against the row's Sources, and the build check holds the page
@@ -281,15 +288,16 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
 
 ## Runs
 
-### 2026-12-16 — V4-Flash's cache groups are read off its own code, and V4.1-Flash is out on the formula
-`deepseek-v4-flash-ud-q4`'s three `bytes_per_token_TODO`s are gone: 21 layers at 320 bytes a token, 20 at 8, two at 0, which
-comes to the 6,880 the row states. The widths are off `inference/model.py`, where an Indexer is built only where
-`compress_ratio` is 4, and the GGUF header's own `compress_ratios`, `sliding_window` 128 and `indexer.key_length` 128 agree.
-Two corrections ride with them: the build is unsloth's UD-Q4_K_XL, not the UD-Q4_K_M the row named, five files of
-155,095,241,120 bytes, which is the 155.1 GB the row already stated and is now cited; and the parameter TODO is settled by
-the file's own 284,334,567,511 tensor elements, so 284B is this row and 304B is the checkpoint with the drafter.
-Two guards moved to match: a cache group may state 0 bytes a token, and `cacheWidths()` reads a note's figure back against
-each group's width, which is what lets the note say what a layer in a group costs. Straight to main. Verified: validate, 497
-tests with both guard changes walked through by mutation, the whole build clean at 412 pages, and the page read rendered.
-Watch done and **DeepSeek V4.1-Flash-1214 is out on `src/fit.ts`**: a token reads 10.76 GB of it where the formula gives
-7.21, Nanbeige's ruling again, and this live row reads 10.81 against 7.10. Next: Whittle-Next-27B-A3B, the queue's front.
+### 2026-12-17 — Whittle-Next 27B-A3B is a row, and its sparse attention prunes nothing
+`whittle-next-27b-a3b-q4` is in `data/models.json` at **Q4_K_M, not the NVFP4** the watch had queued, so the ninth
+quantisation label is dropped: the NVFP4 build is larger (17.09 GB against 16.80), its own card measures it 4.41% worse
+on perplexity over 24 chunks and tells you not to download it, and it has no Metal backend. Every figure is firsthand off
+the file: 27,553,461,376 parameters and 16,786,436,608 bytes of tensors over 1,022 records, plus an 11,008,544-byte header,
+which comes to the 16,797,445,152 the repository states. Active parameters are computed at 3.40B, not the card's "~3B".
+The page's find is the indexer: `config.json` sets its budget to the whole 262,144-token window, so it leaves nothing out,
+and the GGUF states `compress_ratios` 0 on all 40 layers where the config says 4, which leaves `indexer_kpool` zero and runs
+every attention layer dense, while the cache is allocated anyway, at one row of 128 rather than two, so a layer holds 256
+bytes of index keys where Qwen4 35B-A3B holds 512. Cache 23,040 bytes a token, 6.04 GB at the ceiling. Straight to main.
+Verified: validate, 497 tests, the whole build clean at 414 pages with 2 added, and the page read rendered twice, which is
+how "a 32 GB machine holds it" (false: 21 GB usable) and a `stays in memory` claim the build refused both came out.
+Watch done. Next: NemoChonk 95B-A7B the week a GGUF appears; `loyal-6gb` wants the `needs_patched_runtime` read.

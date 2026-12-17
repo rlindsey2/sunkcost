@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-16
+Last checked: 2026-12-17
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,54 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-17 · Whittle-Next-27B-A3B is a row, and the file to price was not the one this file had queued
+
+**`whittle-next-27b-a3b-q4` is in `data/models.json`, at Q4_K_M rather than the NVFP4 the 2026-11-16 entry planned,
+so the ninth quantisation label is not needed.** The NVFP4 repository's own card settles it: that build is 17.09 GB
+against the Q4_K_M's 16.80, measures **4.41% worse on perplexity** over 24 chunks (10.1785 against 9.7484, z=+2.81,
+p=0.005), says "nobody should download this file expecting better tokens than Q4_K_M", and has **no Metal backend**,
+which on this site's audience matters more than the rest. The publisher's own ladder is
+[logic65/Whittle-Next-27B-A3B-GGUF](https://huggingface.co/logic65/Whittle-Next-27B-A3B-GGUF), Q3_K_M to Q8_0.
+
+- **The read.** [whittleOrg/Whittle-Next-27B-A3B](https://huggingface.co/whittleOrg/Whittle-Next-27B-A3B) (2026-09-03,
+  Apache 2.0, 74 likes), `safetensors.total` 27,568,288,915. Priced file `Whittle-Next-27B-A3B-v4.4-Q4_K_M.gguf`,
+  **16,797,445,152 bytes**, `general.file_type` 15, whose 1,022 tensor records count **27,553,461,376** parameters and
+  16,786,436,608 bytes, the remaining 11,008,544 being the header — so the figure checks itself, and the card's
+  "4.58 BPW" for this file does not come to its own bytes (it is 4.88).
+- **Active parameters are computed, not the label.** 8 of 180 routed experts a layer is 1,006,632,960 and the dense
+  trunk outside the experts and the n-gram table is 2,395,501,696: **3,402,134,656**, where the card says "~3B".
+- **The cache, read off the header and `src/models/qwen4exp.cpp`.** 40 layers, 30 linear-attention and 10 full at
+  2 KV heads by a 256-wide head, plus a 128-wide index key on each of the ten: **23,040 bytes a token**, 0.19 GB per
+  8k, 6.04 GB at the 262,144 ceiling. The 30 linear layers hold 0.07 GB of fixed state between them.
+- **The indexer prunes nothing in this checkpoint, and that is the find.** `config.json` sets `indexer_budget` to
+  262,144, the whole window, so there is nothing to leave out; and the GGUF states `compress_ratios` **0 on all 40
+  layers** where the config says 4, which leaves `indexer_kpool` at zero, so `build_inp_kpool` is never called and
+  every attention layer runs dense. The cache is allocated regardless, because `llama-model.cpp` sets `filter_idx`
+  wherever `indexer_head_size` is above zero — but at **one row of 128 rather than two**, which is why a layer here
+  holds 256 bytes of index keys where the Qwen4 35B-A3B row holds 512.
+- **One figure is modelled, and it was checked before the row went in.** `src/fit.ts` gives 2.07 GB a token where the
+  file's own tensor table says 2.27, because the trunk is Q5_0 and Q6_K where the experts are mostly Q4_K. **9% fast**,
+  inside the spread of the 0.3 MoE efficiency factor, and not the 49-150% that rules a candidate out. The table is
+  1.13 GB and resident: `--lazy-mode auto` reads one from disk only above 4 GiB (`common/arg.cpp`, read today).
+
+**Four new names, none of them a row today.** [mistralai/NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)
+and [NemoChonk-Flash-422B-A24B-Preview](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview) (both
+2026-12-16, 472 and 184 likes) are Mistral's `consolidated.safetensors` format with a `params.json` and no
+`config.json`: 72 layers, `head_dim` 256, 1 KV head, 512 experts routing 10, a DSA indexer at 4 heads of 128 with a
+72-character `sharing` map, `experts_fake_quant` mxfp4, a vision encoder, 1M of context, and the licence is "other"
+with a `LICENSE.md` to read. No GGUF of either exists and no download has been recorded, so there is no four-bit file
+to price; re-read the week one appears, because 95B-A7B at four-bit fits most of this board.
+[LoyalAI/loyal-6gb](https://huggingface.co/LoyalAI/loyal-6gb) (2026-12-16, 375 likes, 90,204 downloads) ships one
+`loyal-6gb.gguf` beside `runtime/llama-cpp-explicit-post.patch` and a base-commit file, which is `needs_patched_runtime`
+on its face and wants that field's reading before it can be a row.
+[perplexity-ai/hydra-1-flash](https://huggingface.co/perplexity-ai/hydra-1-flash) (2026-12-15) is an FP8 build of
+GLM-5.3-Flash, a row already here, on `glm5_next` with no GGUF.
+
+**Nothing else of size.** Of the 100 most-liked repositories of the last seven days, everything created since 2026-12-14
+is a derivative of V4.1-Flash-1214 or Qwen4-35B-A3B, an audio or image model, or `nvidia/Qwen4-35B-A3B-NVFP4` at a
+precision this site does not price. Searched: the queries this file lists, Hugging Face's `likes7d` feed, the four new
+repositories' own files, OpenRouter's 473 models, and Artificial Analysis for Whittle-Next (404).
 
 ### 2026-12-16 · DeepSeek V4.1-Flash-1214 is read in full, and it is out on the formula rather than on a figure
 
