@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-17
+Last checked: 2026-12-18
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,58 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-18 · NemoChonk Nano has GGUFs now, and it is the third name waiting on one line of arithmetic
+
+**The GGUF the 2026-12-17 entry was waiting for arrived, and there are two good ones.**
+[ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF](https://huggingface.co/ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF)
+went up 2026-12-18 and publishes **MXFP4 at 59,897,383,776 bytes**, IQ2_M at 37,037,981,248 and a BF16 projector of
+3,375,478,720; [unsloth](https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF) publishes **UD-Q4_K_XL in
+two shards at 53,382,844,864 bytes**, a UD-Q8_K_XL, two projectors and the MTP block as a file of its own. Both are
+day-two builds of [mistralai/NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)
+(2026-12-16, 1,374 likes), whose own `consolidated-*.safetensors` come to 63,290,582,542 bytes.
+
+**The runtime question is settled and it is not the blocker.** `general.architecture` is `nemochonk`,
+`src/llama-arch.cpp` on master registers it at line 169 and `src/models/nemochonk.cpp` exists, both read today, and
+`llm_arch_is_hybrid()` lists it beside Qwen3-Next and Kimi Linear. The one thing it does not do is save state
+(`llama_arch_supports_save()` returns false), which costs a reader nothing. Licence is
+`mistral-5-ecosystem-open-weight-license`, a `LICENSE.md` of 3,010 bytes in the base repository, so it is the
+licence-citing shape the LOG backlog wants, not a plain MIT.
+
+**Every field is in hand, read off the MXFP4 file's own header by a ranged request for 40 MB.** 1,075 tensor records
+count **98,492,739,727 parameters** in **59,878,130,236 bytes**, plus a 19,253,540-byte header, which comes to the
+59,897,383,776 the repository states: 4.86 bits a parameter. `block_count` 41, `embedding_length` 3072,
+`attention.head_count` 16, and `attention.head_count_kv` is a 41-long array that is **1 on nine layers and 0 on the
+other 32**, so nine layers cache the conversation and 32 run linear attention (`ssm.conv_kernel` 4, `ssm.state_size`
+128, `ssm.group_count` 24, `ssm.inner_size` 1536). `attention.key_length` and `value_length` are both 256, and the same
+nine layers carry a DSA indexer at `head_count` 4, `key_length` 128 and `top_k` **2048**, which unlike Whittle-Next's
+is a real budget below the window. `expert_count` 512 routing 10 with 1 shared, `moe_latent_size` 768,
+`hyper_connection.count` 3, `nextn_predict_layers` 1, `context_length` 1,048,576, vocab 262,144. Active parameters off
+the same records are **6.08B**, not the card's A7B: the label's extra 0.8B is `token_embd.weight`, of which a token
+reads one row.
+
+**It is out on `src/fit.ts`, the ruling Nanbeige4.3-3B and DeepSeek V4.1-Flash-1214 already wait on, and no build of it
+escapes.** A token of the MXFP4 file reads **9.57 GB** where `weights_gb × (active_params_b / params_b)` gives 3.70, so
+every speed on its page and on every machine page holding it would read **159% fast**. The reason is the shape of the
+file: the routed experts are MXFP4 at 4.25 bits a parameter and the whole trunk around them — 41 layers of attention,
+the shared experts, the SSM blocks and the output head — is BF16 at 16.2, and no one bits-a-parameter average stands
+for both. **It is not the file, it is the model.** Nobody quantises this trunk hard: unsloth's UD-Q4_K_XL keeps the
+experts at MXFP4 and lifts the trunk only to 8.8 bits, so it reads 5.53 GB against the formula's 3.34, **66% fast**;
+ggml-org's IQ2_M takes the experts to 2.70 bits and leaves the trunk at 8.8, so it reads 5.28 against 2.29, **131%
+fast**. There is no published build where the formula lands, so this row waits on Ryan's line with the other two, and
+every figure above is ready for the week it moves.
+
+**Two other new names, neither a row.** [GeneralReasoning/Relic-Y2K-20B-Chat](https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat)
+(2026-12-17, 116 likes) is a point-in-time model trained to answer as of 2000, on `Y2kSwaForCausalLM` with
+`custom_code` and an sglang and a vLLM plugin in the repository; its only GGUF today is a nought-download third-party
+build and master has no `y2k` architecture, so it waits the way Ling 3.2-flash does.
+`jesdga/Mistral-5-Nano-Basalt` (2026-12-17, 113 likes) is NemoChonk Nano repacked into a `.basalt` file, not a
+quantisation this site prices.
+
+**Nothing else of size.** Of the 100 most-liked repositories of the last seven days, everything created since
+2026-12-17 is one of those three. Searched: the queries this file lists, Hugging Face's newest `text-generation` feed
+and its `likes7d` feed, the four NemoChonk GGUF repositories' own files and headers, llama.cpp master, and
+OpenRouter's 475 models, which carry no NemoChonk endpoint of either size.
 
 ### 2026-12-17 · Whittle-Next-27B-A3B is a row, and the file to price was not the one this file had queued
 

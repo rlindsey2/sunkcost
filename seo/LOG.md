@@ -104,14 +104,15 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       disk, 4,224 bytes of cache a token, and a `deepseek41` build every released llama.cpp opens. A token reads 10.76 GB of
       it where `weights_gb × active/params` gives 7.21, so it waits on Ryan's line beside Nanbeige4.3-3B. **Whittle-Next-27B-A3B went in on 2026-12-17**, at Q4_K_M rather than the
       NVFP4 the queue named, which is worth remembering: the file a candidate entry picks is not always the file to price.
-      No candidate is at the front today; the four names of 2026-12-17 each wait on something.
+      **NemoChonk Nano 95B-A7B is out on `src/fit.ts`, read in full on 2026-12-18** (seo/MODEL-WATCH.md): the GGUFs arrived, `nemochonk` is on master, every field is in hand off the MXFP4 file's 1,075 records, and a token reads 9.57 GB of it where the formula gives 3.70, because the routed experts are MXFP4 at 4.25 bits a parameter and the trunk around them is BF16 at 16.2. No published build escapes it: unsloth's UD-Q4_K_XL reads 66% fast and ggml-org's IQ2_M 131%. It joins Nanbeige4.3-3B and DeepSeek V4.1-Flash-1214 on Ryan's line. No candidate is at the front today.
 
-- [ ] **One rented price is six rows old and a cheaper endpoint is live.** Qwen3.6 35B-A3B is the hosted model six rows
-      here price against, at $0.05 in and $0.70 out at Darkbloom, five of them checked 2026-10-29. Read again 2026-12-17:
-      eleven endpoints, and PrimeIntellect is cheapest on both at **$0.05 and $0.375**, which halves the output side of
-      every sum on those six pages. Moving it is one edit over `qwen3.6-35b-a3b-q4`, `ornith-1.5-35b-a3b-q4`,
-      `kat-coder-v2.5-q4`, both Flint rows, `clover-35b-a3b-q4` and the row added today, which all have to move together
-      or the site prints two prices for one rented model.
+- [ ] **Half the table's rented prices were read on one day fifty days ago.** 48 of the 98 rows carry
+      `cloud_equivalent.checked` 2026-10-29 and a `source` that says only "OpenRouter, cheapest active endpoint",
+      with no endpoint named, so re-checking one means working out which endpoint it meant. Today's read of the
+      Qwen3.6 35B-A3B listing is what that costs: the endpoint those seven rows named yesterday is no longer the
+      cheapest, and the output price they printed was 56% above the one to pay. A sweep is 48 reads of OpenRouter's
+      per-model endpoint list, a few rows a run, and each one should name the endpoint and its precision the way the
+      seven moved today now do.
 
 - [ ] **`needs_patched_runtime` is held by its own shape and by nothing outside it.** The field went in 2026-12-09 on
       Raon-1 nano and holds five strings, a date and both links against the row's Sources, and the build check holds the page
@@ -288,16 +289,14 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
 
 ## Runs
 
-### 2026-12-17 — Whittle-Next 27B-A3B is a row, and its sparse attention prunes nothing
-`whittle-next-27b-a3b-q4` is in `data/models.json` at **Q4_K_M, not the NVFP4** the watch had queued, so the ninth
-quantisation label is dropped: the NVFP4 build is larger (17.09 GB against 16.80), its own card measures it 4.41% worse
-on perplexity over 24 chunks and tells you not to download it, and it has no Metal backend. Every figure is firsthand off
-the file: 27,553,461,376 parameters and 16,786,436,608 bytes of tensors over 1,022 records, plus an 11,008,544-byte header,
-which comes to the 16,797,445,152 the repository states. Active parameters are computed at 3.40B, not the card's "~3B".
-The page's find is the indexer: `config.json` sets its budget to the whole 262,144-token window, so it leaves nothing out,
-and the GGUF states `compress_ratios` 0 on all 40 layers where the config says 4, which leaves `indexer_kpool` zero and runs
-every attention layer dense, while the cache is allocated anyway, at one row of 128 rather than two, so a layer holds 256
-bytes of index keys where Qwen4 35B-A3B holds 512. Cache 23,040 bytes a token, 6.04 GB at the ceiling. Straight to main.
-Verified: validate, 497 tests, the whole build clean at 414 pages with 2 added, and the page read rendered twice, which is
-how "a 32 GB machine holds it" (false: 21 GB usable) and a `stays in memory` claim the build refused both came out.
-Watch done. Next: NemoChonk 95B-A7B the week a GGUF appears; `loyal-6gb` wants the `needs_patched_runtime` read.
+### 2026-12-18 — One rented price moved and took seven rows with it
+Qwen3.6 35B-A3B is the hosted model seven rows here price against, and the endpoint they named was beaten overnight.
+Read today off OpenRouter's own endpoint list: twelve active endpoints, **PrimeIntellect at $0.06 in and $0.45 out at
+fp8**, against the $0.05 and $0.70 at Darkbloom's fp4 the rows carried since 2026-10-29. Neither is cheaper on both
+sides, so the pick is arithmetic, and the note on the exact-match row states it: the extra cent on input is worth less
+than the 25 cents off output until a workload sends 25 input tokens for every one generated, where the heaviest mix
+this site offers is 20 to 1 and the default 15 to 1. All seven moved together, as `validate-data.ts` requires, with
+three stale notes, including Flint 1.1's, which said OpenRouter carried one Flint endpoint at version 1.0 where today
+it carries two and one of them is 1.1. Straight to main. Verified: validate, 497 tests, the whole build clean at 414
+pages, and two of the seven pages read rendered. Watch done, and NemoChonk Nano is read in full and out on
+`src/fit.ts`, the third name on that line. Next: start the 48-row price sweep the backlog now carries, a few a run.

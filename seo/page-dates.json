@@ -34,8 +34,8 @@
       "changed": "2026-12-13"
     },
     "/compare/apodex-1-1-mini-q4-vs-ornith-1-5-35b-a3b-q4/": {
-      "hash": "53ffead22ae7562a",
-      "changed": "2026-12-13"
+      "hash": "65c32f34e354c99d",
+      "changed": "2026-12-18"
     },
     "/compare/beam-1-0-501b-a23b-ud-q4-vs-inkling-small-ud-q4/": {
       "hash": "eeccd6a9ee5b138d",
@@ -46,8 +46,8 @@
       "changed": "2026-12-15"
     },
     "/compare/clover-35b-a3b-q4-vs-flint-v1-1-40b-a2-5b-q4/": {
-      "hash": "b092721585a199f2",
-      "changed": "2026-12-02"
+      "hash": "eb2b1497b264db0a",
+      "changed": "2026-12-18"
     },
     "/compare/deepseek-r1-distill-llama-70b-q4-vs-llama-3-3-70b-q4/": {
       "hash": "1b29c6f349a4e2b7",
@@ -162,12 +162,12 @@
       "changed": "2026-12-17"
     },
     "/compare/gemma-4-26b-a4b-q4-vs-whittle-next-27b-a3b-q4/": {
-      "hash": "43f5e7d926b9c167",
-      "changed": "2026-12-17"
+      "hash": "be2e10d9f08e8ab8",
+      "changed": "2026-12-18"
     },
     "/compare/gemma-4-31b-q4-vs-clover-35b-a3b-q4/": {
-      "hash": "fb1b75cf0fa454c4",
-      "changed": "2026-12-02"
+      "hash": "fa52dcb80ddacf2e",
+      "changed": "2026-12-18"
     },
     "/compare/gemma-4-31b-q4-vs-exaone-4-5-33b-q4/": {
       "hash": "106a585dcd17942f",
@@ -222,8 +222,8 @@
       "changed": "2026-12-07"
     },
     "/compare/granite-4-2-30b-q4-vs-flint-40b-a2-5b-ud-q4/": {
-      "hash": "9e4448e949f5285b",
-      "changed": "2026-11-16"
+      "hash": "cde47dea0c8d27f2",
+      "changed": "2026-12-18"
     },
     "/compare/granite-4-2-30b-q4-vs-glm-4-7-flash-q4/": {
       "hash": "d90e04beaf58eca1",
@@ -258,8 +258,8 @@
       "changed": "2026-11-18"
     },
     "/compare/kat-coder-v2-5-q4-vs-qwen4-35b-a3b-q4/": {
-      "hash": "4b3198831249169b",
-      "changed": "2026-12-05"
+      "hash": "e205f758927ad7bd",
+      "changed": "2026-12-18"
     },
     "/compare/lfm2-5-2-6b-q4-vs-devstral-small-2-24b-q4/": {
       "hash": "09fa4e1791ea94ae",
@@ -642,8 +642,8 @@
       "changed": "2026-12-17"
     },
     "/compare/nemotron-3-5-bolt-74b-a9b-iq2-vs-qwen3-6-35b-a3b-q4/": {
-      "hash": "2c956db85ec6f46b",
-      "changed": "2026-12-10"
+      "hash": "fef1c8d1286e525e",
+      "changed": "2026-12-18"
     },
     "/compare/nemotron-3-5-bolt-74b-a9b-iq2-vs-qwen4-35b-a3b-q4/": {
       "hash": "cab9743ba1c84107",
@@ -654,8 +654,8 @@
       "changed": "2026-12-10"
     },
     "/compare/nemotron-3-5-lightning-30b-q4-vs-flint-40b-a2-5b-ud-q4/": {
-      "hash": "404185abea79e908",
-      "changed": "2026-11-16"
+      "hash": "5c697c145117472f",
+      "changed": "2026-12-18"
     },
     "/compare/nemotron-3-5-lightning-30b-q4-vs-qwen3-235b-a22b-2507-q4/": {
       "hash": "61276c62371610eb",
@@ -826,16 +826,16 @@
       "changed": "2026-12-10"
     },
     "/compare/qwen3-6-35b-a3b-q4-vs-exaone-4-5-33b-q4/": {
-      "hash": "2145c36a757cb6a7",
-      "changed": "2026-12-05"
+      "hash": "e139ee45c162578b",
+      "changed": "2026-12-18"
     },
     "/compare/qwen3-6-35b-a3b-q4-vs-muse-glimmer-30b-q4/": {
-      "hash": "978f641b85e531a4",
-      "changed": "2026-12-05"
+      "hash": "f1d27296bbc7151f",
+      "changed": "2026-12-18"
     },
     "/compare/qwen3-6-35b-a3b-q4-vs-qwen4-35b-a3b-q4/": {
-      "hash": "d8e5983fe2c05058",
-      "changed": "2026-12-10"
+      "hash": "d8683182b663ef09",
+      "changed": "2026-12-18"
     },
     "/compare/qwen3-8-27b-q4-vs-beam-1-0-501b-a23b-ud-q4/": {
       "hash": "4110aa9892756939",
@@ -1266,8 +1266,8 @@
       "changed": "2026-12-17"
     },
     "/local-llm-vs-api-cost/": {
-      "hash": "689d138e8c971645",
-      "changed": "2026-12-17"
+      "hash": "499ce5c5443e7694",
+      "changed": "2026-12-18"
     },
     "/models/apodex-1.1-mini-q4/": {
       "hash": "0643871c7f2fb207",
@@ -1290,8 +1290,8 @@
       "changed": "2026-12-15"
     },
     "/models/clover-35b-a3b-q4/": {
-      "hash": "6b5dbe8db66cf21b",
-      "changed": "2026-12-17"
+      "hash": "6f129d89ad15abeb",
+      "changed": "2026-12-18"
     },
     "/models/deepseek-r1-distill-llama-70b-q4/": {
       "hash": "6caf751577609063",
@@ -1322,12 +1322,12 @@
       "changed": "2026-12-17"
     },
     "/models/flint-40b-a2.5b-ud-q4/": {
-      "hash": "6511be6f4679f4ee",
-      "changed": "2026-12-17"
+      "hash": "fdc435d24a430394",
+      "changed": "2026-12-18"
     },
     "/models/flint-v1.1-40b-a2.5b-q4/": {
-      "hash": "90b500f4c8332011",
-      "changed": "2026-12-17"
+      "hash": "136821ea1417cc4c",
+      "changed": "2026-12-18"
     },
     "/models/gemma-3-12b-q4/": {
       "hash": "013f61d0bc86a250",
@@ -1406,8 +1406,8 @@
       "changed": "2026-12-17"
     },
     "/models/kat-coder-v2.5-q4/": {
-      "hash": "c77f6a4a257c14f3",
-      "changed": "2026-12-17"
+      "hash": "aa0394a864730fe6",
+      "changed": "2026-12-18"
     },
     "/models/laguna-xs-2.1-q4/": {
       "hash": "fd3a4ec0e02409c7",
@@ -1538,8 +1538,8 @@
       "changed": "2026-12-17"
     },
     "/models/ornith-1.5-35b-a3b-q4/": {
-      "hash": "e16fe58657f5c5eb",
-      "changed": "2026-12-17"
+      "hash": "d22d4472fbd410b3",
+      "changed": "2026-12-18"
     },
     "/models/ornith-1.5-9b-q4/": {
       "hash": "64f3c9862461b814",
@@ -1594,8 +1594,8 @@
       "changed": "2026-12-17"
     },
     "/models/qwen3.6-35b-a3b-q4/": {
-      "hash": "075e539b2ffff789",
-      "changed": "2026-12-17"
+      "hash": "2a49e3ddfe277124",
+      "changed": "2026-12-18"
     },
     "/models/qwen3.8-27b-q4/": {
       "hash": "e84cca94de40472f",
@@ -1654,8 +1654,8 @@
       "changed": "2026-12-01"
     },
     "/models/whittle-next-27b-a3b-q4/": {
-      "hash": "0ce585624bf6d63b",
-      "changed": "2026-12-17"
+      "hash": "91ddbb946011d56b",
+      "changed": "2026-12-18"
     },
     "/models/zaya1.5-8b-diffusion-q4/": {
       "hash": "0578801510acd70c",
