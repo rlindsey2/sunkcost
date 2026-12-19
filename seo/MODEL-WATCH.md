@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-18
+Last checked: 2026-12-19
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,60 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-19 · Muse Glimmer 1.5 30B is a row, and the file to price is Meta's own quantisation-aware build
+
+**`muse-glimmer-1.5-30b-qat-q4` is in `data/models.json`.** [meta-models/Muse-Glimmer-1.5-30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
+went up 2026-12-10 (705 likes), Apache 2.0, and the GGUFs arrived 2026-12-18: the publisher's own
+[INT4 build](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF) at 160,103 downloads, then unsloth,
+ggml-org, bartowski and lmstudio-community within three hours of each other. The site already prices Muse Glimmer
+30B, so this is the second row in the family and the first head-to-head between a release and its successor that
+turns on the window rather than the weights.
+
+**The file priced is `Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf`, 15,686,273,440 bytes, and not the Q4_K_M the other
+quantisers published.** Meta's card says it plainly: "INT4 quantization-aware-trained weights stored losslessly as
+Q4_K". Read by a ranged request for the first 40 MB, the file's 731 tensor records count 27,854,794,240 parameters
+in 15,673,149,440 bytes, every one of them Q4_K bar the F32 norms, which is **4.50 bits a parameter**. Bartowski's
+post-hoc `Q4_K_M` of the same model is 17,306,348,160 bytes over the same 731 tensor names at 4.97 bits, ggml-org's
+is 19,246,235,712, and unsloth's `UD-Q4_K_XL` at 15,686,273,120 is Meta's own file re-headered. So the publisher's
+build is both the smaller download and the one whose training knew it would be quantised, which is why it is the row.
+
+**The architecture is Muse Glimmer 30B's, unchanged, and the window is eight times longer.** Bartowski's two
+`Q4_K_M` files, 1.0 and 1.5, are identical tensor for tensor and byte for byte — 731 records, 27,854,794,240
+parameters, 17,293,209,856 bytes of tensors — and their headers differ in one key: `context_length` 1,048,576
+against 131,072. 52 blocks, `attention.head_count_kv` 2, `key_length` and `value_length` 128,
+`attention.sliding_window` 2048 on 39 layers with 13 full-attention layers at every fourth. So a cached token is
+1,024 bytes a layer, 13,312 bytes across the model, 0.52 GB at 32k and 14.04 GB at the full 1M window, against
+15.69 GB of weights the cache never reaches: the crossover is about 1,172,000 tokens, past the ceiling.
+
+**Runtime and vision both clear on a stock build.** `src/llama-arch.cpp` on master registers `muse-glimmer` and
+`src/models/muse-glimmer.cpp` builds it, and `tools/mtmd/mtmd-impl.h` maps `muse-glimmer-1.5`, the projector type
+Meta's own `mmproj` declares where bartowski's and ggml-org's still declare `muse-glimmer`; all three read today.
+The projector is 1,664,293,760 bytes over 810 records, a 50-block 896-pixel tower, against the 3.85 GB f16 of the
+same tower that the 1.0 row prices. A `dflash` drafter of 1,883,980,192 bytes ships beside it for speculative
+decoding and master registers that architecture too; no figure on the page assumes it is loaded.
+
+**Rented, it is an exact match and it costs what 1.0 costs.** OpenRouter's `meta/muse-glimmer-1.5` carries two
+active endpoints, DeepInfra at fp4 and Inworld at no stated precision, both at **$0.30 in and $1.20 out** with the
+full 1M window, which is the same price the Muse Glimmer 30B row has carried since 2026-10-29. Artificial Analysis
+scores it **31 on Intelligence Index v5.1** at xhigh effort, so it goes in unscored the way every row placed on a
+later index does. **The index has moved again:** v5.1 is what artificialanalysis.ai names today, where
+`frontier_basis.superseded_by` says v5.0.1 and three rows here say v5.0.2. That is one more reason the 54-row
+re-read in the LOG backlog has to start with the leaderboard's own current version.
+
+**Also new, and none of them a row today.** `nvidia/Nemotron-Labs-Cascade-3-30B-A3B` (2026-12-18, 217 likes) is
+`nemotron_h` with 128 experts over 52 layers at a 1M window, which master carries as `nemotron_h_moe`, but its
+licence is "other" and the only GGUF is a 171-download third-party build, so it waits on bartowski, unsloth or
+ggml-org. `HuggingFaceSwarms/SmolSwarm-9B` (2026-12-15) is the best-placed name left: `qwen3_5` with a vision
+config, 32 layers at 4 KV heads by 256, a 256k window, and real GGUFs from the publisher and from bartowski — that
+is the next candidate to read in full. `perplexity-ai/hydra-1-flash` (2026-12-15) is `glm5-next`, which master
+carries, with 288 experts and a vision config, and a 39,402-download GGUF from Xylolabs but nothing from the three
+quantisers this site prefers. `PrimeIntellect/INTELLECT-4` (2026-12-18) is `deepseek_v4` with 256 experts and has
+no GGUF at all. `LoyalAI/loyal-6gb` publishes no `config.json`.
+
+**Searched:** the queries this file lists, Hugging Face's newest `text-generation` feed and its most-liked feed over
+seven days, the eleven Muse Glimmer 1.5 GGUF repositories and four of their headers, llama.cpp master's
+architecture and projector tables, OpenRouter's 479 models, and artificialanalysis.ai.
 
 ### 2026-12-18 · NemoChonk Nano has GGUFs now, and it is the third name waiting on one line of arithmetic
 

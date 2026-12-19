@@ -104,7 +104,7 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       disk, 4,224 bytes of cache a token, and a `deepseek41` build every released llama.cpp opens. A token reads 10.76 GB of
       it where `weights_gb × active/params` gives 7.21, so it waits on Ryan's line beside Nanbeige4.3-3B. **Whittle-Next-27B-A3B went in on 2026-12-17**, at Q4_K_M rather than the
       NVFP4 the queue named, which is worth remembering: the file a candidate entry picks is not always the file to price.
-      **NemoChonk Nano 95B-A7B is out on `src/fit.ts`, read in full on 2026-12-18** (seo/MODEL-WATCH.md): the GGUFs arrived, `nemochonk` is on master, every field is in hand off the MXFP4 file's 1,075 records, and a token reads 9.57 GB of it where the formula gives 3.70, because the routed experts are MXFP4 at 4.25 bits a parameter and the trunk around them is BF16 at 16.2. No published build escapes it: unsloth's UD-Q4_K_XL reads 66% fast and ggml-org's IQ2_M 131%. It joins Nanbeige4.3-3B and DeepSeek V4.1-Flash-1214 on Ryan's line. No candidate is at the front today.
+      **NemoChonk Nano 95B-A7B is out on `src/fit.ts`, read in full on 2026-12-18** (seo/MODEL-WATCH.md): the GGUFs arrived, `nemochonk` is on master, every field is in hand off the MXFP4 file's 1,075 records, and a token reads 9.57 GB of it where the formula gives 3.70, because the routed experts are MXFP4 at 4.25 bits a parameter and the trunk around them is BF16 at 16.2. No published build escapes it: unsloth's UD-Q4_K_XL reads 66% fast and ggml-org's IQ2_M 131%. It joins Nanbeige4.3-3B and DeepSeek V4.1-Flash-1214 on Ryan's line. **Muse Glimmer 1.5 30B went in on 2026-12-19**, priced at Meta's own quantisation-aware INT4 rather than any quantiser's Q4_K_M, which is the 2026-12-17 lesson a second time: the file a candidate entry would pick is not always the file to price. **`HuggingFaceSwarms/SmolSwarm-9B` is the front of the queue now** (2026-12-15): `qwen3_5` with a vision config, which master carries and this site already prices four rows of, 32 layers at 4 KV heads by 256 and a 256k window, with GGUFs from the publisher and from bartowski. Behind it, `perplexity-ai/hydra-1-flash` is `glm5-next` with 288 experts and a vision config, carried by master but quantised only by Xylolabs, and `nvidia/Nemotron-Labs-Cascade-3-30B-A3B` (2026-12-18) is `nemotron_h` with 128 experts, licence "other", and one 171-download third-party GGUF, so both wait on bartowski, unsloth or ggml-org. `PrimeIntellect/INTELLECT-4` (2026-12-18) is `deepseek_v4` with no GGUF at all.
 
 - [ ] **Half the table's rented prices were read on one day fifty days ago.** 48 of the 98 rows carry
       `cloud_equivalent.checked` 2026-10-29 and a `source` that says only "OpenRouter, cheapest active endpoint",
@@ -141,9 +141,18 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       unsloth's `UD-Q4_K_XL` where Flint 1.1 is ggml-org's `Q4_K_M`. The condition's own reason is the same model at two
       precisions, which these are not — they are two post-trainings of one base, each priced off the quantiser that
       published it, and "Flint or Flint 1.1" is the question a reader with 32 GB types. The rule is in `src/versus-card.ts`,
-      so a push, and it wants reading against every other same-family pair before it moves.
+      so a push, and it wants reading against every other same-family pair before it moves. **A second pair joined it on
+      2026-12-19 and it is the stronger case**: Muse Glimmer 1.5 30B is Muse Glimmer 30B's architecture to the byte with
+      eight times the window, and the two get no head-to-head because one is Meta's `QAT Q4_K` and the other bartowski's
+      `Q4_K_M`. A release and its successor is exactly the comparison a reader comes for, and the label is the only thing
+      in the way.
 
-- [ ] **Bonsai 2 should be `legacy` and the flag alone will not do it.** Ternary Bonsai 2.5 27B supersedes it, and
+- [ ] **Bonsai 2 should be `legacy` and the flag alone will not do it.** **Muse Glimmer 30B wants the same thing from
+      2026-12-19**: artificialanalysis.ai calls it deprecated in so many words and points a reader at Muse Glimmer 1.5,
+      which is now a row here, and the 1.5 row the index has placed only on a later version is unscored, so
+      `betterInLessMemory()` has the same nothing to write. Unlike Bonsai, the successor does ask less memory, 15.69 GB
+      against 17.31.
+ Ternary Bonsai 2.5 27B supersedes it, and
       setting `generation: legacy` fails the build: 56 machine pages name every superseded model they hold and send a
       reader to its "still worth running?" section, and `betterInLessMemory()` writes none on a row the index has not
       scored. The scored answer would not be true here either, since 2.5 asks 0.04 GB more at 32k rather than less, so
@@ -162,7 +171,9 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       `checkSourceLinks()` reads the shape of a URL and never asks whether it resolves, so every one of the 295
       source links on this site could rot the same way without a page saying so.
 
-- [ ] **The version the index has moved to wants re-reading before anything else here.** A model page read 2026-11-24
+- [ ] **The version the index has moved to wants re-reading before anything else here.** It is **v5.1** as of
+      2026-12-19, read off artificialanalysis.ai/models/muse-glimmer-1-5 and the Muse Glimmer page beside it, which also
+      rescores Muse Glimmer 30B at 6 against the 18 its row carries on v4.3. A model page read 2026-11-24
       states **v5.0.2**, where `frontier_basis.superseded_by` says v5.0.1, and that name is printed under the score on every
       page of a scored row, so the switch starts with the leaderboard's own current version.
       **The move to Intelligence Index v5.0.1 waits on Artificial Analysis.** It scores 10 of the 54 rows here and
@@ -289,14 +300,14 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
 
 ## Runs
 
-### 2026-12-18 — One rented price moved and took seven rows with it
-Qwen3.6 35B-A3B is the hosted model seven rows here price against, and the endpoint they named was beaten overnight.
-Read today off OpenRouter's own endpoint list: twelve active endpoints, **PrimeIntellect at $0.06 in and $0.45 out at
-fp8**, against the $0.05 and $0.70 at Darkbloom's fp4 the rows carried since 2026-10-29. Neither is cheaper on both
-sides, so the pick is arithmetic, and the note on the exact-match row states it: the extra cent on input is worth less
-than the 25 cents off output until a workload sends 25 input tokens for every one generated, where the heaviest mix
-this site offers is 20 to 1 and the default 15 to 1. All seven moved together, as `validate-data.ts` requires, with
-three stale notes, including Flint 1.1's, which said OpenRouter carried one Flint endpoint at version 1.0 where today
-it carries two and one of them is 1.1. Straight to main. Verified: validate, 497 tests, the whole build clean at 414
-pages, and two of the seven pages read rendered. Watch done, and NemoChonk Nano is read in full and out on
-`src/fit.ts`, the third name on that line. Next: start the 48-row price sweep the backlog now carries, a few a run.
+### 2026-12-19 — Muse Glimmer 1.5 30B is a row, and Meta's own four-bit file is the one to buy
+`muse-glimmer-1.5-30b-qat-q4` is in `data/models.json`, the family's second row, priced at Meta's own
+`Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf`: 15,686,273,440 bytes, 4.50 bits over the 27,854,794,240 parameters its 731 tensor
+records count, quantisation-aware-trained and in Meta's words stored losslessly. Bartowski's post-hoc Q4_K_M of the same
+731 tensors is 17,306,348,160 and ggml-org's 19,246,235,712, so the publisher's build is the smaller download as well as
+the better one. The architecture is Muse Glimmer 30B's to the byte and only `context_length` differs, 1,048,576 against
+131,072: 13 of 52 layers grow at 1,024 bytes a layer, 13,312 across the model, 0.52 GB at 32k and 14.04 GB at the full
+window against 15.69 GB of weights, which the cache never reaches. Exact match on OpenRouter at $0.30 and $1.20, two
+endpoints at one price, the same price 1.0 is rented at. Straight to main. Verified: validate, 497 tests, the whole build
+clean at 416 pages, and the model page and its new head-to-head read rendered. Watch done to 2026-12-19, and the index is
+on **v5.1** today, not the v5.0.1 `frontier_basis.superseded_by` names. Next: read SmolSwarm-9B in full, the watch's front.
