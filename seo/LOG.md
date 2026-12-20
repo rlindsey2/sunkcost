@@ -104,7 +104,7 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       disk, 4,224 bytes of cache a token, and a `deepseek41` build every released llama.cpp opens. A token reads 10.76 GB of
       it where `weights_gb × active/params` gives 7.21, so it waits on Ryan's line beside Nanbeige4.3-3B. **Whittle-Next-27B-A3B went in on 2026-12-17**, at Q4_K_M rather than the
       NVFP4 the queue named, which is worth remembering: the file a candidate entry picks is not always the file to price.
-      **NemoChonk Nano 95B-A7B is out on `src/fit.ts`, read in full on 2026-12-18** (seo/MODEL-WATCH.md): the GGUFs arrived, `nemochonk` is on master, every field is in hand off the MXFP4 file's 1,075 records, and a token reads 9.57 GB of it where the formula gives 3.70, because the routed experts are MXFP4 at 4.25 bits a parameter and the trunk around them is BF16 at 16.2. No published build escapes it: unsloth's UD-Q4_K_XL reads 66% fast and ggml-org's IQ2_M 131%. It joins Nanbeige4.3-3B and DeepSeek V4.1-Flash-1214 on Ryan's line. **Muse Glimmer 1.5 30B went in on 2026-12-19**, priced at Meta's own quantisation-aware INT4 rather than any quantiser's Q4_K_M, which is the 2026-12-17 lesson a second time: the file a candidate entry would pick is not always the file to price. **`HuggingFaceSwarms/SmolSwarm-9B` is the front of the queue now** (2026-12-15): `qwen3_5` with a vision config, which master carries and this site already prices four rows of, 32 layers at 4 KV heads by 256 and a 256k window, with GGUFs from the publisher and from bartowski. Behind it, `perplexity-ai/hydra-1-flash` is `glm5-next` with 288 experts and a vision config, carried by master but quantised only by Xylolabs, and `nvidia/Nemotron-Labs-Cascade-3-30B-A3B` (2026-12-18) is `nemotron_h` with 128 experts, licence "other", and one 171-download third-party GGUF, so both wait on bartowski, unsloth or ggml-org. `PrimeIntellect/INTELLECT-4` (2026-12-18) is `deepseek_v4` with no GGUF at all.
+      **NemoChonk Nano 95B-A7B is out on `src/fit.ts`, read in full on 2026-12-18** (seo/MODEL-WATCH.md): the GGUFs arrived, `nemochonk` is on master, every field is in hand off the MXFP4 file's 1,075 records, and a token reads 9.57 GB of it where the formula gives 3.70, because the routed experts are MXFP4 at 4.25 bits a parameter and the trunk around them is BF16 at 16.2. No published build escapes it: unsloth's UD-Q4_K_XL reads 66% fast and ggml-org's IQ2_M 131%. It joins Nanbeige4.3-3B and DeepSeek V4.1-Flash-1214 on Ryan's line. **Muse Glimmer 1.5 30B went in on 2026-12-19**, priced at Meta's own quantisation-aware INT4 rather than any quantiser's Q4_K_M, which is the 2026-12-17 lesson a second time: the file a candidate entry would pick is not always the file to price. SmolSwarm-9B went in on 2026-12-20. **`GeneralReasoning/Relic-Y2K-20B-Chat` is the front of the queue now** (2026-12-17, Apache 2.0): its GGUF from ngxson declares `aion`, which master carries, and a `Q4_K_M` of 14,976,230,976 bytes against a BF16 of 40,718,802,272 is 5.88 bits over 20.36B parameters, which wants explaining on the read. **`Maincode/Matilda-Quokka-1-40B` is behind it and is a decision, not a read** (2026-12-14, Apache 2.0, own GGUFs at 12,976 downloads, `Q4_K_M` 24,333,398,592 bytes with an F16 projector): master has no `quokka` and the publisher ships `llama.cpp/0001-quokka-architecture.patch` in the same repository, which is the `needs_patched_runtime` shape Raon-1 nano already uses rather than the flat no GigaChat4 and Solar-Open2 got. `mistralai/NemoChonk-Flash-422B-A24B-Preview` (2026-12-16) is the Nano's bigger sibling and waits behind the same `src/fit.ts` line. Then `perplexity-ai/hydra-1-flash` is `glm5-next` with 288 experts and a vision config, carried by master but quantised only by Xylolabs, and `nvidia/Nemotron-Labs-Cascade-3-30B-A3B` (2026-12-18) is `nemotron_h` with 128 experts, licence "other", and one 171-download third-party GGUF, so both wait on bartowski, unsloth or ggml-org. `PrimeIntellect/INTELLECT-4` (2026-12-18) is `deepseek_v4` with no GGUF at all.
 
 - [ ] **Half the table's rented prices were read on one day fifty days ago.** 48 of the 98 rows carry
       `cloud_equivalent.checked` 2026-10-29 and a `source` that says only "OpenRouter, cheapest active endpoint",
@@ -300,14 +300,16 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
 
 ## Runs
 
-### 2026-12-19 — Muse Glimmer 1.5 30B is a row, and Meta's own four-bit file is the one to buy
-`muse-glimmer-1.5-30b-qat-q4` is in `data/models.json`, the family's second row, priced at Meta's own
-`Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf`: 15,686,273,440 bytes, 4.50 bits over the 27,854,794,240 parameters its 731 tensor
-records count, quantisation-aware-trained and in Meta's words stored losslessly. Bartowski's post-hoc Q4_K_M of the same
-731 tensors is 17,306,348,160 and ggml-org's 19,246,235,712, so the publisher's build is the smaller download as well as
-the better one. The architecture is Muse Glimmer 30B's to the byte and only `context_length` differs, 1,048,576 against
-131,072: 13 of 52 layers grow at 1,024 bytes a layer, 13,312 across the model, 0.52 GB at 32k and 14.04 GB at the full
-window against 15.69 GB of weights, which the cache never reaches. Exact match on OpenRouter at $0.30 and $1.20, two
-endpoints at one price, the same price 1.0 is rented at. Straight to main. Verified: validate, 497 tests, the whole build
-clean at 416 pages, and the model page and its new head-to-head read rendered. Watch done to 2026-12-19, and the index is
-on **v5.1** today, not the v5.0.1 `frontier_basis.superseded_by` names. Next: read SmolSwarm-9B in full, the watch's front.
+### 2026-12-20 — SmolSwarm-9B is a row, and what it is for is four copies at once
+`smolswarm-9b-q4` is in `data/models.json`, Hugging Face's Qwen3.5 9B finetune trained to work in a team with copies
+of itself. Priced at the publisher's own `SmolSwarm-9B-Q4_K_M.gguf`, 5,680,522,464 bytes, whose 427 tensor records
+count 8,953,803,264 parameters at 5.07 bits. The checkpoint is the base model's trunk plus its 333 vision tensors and
+no MTP block, 9,409,813,744 parameters in all. 8 of 32 layers cache, 4,096 bytes a token each: 1.07 GB at 32k, 8.59
+GB at the 256k ceiling. So a team of four costs 14.27 GB, the same as one agent at the full window, because
+llama.cpp holds the weights once and the card's own `-np 4 -c 262144` gives four agents one cache between them.
+Nobody rents it and the index does not list it, so it is priced as Qwen3.5 9B at PrimeIntellect, which makes the two
+footprints identical to the gigabyte and retires
+`/compare/qwen3-5-9b-q4-vs-ornith-1-5-9b-q4/`, which now 301s to the Qwen row. Straight to main. Verified: validate,
+497 tests, the whole build clean at 417 pages, and the model page and its new head-to-head read rendered. Watch done
+to 2026-12-20. Next: `GeneralReasoning/Relic-Y2K-20B-Chat`, `aion` on master with ngxson's GGUF, is the queue's front.
+

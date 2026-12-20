@@ -7956,6 +7956,10 @@ const RETIRED_PAGES: [from: string, to: string][] = [
   // is Apodex rather than the two Olmo 3.1 32B builds at 22.43 it had been paired with.
   ['/compare/ornith-1-5-35b-a3b-q4-vs-olmo-3-1-32b-instruct-q4/', '/models/ornith-1.5-35b-a3b-q4/'],
   ['/compare/ornith-1-5-35b-a3b-q4-vs-olmo-3-1-32b-think-q4/', '/models/ornith-1.5-35b-a3b-q4/'],
+  // 2026-12-20: SmolSwarm-9B is a finetune of Qwen3.5 9B that keeps its geometry and its
+  // file size, so the two need 6.75 GB at 32k apiece and each is the other's nearest model
+  // of another family. Ornith 1.5 9B at 6.85 was the Qwen row's neighbour until today.
+  ['/compare/qwen3-5-9b-q4-vs-ornith-1-5-9b-q4/', '/models/qwen3.5-9b-q4/'],
 ];
 const redirectLines = ([from, to]: [string, string]) => `${from.replace(/\/$/, '')} ${to} 301\n${from} ${to} 301`;
 const redirectsTxt = `${[...PARENT_REDIRECTS, ...RETIRED_PAGES].map(redirectLines).join('\n')}\n`;

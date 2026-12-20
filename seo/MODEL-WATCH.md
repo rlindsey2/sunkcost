@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-19
+Last checked: 2026-12-20
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,65 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-20 · SmolSwarm-9B is a row, and the thing it is for is four copies at once
+
+**`smolswarm-9b-q4` is in `data/models.json`.** [HuggingFaceSwarms/SmolSwarm-9B](https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B)
+went up 2026-12-15 (250 likes), Apache 2.0, a full-parameter SFT of Qwen/Qwen3.5-9B. The publisher's own
+[GGUF repository](https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B-GGUF) is at 18,077 downloads and
+bartowski has one too, so this is the first name off the queue with no runtime question left to settle.
+
+**The file priced is the publisher's `SmolSwarm-9B-Q4_K_M.gguf`, 5,680,522,464 bytes, not bartowski's.** Read by a
+ranged request for the first 30 MB, its 427 tensor records count **8,953,803,264 parameters** in 5,669,554,176 bytes
+under a 10,968,273-byte header, which is **5.07 bits a parameter** — high for a Q4_K_M and explained by the untied
+embedding and output pair at 1,017,118,720 parameters each, kept at Q4_K and Q6_K. Bartowski's `Q4_K_M` is
+5,800,294,560 bytes over 379 records counting the same parameters, so the two agree on the model and differ on the
+recipe; the publisher's is the smaller file, built with its own importance matrix on 421,641 tokens of swarm
+transcripts and general text, and its card states the same 5.68 GB, 32 blocks and 427 tensors this read found.
+
+**`params_b` is 9.41, and the checkpoint is the base model's trunk plus its vision tower and nothing else.** The
+single `model.safetensors` holds 760 tensors counting 9,409,813,744 parameters, of which 456,010,480 are the 333
+under `model.visual`. Qwen/Qwen3.5-9B counts 9,653,104,368 in the same place: the 243,290,624 missing here are the
+15 `mtp.*` tensors, which the conversion dropped with `--no-mtp` and the checkpoint never carried. 760 less 333 is
+427, which is the GGUF's record count to the tensor.
+
+**Cache, runtime and vision all clear.** The header reads `general.architecture qwen35`, `block_count` 32,
+`attention.head_count` 16, `head_count_kv` 4, `key_length` and `value_length` 256, `full_attention_interval` 4,
+`ssm.conv_kernel` 4, `ssm.state_size` 128, `ssm.group_count` 16, `ssm.inner_size` 4096, `context_length` 262144,
+vocab 248,320, and `config.json` agrees on every one. So 8 of 32 layers cache at 4,096 bytes a token, 32,768 across
+the model, 1.07 GB at 32k and 8.59 GB at the full 256k window against 5.68 GB of weights, which the cache passes at
+about 173,000 tokens. `src/llama-arch.cpp` on master registers `qwen35` and `tools/mtmd/mtmd-impl.h` maps
+`qwen3vl_merger`, the type this repository's `mmproj-BF16.gguf` declares, both read today. The projector is
+921,705,088 bytes over 334 records counting 456,010,480 parameters, a 27-block 768-pixel tower at patch 16 — the
+same Qwen3.5 9B tower the Ornith 1.5 9B row prices at 921,704,672 bytes.
+
+**Nobody rents it and Artificial Analysis does not list it**, so it is priced as Qwen3.5 9B, the model it was built
+from: $0.0425 and $0.0625 at PrimeIntellect, cheapest of ten active endpoints on both prices, re-read today and
+unchanged, the same figure Cadence 9B borrows. `/models/smolswarm-9b` answered 404.
+
+**What makes it worth a page is the memory arithmetic, not the benchmark.** The recipe runs four agents on one
+problem, and the card's own local command is `-np 4 -c 262144`: four slots over one 262,144-token cache, 65,536
+tokens each. llama.cpp holds one copy of the weights for all of them, so a team of four costs 5.68 + 8.59 = 14.27 GB,
+which is what one agent at the full window costs.
+
+**Also seen today, and two of them are the queue now.** `GeneralReasoning/Relic-Y2K-20B-Chat` (2026-12-17, 294
+likes, Apache 2.0) declares `aion` in [ngxson's GGUF](https://huggingface.co/ngxson/Relic-Y2K-20B-Chat-GGUF), which
+master carries at line 39 of the architecture table, with a `Q4_K_M` of 14,976,230,976 bytes against a BF16 of
+40,718,802,272: 20.36B parameters at 5.88 bits, which wants explaining when it is read in full. That is the front of
+the queue. `Maincode/Matilda-Quokka-1-40B` (2026-12-14, 382 likes, Apache 2.0) publishes its own GGUFs at 12,976
+downloads, `Q4_K_M` 24,333,398,592 bytes with an F16 projector, and ships
+`llama.cpp/0001-quokka-architecture.patch` in the same repository because master has no `quokka`: that is the
+`needs_patched_runtime` shape the Raon-1 nano row already uses, rather than the flat no GigaChat4 and Solar-Open2
+got, so it is the one to decide next. `mistralai/NemoChonk-Flash-422B-A24B-Preview` (2026-12-16, 704 likes) is the
+95B's bigger sibling and licence "other"; the Nano is already out on `src/fit.ts` for its MXFP4 experts in a BF16
+trunk, so this one waits behind the same line. `naklecha/caramel-2`, `SteelmanLabs/Dexter-1-0.8B`,
+`Cloudflare/clef-2` and `Sandflow/dust-research-v1-9b` publish no `config.json` the API reads, and `apple/FLiTo` and
+`facebook/DeFormer` have no downloads and no text-generation config.
+
+**Searched:** the queries this file lists, Hugging Face's newest `text-generation` feed and its most-liked feed over
+seven days, four SmolSwarm GGUF repositories and two of their headers, the SmolSwarm model and GGUF cards in full,
+llama.cpp master's architecture and projector tables, OpenRouter's 479 models and the Qwen3.5-9B endpoint list, and
+artificialanalysis.ai.
 
 ### 2026-12-19 · Muse Glimmer 1.5 30B is a row, and the file to price is Meta's own quantisation-aware build
 
