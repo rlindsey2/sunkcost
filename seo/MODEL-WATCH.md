@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-20
+Last checked: 2026-12-21
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,57 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-21 · Relic-Y2K 20B is a row, and a model of an unusual width has no four-bit file
+
+**`relic-y2k-20b-q4` is in `data/models.json`.** [GeneralReasoning/Relic-Y2K-20B-Chat](https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat)
+went up 2026-12-17 (353 likes), Apache 2.0, and is a 20B dense model pre-trained from scratch on a trillion tokens of
+text written before 1 January 2000. Its own card and [the release announcement](https://gr.inc/releases/relic) are the
+sources for everything below that the files do not state.
+
+**The file priced is [ngxson's](https://huggingface.co/ngxson/Relic-Y2K-20B-Chat-GGUF) `Relic-Y2K-20B-Chat-Q4_K_M.gguf`,
+14,976,230,976 bytes, and it is not a four-bit file.** Read by a ranged request for the first 30 MB, its 553 tensor
+records count **20,356,438,400 parameters** in 14,971,225,600 bytes under a 5,005,376-byte header, which comes to the
+repository's stated size to the byte and to the base repository's own `safetensors.total` to the parameter. That is
+**5.88 bits a parameter** from a file whose `general.file_type` is 15, Q4_K_M. The reason is the model's width:
+llama.cpp's K-quants need a tensor's first dimension divisible by 256, Relic's `hidden_size` is 4,480 and its
+`intermediate_size` 22,400, and `4480 % 256 = 128`. So the recipe comes out 251 Q5_0, 51 Q8_0, 50 Q4_K and 201 F32
+norms — every weight tensor of row 4,480 or 22,400 on a 32-block legacy type, and only `blk.N.attn_output.weight` at
+8,192 by 4,480 on a K-quant.
+
+**An independent quantiser read it the same way and measured it.**
+[ultimatechris/Relic-Y2K-20B-Chat-GGUF](https://huggingface.co/ultimatechris/Relic-Y2K-20B-Chat-GGUF) (2,037 downloads)
+states the mechanism on its card, counts 301 of 553 tensors substituted in every file, and publishes a
+`measurements.csv` against the BF16 weights on 32 chunks of WikiText-2: the priced file at 5.89 bits, perplexity 9.2705
+against 9.2196, KL mean 0.006873, top-1 95.769%; its own imatrix Q4_K_M at the same size and tensor mix at 0.005671 and
+96.133%; **IQ4_XS at 11,736,366,880 bytes and 4.61 bits** at 0.009351 and 95.091%, better as well as smaller than its
+Q3_K_M at 12,425,964,320. So there is no useful two- or three-bit build of this model, and IQ4_XS is the one that fits
+16 GB. bartowski published a full ladder on 2026-12-21 and its `Q4_K_M` is 15,564,007,360 bytes, **6.11 bits** over the
+same 553 records, because it lifts half the attention query tensors to Q8_0; it is not what this row prices.
+
+**Cache, runtime and licence all clear.** The header reads `general.architecture aion`, `block_count` 50,
+`embedding_length` 4480, `feed_forward_length` 22400, `attention.head_count` 64, `head_count_kv` 8, `key_length` and
+`value_length` 128, `attention.sliding_window` 1024, `sliding_window_pattern` true on 40 layers and false on the 10 at
+every fifth, `rope.freq_base` 1000000 with `freq_base_swa` 10000, `context_length` 131072, vocab 131072, and
+`config.json` agrees on every one. So 10 of 50 layers cache at 4,096 bytes a token, 40,960 across the model, 1.51 GB at
+32k and 5.54 GB at the full 128k window against 14.98 GB of weights, which the cache never reaches: about 361,000 tokens,
+past the ceiling. `src/llama-arch.cpp` registers `aion` at line 39, `src/models/aion.cpp` loads its hparams and rope
+schedule, `src/models/models.h` declares `llama_model_aion` as a subclass of `llama_model_qwen3`, and
+`conversion/__init__.py` maps `Y2kSwaForCausalLM` to `aion`, all four read today, so a stock build both runs and
+converts it. Text only: no vision config and no projector anywhere. Licence Apache 2.0, in the header and the repository.
+
+**Rented from the publisher, which is a first for this site.** General Reasoning sells these weights on its own GR API at
+**$0.10 and $0.30 per million tokens**, stated on the release page and repeated on the card, and nobody else rents them:
+none of OpenRouter's 487 models today is this one. Artificial Analysis lists no page for it, with
+`/models/relic-y2k-20b-chat`, `/models/relic-y2k-20b` and `/models/relic-y2k` all answering 404.
+
+**Nothing else new.** Of Hugging Face's newest `text-generation` feed and its `likes7d` feed, everything created since
+2026-12-18 is already named in the LOG backlog or is a repack with no likes and no downloads.
+`Maincode/Matilda-Quokka-1-40B` is the front of the queue now, and it is the `needs_patched_runtime` decision the backlog
+describes rather than a read. **Searched:** the queries this file lists, both Hugging Face feeds, the six Relic GGUF and
+MLX repositories and two of their headers, the base card and `config.json` in full, llama.cpp master's architecture
+table, model source and conversion map, OpenRouter's 487 models, artificialanalysis.ai, and General Reasoning's own
+release and platform pages.
 
 ### 2026-12-20 · SmolSwarm-9B is a row, and the thing it is for is four copies at once
 

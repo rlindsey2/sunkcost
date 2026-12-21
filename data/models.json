@@ -6120,5 +6120,66 @@
       "https://openrouter.ai/qwen/qwen3.5-9b"
     ],
     "TODO": "Capability ratings needed. Weights are HuggingFaceSwarms/SmolSwarm-9B-GGUF's SmolSwarm-9B-Q4_K_M.gguf, 5,680,522,464 bytes read 2026-12-20 by a ranged request for the first 30 MB of it, of which 5,669,554,176 is tensors and 10,968,273 the header; that is 5.07 bits a parameter over the 8,953,803,264 the file's own 427 tensor records count, high for a Q4_K_M and explained by the untied embedding and output pair, 1,017,118,720 parameters each, which the build keeps at Q4_K and Q6_K. The repository's own card states the same 5.68 GB, 32 blocks and 427 tensors, and publishes Q5_K_M at 6.58 GB through Q8_0 at 9.53 GB, four Mixed-*_XL builds modelled on unsloth's layouts, a BF16 conversion at 17.92 GB and the importance matrix the quantisations were built with; bartowski's HuggingFaceSwarms_SmolSwarm-9B-Q4_K_M.gguf is 5,800,294,560 bytes over 379 records counting the same 8,953,803,264 parameters, and is not what this row prices. params_b counts the vision tower with the text layers, as the Ornith 1.5 9B row does: the single model.safetensors holds 760 tensors counting 9,409,813,744 parameters, of which 456,010,480 are the 333 under model.visual, and no mtp block at all, which is why the GGUF's 427 records are the other 427 tensors one for one. Dense, so active_params_b is the same figure. The cache geometry is the priced file's own GGUF header: general.architecture qwen35, block_count 32, embedding_length 4096, feed_forward_length 12288, attention.head_count 16, attention.head_count_kv 4, attention.key_length and value_length both 256, full_attention_interval 4, ssm.conv_kernel 4, ssm.state_size 128, ssm.group_count 16, ssm.inner_size 4096, context_length 262144, vocab 248,320. config.json agrees on every one of them and the header carries general.base_model.0.repo_url pointing at Qwen/Qwen3.5-9B. It runs on a stock build: src/llama-arch.cpp on master registers qwen35, and tools/mtmd/mtmd-impl.h maps qwen3vl_merger, the projector type this repository's mmproj-BF16.gguf declares, both read 2026-12-20. The projector is 921,705,088 bytes over 334 records counting 456,010,480 parameters, a 27-block 768-pixel tower at patch 16, the same Qwen3.5 9B vision tower the Ornith 1.5 9B row prices at 921,704,672 bytes. Artificial Analysis lists no page for it: /models/smolswarm-9b answered 404 on 2026-12-20. The card's own benchmark table is the publisher's and is used for no figure on this page."
+  },
+  {
+    "id": "relic-y2k-20b-q4",
+    "display_name": "Relic-Y2K 20B",
+    "family": "Relic",
+    "generation": "current",
+    "params_b": 20.36,
+    "active_params_b": 20.36,
+    "quantisation": "Q4_K_M",
+    "weights_gb": 14.98,
+    "kv_cache_gb_per_8k": 0.503,
+    "architecture": {
+      "n_layers": 50,
+      "n_kv_heads": 8,
+      "head_dim": 128,
+      "full_attention_layers": 10,
+      "sliding_window_layers": 40,
+      "sliding_window": 1024,
+      "note": "Ten of the 50 layers cache the whole conversation and the other 40 stop at 1,024 tokens, four windowed layers to each global one. A cached token costs 4,096 bytes a layer, at 8 key-value heads by a 128-wide head, so the growing part is 40,960 bytes a token across the model and the 40 windowed layers hold 0.17 GB between them once their windows are full. That is 1.51 GB at 32k, and the full 128k window costs about 5.54 GB against 14.98 GB of weights, which the cache never reaches: it would take about 361,000 tokens, well past the ceiling. config.json, the priced file's GGUF header and the model card agree on every one of those counts."
+    },
+    "vision": null,
+    "capabilities": {
+      "summarisation": "unknown",
+      "translation": "unknown",
+      "everyday_coding": "unknown",
+      "complex_reasoning": "unknown",
+      "agentic": "unknown"
+    },
+    "capability_note": "Not yet rated: released after our last ratings pass. General Reasoning trained this 20B from scratch on a trillion tokens of text written before 1 January 2000, so what it knows stops on 31 December 1999 and the 21st century is a future it has never read. The point of that is a forecast you can score: the card marks it on events of 2000 to 2026 predicted from 1 January 2000, on estimating scientific results before they were announced, and on research tasks against an archive of the 1999 web. It is a chat model first and the card says plainly that it trails modern models of its size, scoring 57.6 on its own MMLU harness where Qwen3.5 9B scores 85.4, so it is bought for the cutoff rather than for the benchmarks. The thing to know before buying memory for it is that its four-bit file is not four bits. llama.cpp's K-quant formats need tensor rows divisible by 256, and this model's hidden size is 4,480 and its feed-forward size 22,400, neither of which is. So llama-quantize substitutes the nearest 32-block type, and in the file priced here 302 of the 352 weight tensors come out as Q5_0 or Q8_0 and only the 50 attention output tensors, which are 8,192 wide, take a K-quant at all. The result is 14.98 GB at 5.88 bits a parameter, from a build whose name says Q4_K_M. Nothing can be done about that from the quantiser's side, because it is the shape of the model. What it means for a machine: 32k of context costs 1.51 GB, which is 16.49 GB in all, so this wants a 24 GB card or a 32 GB Mac, and a 24 GB Mac, which hands a model 16 GB, misses it by half a gigabyte. The full 128k window costs 5.54 GB, 20.52 GB in all, and a 32 GB Mac still holds that. If you have less memory than that, one build is worth knowing about and it is not a lower K-quant: an independent quantiser measured the whole ladder against the original weights and found IQ4_XS, 11.74 GB at 4.61 bits, both smaller and closer to the original than Q3_K_M. That one fits a 16 GB card at 32k. Two-bit and three-bit builds of this model do not exist in any useful sense for the same reason the four-bit one is large. A stock llama.cpp runs it: master registers the aion architecture and builds it as Qwen3 with a local and global attention schedule, which is what the weights are.",
+    "cloud_equivalent": {
+      "name": "Relic-Y2K-20B-Chat",
+      "input_price_per_mtok": 0.1,
+      "output_price_per_mtok": 0.3,
+      "source": "General Reasoning's own API, the only place these weights are rented",
+      "source_url": "https://gr.inc/releases/relic",
+      "is_exact_match": true,
+      "checked": "2026-12-21",
+      "note": "General Reasoning rents these weights itself, at $0.10 and $0.30 per million tokens on the GR API, and nobody else does: OpenRouter lists 487 models today and none of them is this one. So the rented side of every sum on this page is the publisher's own price for the same weights, which is the closest a comparison here gets."
+    },
+    "license": "Apache 2.0",
+    "max_context_tokens": 131072,
+    "max_context_note": "128k native, which config.json and the GGUF header both state",
+    "frontier_equivalent": {
+      "tier": null,
+      "score": null,
+      "score_note": null,
+      "estimated": null,
+      "basis": "Not listed on the Artificial Analysis index.",
+      "url": null,
+      "checked": "2026-12-21",
+      "index_version": "v4.3"
+    },
+    "sources": [
+      "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
+      "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat/raw/main/config.json",
+      "https://huggingface.co/ngxson/Relic-Y2K-20B-Chat-GGUF",
+      "https://huggingface.co/ultimatechris/Relic-Y2K-20B-Chat-GGUF",
+      "https://huggingface.co/bartowski/GeneralReasoning_Relic-Y2K-20B-Chat-GGUF",
+      "https://gr.inc/releases/relic"
+    ],
+    "TODO": "Capability ratings needed. Weights are ngxson/Relic-Y2K-20B-Chat-GGUF's Relic-Y2K-20B-Chat-Q4_K_M.gguf, 14,976,230,976 bytes read 2026-12-21 by a ranged request for the first 30 MB of it, of which 14,971,225,600 is tensors and 5,005,376 the header, so the figure checks itself to the byte. Its 553 tensor records count 20,356,438,400 parameters, which is exactly the safetensors total the base repository's API reports, and 14,971,225,600 bytes over them is 5.88 bits a parameter. general.file_type is 15, which is Q4_K_M, and the recipe is 251 Q5_0 tensors, 51 Q8_0, 50 Q4_K and 201 F32 norms: every tensor whose first dimension is 4,480 or 22,400 falls off the 256-block K-quants, and only blk.N.attn_output.weight at 8,192 by 4,480 keeps one. ultimatechris/Relic-Y2K-20B-Chat-GGUF states the same mechanism on its card, counts 301 of 553 tensors substituted in every file, and publishes measurements.csv: this file at 5.89 bits, perplexity 9.2705 against the BF16's 9.2196, KL mean 0.006873 and top-1 agreement 95.769%, beside its own imatrix Q4_K_M of 14,976,231,200 bytes at the same size and tensor mix with KL mean 0.005671 and 96.133%, and IQ4_XS of 11,736,366,880 bytes at 4.61 bits with KL mean 0.009351 and 95.091%, measured with llama-perplexity on 32 chunks of 2,048 tokens of WikiText-2. Its Q3_K_M is 12,425,964,320 bytes with a worse KL than the smaller IQ4_XS, which is why this row's note says there is no useful three-bit build. bartowski/GeneralReasoning_Relic-Y2K-20B-Chat-GGUF went up 2026-12-21 with a full ladder and its Q4_K_M is 15,564,007,360 bytes, 6.11 bits a parameter over the same 553 records, because it lifts half the attention query tensors to Q8_0; it is not what this row prices. Dense, so active_params_b is params_b. The cache geometry is the priced file's own header: general.architecture aion, block_count 50, embedding_length 4480, feed_forward_length 22400, attention.head_count 64, attention.head_count_kv 8, attention.key_length and value_length both 128, attention.sliding_window 1024, attention.sliding_window_pattern true on 40 layers and false on the 10 at every fifth, rope.freq_base 1000000 with freq_base_swa 10000, context_length 131072, vocab 131072. config.json agrees on every one, names the same 10 full_attention layers in layer_types, and max_position_embeddings is 131072. It runs and converts on a stock build: src/llama-arch.cpp on master registers aion at line 39, src/models/aion.cpp loads its hparams and rope schedule, src/models/models.h declares llama_model_aion as a subclass of llama_model_qwen3, and conversion/__init__.py maps Y2kSwaForCausalLM to aion, all four read 2026-12-21. Text only: config.json has no vision config and no repository behind this row publishes a projector. Rented from the publisher rather than from OpenRouter, which is a first here; the price is stated on General Reasoning's own release page and the model card repeats it. Artificial Analysis lists no page for it: /models/relic-y2k-20b-chat, /models/relic-y2k-20b and /models/relic-y2k all answered 404 on 2026-12-21. The card's own benchmark tables are the publisher's and are used for no figure on this page beyond the two MMLU scores the note quotes as the publisher's figures."
   }
 ]

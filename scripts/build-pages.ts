@@ -7960,6 +7960,10 @@ const RETIRED_PAGES: [from: string, to: string][] = [
   // file size, so the two need 6.75 GB at 32k apiece and each is the other's nearest model
   // of another family. Ornith 1.5 9B at 6.85 was the Qwen row's neighbour until today.
   ['/compare/qwen3-5-9b-q4-vs-ornith-1-5-9b-q4/', '/models/qwen3.5-9b-q4/'],
+  // 2026-12-21: Relic-Y2K 20B needs 16.49 GB at 32k, a quarter of a gigabyte from Muse
+  // Glimmer 1.5 30B's 16.21, so it is that row's nearest model of another family. Apriel
+  // 1.6 15B Thinker at 15.23 held the place until today and keeps its Liquid pair.
+  ['/compare/apriel-1-6-15b-thinker-q4-vs-muse-glimmer-1-5-30b-qat-q4/', '/models/muse-glimmer-1.5-30b-qat-q4/'],
 ];
 const redirectLines = ([from, to]: [string, string]) => `${from.replace(/\/$/, '')} ${to} 301\n${from} ${to} 301`;
 const redirectsTxt = `${[...PARENT_REDIRECTS, ...RETIRED_PAGES].map(redirectLines).join('\n')}\n`;
