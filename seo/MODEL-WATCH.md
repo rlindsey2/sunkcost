@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-21
+Last checked: 2026-12-22
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,68 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-22 · Matilda Quokka 1 is a row, and its 96 layers are two 27B models stacked
+
+**`matilda-quokka-1-40b-q4` is in `data/models.json`.** [Maincode/Matilda-Quokka-1-40B](https://huggingface.co/Maincode/Matilda-Quokka-1-40B)
+went up 2026-12-14 (454 likes), Apache 2.0, and is a **retrofit transformer**: the front layers of
+[Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) and the rear layers of
+[Qwen3.6-27B](https://huggingface.co/Qwen/Qwen3.6-27B), named in the repository's own NOTICE, stacked into one
+96-layer model with a new float32 Relay layer after layer 43 that maps the front part's hidden state into what the
+rear part expects, then trained as one model. Maincode puts the base at about 8,800 GPU-hours on MI355X. So this is
+the `needs_patched_runtime` decision the backlog set up, and the answer is yes, on Raon-1 nano's shape.
+
+**The file priced is the publisher's own `Matilda-Quokka-1-40B-Q4_K_M.gguf`, 24,596,712,928 bytes.** Read by a ranged
+request for the first 40 MB, its 1,148 tensor records count **39,523,515,648 parameters** in 24,585,700,352 bytes under
+an 11,012,576-byte header, which comes to the repository's own content-length to the byte. That is **4.98 bits a
+parameter**, high for a Q4_K_M: the embedding and output tables are untied over a 248,320-token vocabulary, so 2.54B of
+the parameters sit in them with `output.weight` at Q6_K, and the rest is a stock Q4_K_M recipe with 49 of 97 `ffn_down`
+and 13 of 25 `attn_v` lifted to Q6_K. `relay.weight` and `relay.bias` are F32 in the file, as both cards say.
+
+**The 97th block is a prediction head and `params_b` leaves it out.** `blk.96.*` is 15 tensors counting 424,699,392
+parameters in 263,313,408 bytes, the 0.26 GB the GGUF card says the head adds to the Q4 and smaller files; llama.cpp
+loads it only under `--spec-type draft-mtp` and otherwise logs 15 unused tensors. So `params_b` is the
+**39,098,816,256** the table counts outside it, which is the card's own 39.1B, and `weights_gb` is the whole file, the
+safe side by 0.26 GB — the Sage-Evolve 35B shape exactly. The base repository checks it from the other side:
+`model.safetensors.index.json` totals 80,020,930,528 bytes, which is twice 39,984,245,744 parameters plus the
+52,439,040 extra the F32 relay costs over BF16, and less the 460,730,096 of the image tower that is the GGUF's
+39,523,515,648 **to the parameter**.
+
+**Cache, vision and licence all clear; the runtime does not.** The header reads `general.architecture quokka`,
+`block_count` 97, `embedding_length` 5120, `feed_forward_length` 17408, `attention.head_count` 24, `head_count_kv` 4,
+`key_length` and `value_length` 256, `attention.recurrent_layers` true on 72 layers and false on the 24 at every fourth
+plus the head, `full_attention_interval` 4, `relay_after_layer` 43, `ssm.conv_kernel` 4, `ssm.state_size` 128,
+`ssm.group_count` 16, `ssm.inner_size` 6144, `context_length` 262144, vocab 248,320, and `config.json` agrees on every
+one. So 24 of 96 layers cache at 4,096 bytes a token, 98,304 across the model, which is the 96 KiB a token the card
+states: 3.22 GB at 32k and 25.77 GB at the full 256k window against 24.60 GB of weights, which the cache passes at about
+250,000 tokens. The 72 Gated DeltaNet layers hold 224 MiB of recurrent state between them, the card's figure. The image
+tower is Qwen3.8-27B's own encoder kept unchanged, 333 tensors under `model.image_tower`, published as
+`Matilda-Quokka-1-40B-mmproj-F16.gguf` at 927,607,072 bytes over 334 records counting 460,730,096 parameters, a 27-block
+1,152-wide tower at patch 16 with `clip.projector_type qwen3vl_merger`. Apache 2.0 in the header and both repositories.
+**`quokka` is not in `src/llama-arch.cpp` on master**, read today, and the GGUF card says so itself: a stock build stops
+at `unknown model architecture: 'quokka'`. Maincode ships `llama.cpp/0001-quokka-architecture.patch` against `b13085` in
+the GGUF repository, vLLM and SGLang plugins, and prebuilt `llama-server` images, all from
+[MaincodeHQ/matilda-quokka](https://github.com/MaincodeHQ/matilda-quokka). That is something a reader can install and
+build, which is why this one is a row where GigaChat4 and Solar-Open2 were a no.
+
+**Nobody rents it and Artificial Analysis does not list it**, so it is priced as Qwen3.8 27B, the model its front
+layers, tokenizer and image tower come from: none of OpenRouter's 488 models today is this one, Maincode publishes no
+price per token, and `/models/matilda-quokka-1`, `/models/matilda-quokka`, `/models/matilda-quokka-1-40b` and
+`/models/quokka-1` all answered 404.
+
+**Four new names, none addable today.** `LoyalAI/Pack-of-Pups` (2026-12-17, 233 likes, Apache 2.0) is a ternary
+`qwen4_moe` finetune of Qwen4-35B-A3B that ships `.tern` lookup files rather than safetensors, with five third-party
+GGUFs already; worth a read next, since the base is a row here.
+`nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16` (2026-12-20, licence other) is the ungated successor to the Dory 1.0 the
+queue lists as gated, `dory2` in Transformers, and NVIDIA's own GGUF repository went up today with no downloads yet.
+`third-intelligence/edama-petit-0.1-31b-a3b` (2026-12-14, Apache 2.0) is a Japanese `nemotron_h` 31B-A3B with the
+publisher's own GGUFs at 12,003 downloads. `allenai/Olmo-Research-Preview-72B-A4B-Base` (2026-12-15) is `olmo3moe`,
+gated for manual approval, base only and licence other, so it is out on two counts.
+
+**Searched:** the queries this file lists, Hugging Face's newest `text-generation` feed and its trending feed, four
+GGUF-repository searches, both Matilda Quokka cards in full with `config.json`, `model.safetensors.index.json` and the
+headers of the Q4_K_M and the projector, llama.cpp master's architecture table, OpenRouter's 488 models and the
+Qwen3.8 27B endpoint list, and artificialanalysis.ai.
 
 ### 2026-12-21 · Relic-Y2K 20B is a row, and a model of an unusual width has no four-bit file
 

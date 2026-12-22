@@ -6181,5 +6181,84 @@
       "https://gr.inc/releases/relic"
     ],
     "TODO": "Capability ratings needed. Weights are ngxson/Relic-Y2K-20B-Chat-GGUF's Relic-Y2K-20B-Chat-Q4_K_M.gguf, 14,976,230,976 bytes read 2026-12-21 by a ranged request for the first 30 MB of it, of which 14,971,225,600 is tensors and 5,005,376 the header, so the figure checks itself to the byte. Its 553 tensor records count 20,356,438,400 parameters, which is exactly the safetensors total the base repository's API reports, and 14,971,225,600 bytes over them is 5.88 bits a parameter. general.file_type is 15, which is Q4_K_M, and the recipe is 251 Q5_0 tensors, 51 Q8_0, 50 Q4_K and 201 F32 norms: every tensor whose first dimension is 4,480 or 22,400 falls off the 256-block K-quants, and only blk.N.attn_output.weight at 8,192 by 4,480 keeps one. ultimatechris/Relic-Y2K-20B-Chat-GGUF states the same mechanism on its card, counts 301 of 553 tensors substituted in every file, and publishes measurements.csv: this file at 5.89 bits, perplexity 9.2705 against the BF16's 9.2196, KL mean 0.006873 and top-1 agreement 95.769%, beside its own imatrix Q4_K_M of 14,976,231,200 bytes at the same size and tensor mix with KL mean 0.005671 and 96.133%, and IQ4_XS of 11,736,366,880 bytes at 4.61 bits with KL mean 0.009351 and 95.091%, measured with llama-perplexity on 32 chunks of 2,048 tokens of WikiText-2. Its Q3_K_M is 12,425,964,320 bytes with a worse KL than the smaller IQ4_XS, which is why this row's note says there is no useful three-bit build. bartowski/GeneralReasoning_Relic-Y2K-20B-Chat-GGUF went up 2026-12-21 with a full ladder and its Q4_K_M is 15,564,007,360 bytes, 6.11 bits a parameter over the same 553 records, because it lifts half the attention query tensors to Q8_0; it is not what this row prices. Dense, so active_params_b is params_b. The cache geometry is the priced file's own header: general.architecture aion, block_count 50, embedding_length 4480, feed_forward_length 22400, attention.head_count 64, attention.head_count_kv 8, attention.key_length and value_length both 128, attention.sliding_window 1024, attention.sliding_window_pattern true on 40 layers and false on the 10 at every fifth, rope.freq_base 1000000 with freq_base_swa 10000, context_length 131072, vocab 131072. config.json agrees on every one, names the same 10 full_attention layers in layer_types, and max_position_embeddings is 131072. It runs and converts on a stock build: src/llama-arch.cpp on master registers aion at line 39, src/models/aion.cpp loads its hparams and rope schedule, src/models/models.h declares llama_model_aion as a subclass of llama_model_qwen3, and conversion/__init__.py maps Y2kSwaForCausalLM to aion, all four read 2026-12-21. Text only: config.json has no vision config and no repository behind this row publishes a projector. Rented from the publisher rather than from OpenRouter, which is a first here; the price is stated on General Reasoning's own release page and the model card repeats it. Artificial Analysis lists no page for it: /models/relic-y2k-20b-chat, /models/relic-y2k-20b and /models/relic-y2k all answered 404 on 2026-12-21. The card's own benchmark tables are the publisher's and are used for no figure on this page beyond the two MMLU scores the note quotes as the publisher's figures."
+  },
+  {
+    "id": "matilda-quokka-1-40b-q4",
+    "display_name": "Matilda Quokka 1",
+    "family": "Matilda",
+    "generation": "current",
+    "params_b": 39.1,
+    "active_params_b": null,
+    "quantisation": "Q4_K_M",
+    "weights_gb": 24.6,
+    "kv_cache_gb_per_8k": 0.805,
+    "architecture": {
+      "n_layers": 96,
+      "n_kv_heads": 4,
+      "head_dim": 256,
+      "full_attention_layers": 24,
+      "sliding_window_layers": 0,
+      "note": "Hybrid: three Gated DeltaNet layers to every full-attention one, so 24 of the 96 hold a growing cache and the other 72 keep a recurrent state of a fixed size, about 224 MiB between them however long the conversation runs. Each of the 24 caches 4,096 bytes a token, at 4 KV heads by a 256-wide head, which is 98,304 bytes a token across the model, or 96 KiB a token: 3.22 GB at 32k, and the full 256k window costs 25.77 GB against 24.60 GB of weights, which the cache passes at about 250,000 tokens. The GGUF header and config.json agree on every one of those counts, and Maincode's own card states the same 96 KiB a token and 224 MiB of state."
+    },
+    "vision": {
+      "reads_images": true,
+      "projector_gb": 0.93,
+      "projector_bytes": 927607072,
+      "projector_file": "Matilda-Quokka-1-40B-mmproj-F16.gguf",
+      "projector_source_url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B-GGUF",
+      "source_url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B",
+      "checked": "2026-12-22"
+    },
+    "needs_patched_runtime": {
+      "architecture": "quokka",
+      "loads_in": "Maincode's own quokka patch for llama.cpp",
+      "loads_in_url": "https://github.com/MaincodeHQ/matilda-quokka",
+      "master_url": "https://github.com/ggml-org/llama.cpp/blob/master/src/llama-arch.cpp",
+      "source_url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B-GGUF",
+      "checked": "2026-12-22"
+    },
+    "capabilities": {
+      "summarisation": "unknown",
+      "translation": "unknown",
+      "everyday_coding": "unknown",
+      "complex_reasoning": "unknown",
+      "agentic": "unknown"
+    },
+    "capability_note": "Not yet rated: released after our last ratings pass. Maincode's 40B reasoning model, and the first one here assembled out of other models' layers rather than pretrained: the front layers of Qwen3.8-27B and the rear layers of Qwen3.6-27B are stacked into one 96-layer model, with a new Relay layer between them that maps the hidden state of the front part into what the rear part expects, and the whole thing is then trained as one model. Maincode puts the base at about 8,800 GPU-hours, against the hundreds of times more that pretraining the same shape would take. What a buyer gets is a 39.1B dense model built from two 27B ones: 24.60 GB of weights at Maincode's own Q4_K_M, every byte of which a token reads, so it runs at a 39B model's speed and not a 27B one's. The cache is cheap for something this deep, because only 24 of the 96 layers hold one and the other 72 keep a fixed recurrent state: 32k of context costs 3.22 GB, and the weights plus the longest context the model takes come to about 50 GB. It reads images as well as text. Thinking is on by default, at three depths, and the chat template can turn it off. A quarter of a gigabyte of the file is a head that drafts the next token for speculative decoding, which llama.cpp loads only when you start it with --spec-type draft-mtp, so a machine running the model the ordinary way has 0.26 GB more room than the figures here give it. Nobody rents these weights, so the rented side of every sum on this page is Qwen3.8 27B, the model its front layers, tokenizer and image tower come from. The licence is Apache 2.0.",
+    "cloud_equivalent": {
+      "name": "Qwen3.8 27B",
+      "input_price_per_mtok": 0.039,
+      "output_price_per_mtok": 1.25,
+      "source": "OpenRouter, cheapest active endpoint",
+      "source_url": "https://openrouter.ai/qwen/qwen3.8-27b",
+      "is_exact_match": false,
+      "checked": "2026-10-29",
+      "stand_in": true,
+      "stand_in_for": "qwen3.8-27b-q4",
+      "stand_in_basis": "base_model",
+      "note": "Nobody rents Matilda Quokka 1 by the token: it is on none of OpenRouter's 488 models today, and Maincode publishes no price per token of its own. It is priced as Qwen3.8 27B, which supplies its front layers, its tokenizer and its image tower, and is the cheaper of the two models it was built from."
+    },
+    "license": "Apache 2.0",
+    "max_context_tokens": 262144,
+    "max_context_note": "256k native, which config.json and the GGUF header both state; Maincode has not measured quality beyond a prompt plus 64,000 output tokens",
+    "frontier_equivalent": {
+      "tier": null,
+      "score": null,
+      "score_note": null,
+      "estimated": null,
+      "basis": "Not listed on the Artificial Analysis index.",
+      "url": null,
+      "checked": "2026-12-22",
+      "index_version": "v4.3"
+    },
+    "sources": [
+      "https://huggingface.co/Maincode/Matilda-Quokka-1-40B",
+      "https://huggingface.co/Maincode/Matilda-Quokka-1-40B/raw/main/config.json",
+      "https://huggingface.co/Maincode/Matilda-Quokka-1-40B-GGUF",
+      "https://github.com/MaincodeHQ/matilda-quokka",
+      "https://github.com/ggml-org/llama.cpp/blob/master/src/llama-arch.cpp",
+      "https://openrouter.ai/qwen/qwen3.8-27b"
+    ],
+    "TODO": "Capability ratings needed. Weights are Maincode/Matilda-Quokka-1-40B-GGUF's own Matilda-Quokka-1-40B-Q4_K_M.gguf, 24,596,712,928 bytes read 2026-12-22 by a ranged request for the first 40 MB of it, of which 24,585,700,352 is tensors and 11,012,576 the header, so the figure checks itself to the byte against the repository's content-length. Its 1,148 tensor records count 39,523,515,648 parameters at 4.98 bits each, high for a Q4_K_M because the embedding and output tables are untied and 2.54B of the parameters sit in them over a 248,320-token vocabulary, with output.weight at Q6_K; the recipe is otherwise a stock Q4_K_M, with 49 of the 97 ffn_down and 13 of the 25 attn_v tensors lifted to Q6_K, and relay.weight and relay.bias kept at F32 as both cards say. params_b is the 39,098,816,256 the table counts outside blk.96, the prediction head, which the card states as 39.1B; the head adds 424,699,392 parameters in 263,313,408 bytes, the 0.26 GB the GGUF card states it adds to the Q4 and smaller files, and llama.cpp loads it only under --spec-type draft-mtp. weights_gb is the whole file, which is the safe side of that by 0.26 GB. The base repository's model.safetensors.index.json totals 80,020,930,528 bytes, which is twice 39,984,245,744 parameters plus the 52,439,040 extra bytes the F32 relay costs over BF16: less the 460,730,096 of the image tower, that is the GGUF's own 39,523,515,648 to the parameter. Dense: no expert tensors in the file and no expert count in the header, so a token reads all of it and active_params_b is null. The cache geometry is the priced file's own header: general.architecture quokka, block_count 97 with the 97th the prediction head, embedding_length 5120, feed_forward_length 17408, attention.head_count 24, attention.head_count_kv 4, attention.key_length and value_length both 256, attention.recurrent_layers true on 72 layers and false on the 24 at every fourth plus the head, full_attention_interval 4, relay_after_layer 43, ssm.conv_kernel 4, ssm.state_size 128, ssm.group_count 16, ssm.inner_size 6144, rope.freq_base 10000000, context_length 262144, vocab 248320. config.json agrees on every one and its layer_types names the same 24 full_attention layers. The 224 MiB of recurrent state and the 96 KiB a token are the GGUF card's own figures, and 96 KiB is 24 layers at 2 by 4 KV heads by 256 by 2 bytes to the byte. Vision is the Quokka image tower, 333 tensors under model.image_tower in the base repository's index and Qwen3.8-27B's own encoder kept unchanged; the projector is Matilda-Quokka-1-40B-mmproj-F16.gguf, 927,607,072 bytes over 334 records counting 460,730,096 parameters, a 27-block 1,152-wide tower at patch 16 with clip.projector_type qwen3vl_merger. No released llama.cpp opens the file: quokka is absent from src/llama-arch.cpp on master, read 2026-12-22, and the GGUF card says a stock build stops at unknown model architecture: 'quokka'; Maincode ships 0001-quokka-architecture.patch against b13085 in the GGUF repository, plus vLLM and SGLang plugins and prebuilt llama-server images, from github.com/MaincodeHQ/matilda-quokka. Artificial Analysis lists no page for it: /models/matilda-quokka-1, /models/matilda-quokka, /models/matilda-quokka-1-40b and /models/quokka-1 all answered 404 on 2026-12-22. The price is Qwen3.8 27B's row, read 2026-10-29 and not re-read here; today's endpoint list has 24 active endpoints with the cheapest input at $0.035 (Darkbloom, fp4) and the cheapest output at $1.05 (StreamLake), and no endpoint cheapest on both. The card's benchmark tables are Maincode's own and no figure on this page comes from them."
   }
 ]

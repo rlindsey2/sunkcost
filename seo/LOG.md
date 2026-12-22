@@ -104,7 +104,18 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       disk, 4,224 bytes of cache a token, and a `deepseek41` build every released llama.cpp opens. A token reads 10.76 GB of
       it where `weights_gb × active/params` gives 7.21, so it waits on Ryan's line beside Nanbeige4.3-3B. **Whittle-Next-27B-A3B went in on 2026-12-17**, at Q4_K_M rather than the
       NVFP4 the queue named, which is worth remembering: the file a candidate entry picks is not always the file to price.
-      **NemoChonk Nano 95B-A7B is out on `src/fit.ts`, read in full on 2026-12-18** (seo/MODEL-WATCH.md): the GGUFs arrived, `nemochonk` is on master, every field is in hand off the MXFP4 file's 1,075 records, and a token reads 9.57 GB of it where the formula gives 3.70, because the routed experts are MXFP4 at 4.25 bits a parameter and the trunk around them is BF16 at 16.2. No published build escapes it: unsloth's UD-Q4_K_XL reads 66% fast and ggml-org's IQ2_M 131%. It joins Nanbeige4.3-3B and DeepSeek V4.1-Flash-1214 on Ryan's line. **Muse Glimmer 1.5 30B went in on 2026-12-19**, priced at Meta's own quantisation-aware INT4 rather than any quantiser's Q4_K_M, which is the 2026-12-17 lesson a second time: the file a candidate entry would pick is not always the file to price. SmolSwarm-9B went in on 2026-12-20. Relic-Y2K 20B went in on 2026-12-21, and what it found is worth carrying to the next read: a hidden size not divisible by 256 pushes a whole file off the K-quants, so a four-bit label on a model of an unusual width is a claim to check against the header rather than believe. **`Maincode/Matilda-Quokka-1-40B` is the front of the queue now, and is a decision, not a read** (2026-12-14, Apache 2.0, own GGUFs at 12,976 downloads, `Q4_K_M` 24,333,398,592 bytes with an F16 projector): master has no `quokka` and the publisher ships `llama.cpp/0001-quokka-architecture.patch` in the same repository, which is the `needs_patched_runtime` shape Raon-1 nano already uses rather than the flat no GigaChat4 and Solar-Open2 got. `mistralai/NemoChonk-Flash-422B-A24B-Preview` (2026-12-16) is the Nano's bigger sibling and waits behind the same `src/fit.ts` line. Then `perplexity-ai/hydra-1-flash` is `glm5-next` with 288 experts and a vision config, carried by master but quantised only by Xylolabs, and `nvidia/Nemotron-Labs-Cascade-3-30B-A3B` (2026-12-18) is `nemotron_h` with 128 experts, licence "other", and one 171-download third-party GGUF, so both wait on bartowski, unsloth or ggml-org. `PrimeIntellect/INTELLECT-4` (2026-12-18) is `deepseek_v4` with no GGUF at all.
+      **NemoChonk Nano 95B-A7B is out on `src/fit.ts`, read in full on 2026-12-18** (seo/MODEL-WATCH.md): the GGUFs arrived, `nemochonk` is on master, every field is in hand off the MXFP4 file's 1,075 records, and a token reads 9.57 GB of it where the formula gives 3.70, because the routed experts are MXFP4 at 4.25 bits a parameter and the trunk around them is BF16 at 16.2. No published build escapes it: unsloth's UD-Q4_K_XL reads 66% fast and ggml-org's IQ2_M 131%. It joins Nanbeige4.3-3B and DeepSeek V4.1-Flash-1214 on Ryan's line. **Muse Glimmer 1.5 30B went in on 2026-12-19**, priced at Meta's own quantisation-aware INT4 rather than any quantiser's Q4_K_M, which is the 2026-12-17 lesson a second time: the file a candidate entry would pick is not always the file to price. SmolSwarm-9B went in on 2026-12-20. Relic-Y2K 20B went in on 2026-12-21, and what it found is worth carrying to the next read: a hidden size not divisible by 256 pushes a whole file off the K-quants, so a four-bit label on a model of an unusual width is a claim to check against the header rather than believe. **Matilda Quokka 1 went in on 2026-12-22**, as the `needs_patched_runtime` yes that entry set up, and it carries a
+      lesson: the 24,333,398,592 bytes this item quoted for its `Q4_K_M` were right when they were read and wrong by the
+      time it was priced, because the publisher added a prediction head to every text file on 2026-12-21 and left the model
+      weights alone. A byte count in a candidate entry is a reading of a file on a day, not a property of the model.
+      **`LoyalAI/Pack-of-Pups` is the front of the queue now** (2026-12-17, Apache 2.0, 233 likes): a ternary `qwen4_moe`
+      finetune of Qwen4-35B-A3B, which is a row here, shipping `.tern` lookup files of its own and already carrying five
+      third-party GGUFs, the best read at 16,103 downloads. Behind it, `third-intelligence/edama-petit-0.1-31b-a3b`
+      (2026-12-14, Apache 2.0, `nemotron_h` 31B-A3B, Japanese and English) has the publisher's own GGUFs at 12,003
+      downloads, and `nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16` (2026-12-20, licence other) is the ungated successor to
+      the Dory 1.0 named above, with NVIDIA's own GGUF repository up on 2026-12-22 and nothing in it downloaded yet.
+      **`allenai/Olmo-Research-Preview-72B-A4B-Base` is out**: gated for manual approval, base only, and `olmo3moe` is
+      carried by a Transformers plugin of its own rather than by master. `mistralai/NemoChonk-Flash-422B-A24B-Preview` (2026-12-16) is the Nano's bigger sibling and waits behind the same `src/fit.ts` line. Then `perplexity-ai/hydra-1-flash` is `glm5-next` with 288 experts and a vision config, carried by master but quantised only by Xylolabs, and `nvidia/Nemotron-Labs-Cascade-3-30B-A3B` (2026-12-18) is `nemotron_h` with 128 experts, licence "other", and one 171-download third-party GGUF, so both wait on bartowski, unsloth or ggml-org. `PrimeIntellect/INTELLECT-4` (2026-12-18) is `deepseek_v4` with no GGUF at all.
 
 - [ ] **Half the table's rented prices were read on one day fifty days ago.** 48 of the 98 rows carry
       `cloud_equivalent.checked` 2026-10-29 and a `source` that says only "OpenRouter, cheapest active endpoint",
@@ -113,6 +124,13 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       cheapest, and the output price they printed was 56% above the one to pay. A sweep is 48 reads of OpenRouter's
       per-model endpoint list, a few rows a run, and each one should name the endpoint and its precision the way the
       seven moved today now do.
+      **Qwen3.8 27B's list was read on 2026-12-22 and deliberately not applied, because it shows the rule has a hole.**
+      Its 24 active endpoints put the cheapest input at $0.035 (Darkbloom, fp4) and the cheapest output at $1.05
+      (StreamLake, no precision stated); the row's $0.039 and $1.25 are neither and nobody is cheapest on both. Picking
+      cheapest output would print $0.175 of input, where at this site's default of 15 input tokens to each output one the
+      cheapest of the 24 bills is Near AI's $0.04 and $1.35 at fp8, about half that. Every row the rule has moved so far
+      had a near-flat input price, so the two readings agreed; this is the first where they do not. Settle it before the
+      sweep moves a row whose two prices disagree. Matilda Quokka 1 holds this price unchanged and says so in its TODO.
 
 - [ ] **`needs_patched_runtime` is held by its own shape and by nothing outside it.** The field went in 2026-12-09 on
       Raon-1 nano and holds five strings, a date and both links against the row's Sources, and the build check holds the page
@@ -300,15 +318,15 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
 
 ## Runs
 
-### 2026-12-21 — Relic-Y2K 20B is a row, and its four-bit file is not four bits
-`relic-y2k-20b-q4` is in `data/models.json`: General Reasoning's 20B, trained only on text written before 2000, priced at
-ngxson's `Relic-Y2K-20B-Chat-Q4_K_M.gguf`, 14,976,230,976 bytes over 553 tensor records counting 20,356,438,400
-parameters, the base repository's safetensors total to the parameter. That is **5.88 bits a parameter from a file named
-Q4_K_M**: hidden size 4,480 and feed-forward 22,400 are not divisible by 256, so 302 of the 352 weight tensors fall off
-the K-quants onto Q5_0 and Q8_0 and only the 50 attention output tensors at 8,192 wide keep one. ultimatechris's
-`measurements.csv` prices the whole ladder and is where the note's IQ4_XS figures come from. 10 of 50 layers grow at
-4,096 bytes each: 1.51 GB at 32k, 5.54 GB at the 128k ceiling against 14.98 GB of weights. **Rented from the publisher, a
-first here**: $0.10 and $0.30 on the GR API, exact, where OpenRouter's 487 models carry none. Straight to main;
-`/compare/apriel-1-6-15b-thinker-q4-vs-muse-glimmer-1-5-30b-qat-q4/` 301s to the Meta row the new one displaces at 32k.
-Verified: validate, 497 tests, the build clean at 418 pages, both new pages read rendered. Watch done to 2026-12-21,
-nothing new since 2026-12-18. Next: `Maincode/Matilda-Quokka-1-40B`, a `needs_patched_runtime` decision, not a read.
+### 2026-12-22 — Matilda Quokka 1 is a row, and its 96 layers are two 27B models stacked
+`matilda-quokka-1-40b-q4` is in `data/models.json`: Maincode's 40B, the front layers of Qwen3.8-27B and the rear layers
+of Qwen3.6-27B stacked with a float32 Relay layer between them and trained as one model, which the base repository's own
+NOTICE names. Priced at the publisher's `Matilda-Quokka-1-40B-Q4_K_M.gguf`, 24,596,712,928 bytes over 1,148 tensor
+records counting 39,523,515,648 parameters at **4.98 bits**, high for a Q4_K_M because an untied embedding and output
+pair holds 2.54B of them. `params_b` is the 39,098,816,256 outside `blk.96`, the prediction head llama.cpp loads only
+under `--spec-type draft-mtp`; the base safetensors index totals to the same parameter. 24 of 96 layers cache 4,096 bytes
+a token, 96 KiB across the model: 3.22 GB at 32k, 25.77 GB at the 256k ceiling against 24.60 GB of weights. **The
+`needs_patched_runtime` decision came out yes**: master has no `quokka` and Maincode ships the patch, the engine plugins
+and prebuilt images itself, Raon-1 nano's shape rather than GigaChat4's flat no. Priced as Qwen3.8 27B. Straight to main;
+`/compare/qwen3-32b-q4-vs-nanbeige4-3-33b-q4/` 301s to the Nanbeige row it displaces by 0.05 GB. Verified: validate, 497
+tests, the build clean at 419 pages, both new pages read rendered. Watch done to 2026-12-22. Next: `LoyalAI/Pack-of-Pups`.

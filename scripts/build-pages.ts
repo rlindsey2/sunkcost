@@ -7964,6 +7964,11 @@ const RETIRED_PAGES: [from: string, to: string][] = [
   // Glimmer 1.5 30B's 16.21, so it is that row's nearest model of another family. Apriel
   // 1.6 15B Thinker at 15.23 held the place until today and keeps its Liquid pair.
   ['/compare/apriel-1-6-15b-thinker-q4-vs-muse-glimmer-1-5-30b-qat-q4/', '/models/muse-glimmer-1.5-30b-qat-q4/'],
+  // 2026-12-22: Matilda Quokka 1 needs 27.82 GB at 32k, 0.05 above Nanbeige4.3 33B's 27.77,
+  // so the nearest model of another family to the Nanbeige row is Matilda rather than the
+  // Qwen3-32B at 28.35 it had been paired with. Qwen3-32B's own nearest was already the
+  // DeepSeek R1 distill at 28.44 and it keeps that pair.
+  ['/compare/qwen3-32b-q4-vs-nanbeige4-3-33b-q4/', '/models/nanbeige4.3-33b-q4/'],
 ];
 const redirectLines = ([from, to]: [string, string]) => `${from.replace(/\/$/, '')} ${to} 301\n${from} ${to} 301`;
 const redirectsTxt = `${[...PARENT_REDIRECTS, ...RETIRED_PAGES].map(redirectLines).join('\n')}\n`;
