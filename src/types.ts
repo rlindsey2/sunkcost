@@ -196,15 +196,27 @@ export interface ModelNeedsPatchedRuntime {
    * Every GGUF names its own architecture, and llama.cpp loads a file only where that
    * name is in its own table; a publisher who converts weights with a branch of their
    * own ships a file whose name master has never heard of, and a stock build stops at
-   * `unknown model architecture` before it reads a tensor. The memory figures are the
+   * `unknown model architecture` before it reads a tensor. An unknown name is not the
+   * only way a released build refuses a file, though: Loyal 6GB declares an architecture
+   * master does carry and a Hadamard sign mode its loader does not, so `refusal` says
+   * what master will not take and `refuses_at` quotes the line it stops on, and the
+   * page states both rather than one reason for every row. The memory figures are the
    * file's own and do not change with the build that reads it, so the row stays and the
    * page says what loads it. Absent on every row whose file a released build opens.
    */
   architecture: string;
+  /**
+   * What master will not take, as a clause that follows "and" in the page's own sentence:
+   * lower case, no closing stop, plain text, no figures. "that name is not in llama.cpp's
+   * own architecture table" for a name master has never carried.
+   */
+  refusal: string;
+  /** the line a released build stops on, quoted from llama.cpp's own source */
+  refuses_at: string;
   /** what does load the file, named the way a reader would go and find it */
   loads_in: string;
   loads_in_url: string;
-  /** llama.cpp's own architecture table, where the name is not */
+  /** the file in llama.cpp's own source that refuses this one */
   master_url: string;
   /** where the conversion was read: usually the GGUF repository's own card */
   source_url: string;

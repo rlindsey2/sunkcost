@@ -2432,12 +2432,15 @@ function checkPatchedRuntime() {
     if (!page) continue;
     const text = words(page.html);
     const r = m.needs_patched_runtime;
-    const says = /unknown model architecture/.test(text);
+    const says = /a released build stops at/.test(text);
     if (!r) {
       if (says) problems.push(`${page.path} says a stock llama.cpp refuses this file and the row states no such fault`);
       continue;
     }
     if (!says) problems.push(`${page.path} prices a file no llama.cpp release opens and does not say so`);
+    if (!text.includes(r.refuses_at)) {
+      problems.push(`${page.path} says a released build refuses this file and does not quote the line it stops on`);
+    }
     if (!text.includes(r.architecture)) {
       problems.push(`${page.path} says the architecture is not in llama.cpp's table and does not name it`);
     }
@@ -7969,6 +7972,10 @@ const RETIRED_PAGES: [from: string, to: string][] = [
   // Qwen3-32B at 28.35 it had been paired with. Qwen3-32B's own nearest was already the
   // DeepSeek R1 distill at 28.44 and it keeps that pair.
   ['/compare/qwen3-32b-q4-vs-nanbeige4-3-33b-q4/', '/models/nanbeige4.3-33b-q4/'],
+  // 2026-12-23: Loyal 6GB needs 8.31 GB at 32k, which lands between Gemma 4 12B's 7.99 and
+  // Mellum2.1 12B-A2.5B's 8.58, so it is now the nearest model of another family to each of
+  // them and the pair those two made is two pairs.
+  ['/compare/gemma-4-12b-q4-vs-mellum2-1-12b-a2-5b-q4/', '/models/gemma-4-12b-q4/'],
 ];
 const redirectLines = ([from, to]: [string, string]) => `${from.replace(/\/$/, '')} ${to} 301\n${from} ${to} 301`;
 const redirectsTxt = `${[...PARENT_REDIRECTS, ...RETIRED_PAGES].map(redirectLines).join('\n')}\n`;

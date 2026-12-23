@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-22
+Last checked: 2026-12-23
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,60 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-23 · Loyal 6GB is a row: a 27B in 6.16 GB, and master refuses it over a sign mode
+
+**`loyal-6gb-27b-tq1` is in `data/models.json`.** [LoyalAI/loyal-6gb](https://huggingface.co/LoyalAI/loyal-6gb) went up
+2026-12-16, Apache 2.0, 873 likes and 386,094 downloads, and is **Qwen3.8-27B converted to ternary weights**: almost
+every weight is stored as -1, 0 or +1, which puts the whole model, tokenizer and chat template in one 6.16 GB GGUF.
+Loyal AI calls it a first checkpoint of a model still in training and built for local assistants. It was not on the
+queue — it turned up on Hugging Face's own likes-this-week list beside `LoyalAI/Pack-of-Pups`, which was the front of
+the queue and stays there.
+
+**The file is the publisher's own `loyal-6gb.gguf`, 6,163,839,520 bytes**, the repository's content-length and the
+card's own figure. Read by a ranged request for the first 15 MB: its 851 tensor records count **26,895,998,464
+parameters** in 6,152,718,336 bytes under an 11,121,184-byte header, which totals to the file size to the byte. That
+is **1.833 bits a parameter**, the lowest on this site — 24,326,963,200 parameters at TQ1_0 come to 5.13 GB,
+`output.weight` at Q3_K over a 248,320-token vocabulary to 0.55 GB, `token_embd.weight` at Q2_K to 0.42 GB, and 96
+F16 and 320 F32 tensors to the rest, each the card's own breakdown to the hundredth. `general.file_type` is 36,
+which is `LLAMA_FTYPE_MOSTLY_TQ1_0` in `llama.h`.
+
+**`block_count` is 65 and there is no `blk.64` in the file at all.** `nextn_predict_layers` is 1, so the declared
+65th block is a prediction head, and unlike Matilda Quokka 1 and Sage-Evolve 35B this file ships none of it: the head
+is absent rather than unloaded, so `params_b` is every tensor the file carries and nothing is left out.
+
+**The cache is the base model's.** The header reads `general.architecture qwen35`, `embedding_length` 5120,
+`feed_forward_length` 17408, `attention.head_count` 24, `head_count_kv` 4, `key_length` and `value_length` 256,
+`full_attention_interval` 4, `context_length` 262144, and `attention.recurrent_layers` false on the 16 blocks at
+every fourth one of the 64 the file carries. 16 layers at 2 by 4 KV heads by 256 by 2 bytes is 65,536 bytes a token,
+the 0.537 GB per 8k the three other builds of this base already carry: 2.15 GB at 32k, 17.18 GB at the full 256k
+window against 6.16 GB of weights, which the cache passes at about 94,000 tokens.
+
+**Text only, and the parameter count proves it.** 26,895,998,464 is the two Ternary Bonsai rows' 27.36B less the
+460,730,096 of Qwen3.8-27B's image tower, to the parameter. The repository publishes one GGUF and no projector, the
+file holds no vision tensor, and its `pipeline_tag` is `text-generation`, so `vision` is null.
+
+**`needs_patched_runtime` came out yes for a new reason, and the field had to grow to say it.** `qwen35` is in
+`src/llama-arch.cpp` on master at line 46, read today, so the unknown-architecture ruling the other two rows carry
+does not apply. What master refuses is the sign mode: `load_hparams_hadamard` in `src/llama-model.cpp` throws on any
+`prism.hadamard.sign_mode` but `identity` or `explicit`, and this header declares `explicit-post`. Loyal AI ships
+`runtime/llama-cpp-explicit-post.patch` against commit `1f1e6cb26a478c772d8d1c1d456f62ecd1a3be6c`, 352 lines over
+nine files, which widens that check and adds TQ1_0 CUDA kernels of its own. The lesson for the field: a released
+build has more than one line to stop on, and the two rows already carrying the field asserted the common one by
+template rather than by reading. `refusal` and `refuses_at` now say which, per row.
+
+Nobody rents it (none of OpenRouter's 489 models today), so it is priced as Qwen3.8 27B, its base, on that row's
+2026-10-29 figures. Artificial Analysis lists no page for it: `/models/loyal-6gb`, `/models/loyal-6gb-27b`,
+`/models/loyal-ai-6gb` and `/models/loyal` all answered 404. `loyal.ai/6gb`, which the card links, answers 403 from
+here, so every figure above is off the repository.
+
+**Also seen today and not taken.** `LoyalAI/Pack-of-Pups` (2026-12-17, Apache 2.0, 287 likes, 2,756 downloads) is
+still the front of the queue: a ternary `qwen4_moe` finetune of Qwen4-35B-A3B that ships no GGUF of its own, only
+128 `.tern` lookup files, four `experts-*` and four `expert-steps-*` safetensors shards, a `pack.json` and an
+`unpack.py`, so the file to price is one of the third-party GGUFs. Nothing else on Hugging Face's likes-this-week
+list is new since yesterday's read: NemoChonk Nano and Flash, Muse Glimmer 1.5, DeepSeek V4.1-Flash-1214,
+Qwen4-35B-A3B, Nemotron-Labs-Cascade-3, hydra-1-flash, Relic-Y2K and SmolSwarm are all either rows here already or
+already ruled on in the backlog.
 
 ### 2026-12-22 · Matilda Quokka 1 is a row, and its 96 layers are two 27B models stacked
 

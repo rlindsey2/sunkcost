@@ -3503,6 +3503,11 @@ describe('a file no llama.cpp you can install will open', () => {
       for (const said of [words(patchedRuntimeSpec(m)!), patchedRuntimeLede(m)!]) {
         expect([m.id, said.includes(r.architecture)]).toEqual([m.id, true]);
         expect([m.id, said.includes(r.loads_in)]).toEqual([m.id, true]);
+        // the line a released build stops on is the point of the sentence, and it is the
+        // row's own: an unknown architecture is one way a file is refused and not the only
+        // one, so neither the page nor this test may assume that message for every row
+        expect([m.id, said.includes(r.refuses_at)]).toEqual([m.id, true]);
+        expect([m.id, said.includes(r.refusal)]).toEqual([m.id, true]);
         expect([m.id, said.endsWith('.')]).toEqual([m.id, true]);
         for (const bad of ['undefined', 'NaN', 'null', '  ']) {
           expect([m.id, bad, said.includes(bad)]).toEqual([m.id, bad, false]);
@@ -3511,8 +3516,6 @@ describe('a file no llama.cpp you can install will open', () => {
       const spec = patchedRuntimeSpec(m)!;
       expect([m.id, spec.includes(r.loads_in_url)]).toEqual([m.id, true]);
       expect([m.id, spec.includes(r.master_url)]).toEqual([m.id, true]);
-      // the error a reader meets is the point of the sentence, so it is in it
-      expect([m.id, spec.includes('unknown model architecture')]).toEqual([m.id, true]);
     }
   });
 
@@ -3521,6 +3524,9 @@ describe('a file no llama.cpp you can install will open', () => {
       const r = m.needs_patched_runtime!;
       expect([m.id, /^\S+$/.test(r.architecture)]).toEqual([m.id, true]);
       expect([m.id, /^\d{4}-\d{2}-\d{2}$/.test(r.checked)]).toEqual([m.id, true]);
+      // the clause is dropped into the middle of a sentence in both forms
+      expect([m.id, /^[a-z]/.test(r.refusal)]).toEqual([m.id, true]);
+      expect([m.id, /[.!?]$/.test(r.refusal)]).toEqual([m.id, false]);
       for (const url of [r.loads_in_url, r.master_url]) {
         expect([m.id, url, (m.sources ?? []).includes(url)]).toEqual([m.id, url, true]);
       }

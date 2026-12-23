@@ -108,9 +108,12 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       lesson: the 24,333,398,592 bytes this item quoted for its `Q4_K_M` were right when they were read and wrong by the
       time it was priced, because the publisher added a prediction head to every text file on 2026-12-21 and left the model
       weights alone. A byte count in a candidate entry is a reading of a file on a day, not a property of the model.
-      **`LoyalAI/Pack-of-Pups` is the front of the queue now** (2026-12-17, Apache 2.0, 233 likes): a ternary `qwen4_moe`
-      finetune of Qwen4-35B-A3B, which is a row here, shipping `.tern` lookup files of its own and already carrying five
-      third-party GGUFs, the best read at 16,103 downloads. Behind it, `third-intelligence/edama-petit-0.1-31b-a3b`
+      **`LoyalAI/Pack-of-Pups` is still the front of the queue** (2026-12-17, Apache 2.0, 287 likes): a ternary `qwen4_moe`
+      finetune of Qwen4-35B-A3B, which is a row here, shipping 128 `.tern` lookup files, eight safetensors shards and an
+      `unpack.py` and no GGUF of its own, so the file to price is one of the third-party builds, the best read at 16,103
+      downloads. **Loyal 6GB went in on 2026-12-23 and it was not on this queue at all**: it came off Hugging Face's own
+      likes-this-week list, beside Pack-of-Pups, at 873 likes and 386,094 downloads a week after release. The watch reads
+      release write-ups and family names; the hub's own weekly list is a third place to look and it found a row here. Behind it, `third-intelligence/edama-petit-0.1-31b-a3b`
       (2026-12-14, Apache 2.0, `nemotron_h` 31B-A3B, Japanese and English) has the publisher's own GGUFs at 12,003
       downloads, and `nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16` (2026-12-20, licence other) is the ungated successor to
       the Dory 1.0 named above, with NVIDIA's own GGUF repository up on 2026-12-22 and nothing in it downloaded yet.
@@ -140,7 +143,10 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       read for it. And `architecture` can say any word — moving `raon1nano` to `raon1` passes everything — because the only
       thing that could contradict it is the GGUF's own header. A ranged read of a header gives both halves in one request
       (seo/MODEL-WATCH.md, 2026-12-08), so a pass over the 93 rows would fill the field and catch a wrong name at once; it is
-      93 reads, so several runs, and the field and the guard are already in.
+      93 reads, so several runs, and the field and the guard are already in. **One half of this shrank on 2026-12-23**:
+      the field said why by template, so all three rows claimed an unknown architecture, and Loyal 6GB's `qwen35` is on
+      master while its sign mode is not. `refusal` and `refuses_at` are per-row now and the build check reads the row's
+      own line, so a wrong reason is no longer free. The other holes in this item are untouched.
 
 - [ ] **A licence's name is held by nothing, and three of the 25 rows that need one cite them.** Six rows that
       pointed at a repository were named on 2026-12-12 and `licenceDeferralFault()` now refuses a deferral, but changing
@@ -317,6 +323,19 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       since the bytes and the file would then disagree with each other.
 
 ## Runs
+
+### 2026-12-23 — Loyal 6GB is a row: a 27B in 6.16 GB, and the refusal is a sign mode, not a name
+`loyal-6gb-27b-tq1` is in `data/models.json`: Loyal AI's ternary conversion of Qwen3.8-27B, 26,895,998,464 parameters in
+one 6,163,839,520-byte GGUF, **1.833 bits a parameter**, the lowest here, and a 27B whose download is smaller than Gemma
+4 12B's at four bits. Read off its own 851 tensor records by a ranged request, tensors plus header totalling to the
+content-length to the byte, and its TQ1_0, Q3_K and Q2_K splits are the card's own. `block_count` is 65 with no `blk.64`
+in the file, so the prediction head is absent rather than unloaded. Cache is the base's, 2.15 GB at 32k. Text only: the
+count is the Bonsai rows' 27.36B less Qwen3.8-27B's image tower, exactly. **`needs_patched_runtime` grew two fields**:
+`qwen35` is on master and what it refuses is `prism.hadamard.sign_mode: explicit-post`, so `refusal` and `refuses_at`
+now say which line a released build stops on in place of the template all three rows asserted; types, validate, guard
+and tests moved with them. `/compare/gemma-4-12b-q4-vs-mellum2-1-12b-a2-5b-q4/` 301s, the new row landing between its
+two sides. Verified: validate, 497 tests, build clean at 421 pages, both new pages read rendered. Watch done to
+2026-12-23. Next: `LoyalAI/Pack-of-Pups`, still the front.
 
 ### 2026-12-22 — Matilda Quokka 1 is a row, and its 96 layers are two 27B models stacked
 `matilda-quokka-1-40b-q4` is in `data/models.json`: Maincode's 40B, the front layers of Qwen3.8-27B and the rear layers

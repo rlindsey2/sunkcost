@@ -4407,6 +4407,8 @@
     },
     "needs_patched_runtime": {
       "architecture": "raon1nano",
+      "refusal": "the architecture table does not carry that name",
+      "refuses_at": "unknown model architecture: 'raon1nano'",
       "loads_in": "KRAFTON's own raon-1-nano branch of llama.cpp",
       "loads_in_url": "https://github.com/krafton-ai/llama.cpp/tree/raon-1-nano",
       "master_url": "https://github.com/ggml-org/llama.cpp/blob/master/src/llama-arch.cpp",
@@ -6211,6 +6213,8 @@
     },
     "needs_patched_runtime": {
       "architecture": "quokka",
+      "refusal": "the architecture table does not carry that name",
+      "refuses_at": "unknown model architecture: 'quokka'",
       "loads_in": "Maincode's own quokka patch for llama.cpp",
       "loads_in_url": "https://github.com/MaincodeHQ/matilda-quokka",
       "master_url": "https://github.com/ggml-org/llama.cpp/blob/master/src/llama-arch.cpp",
@@ -6260,5 +6264,76 @@
       "https://openrouter.ai/qwen/qwen3.8-27b"
     ],
     "TODO": "Capability ratings needed. Weights are Maincode/Matilda-Quokka-1-40B-GGUF's own Matilda-Quokka-1-40B-Q4_K_M.gguf, 24,596,712,928 bytes read 2026-12-22 by a ranged request for the first 40 MB of it, of which 24,585,700,352 is tensors and 11,012,576 the header, so the figure checks itself to the byte against the repository's content-length. Its 1,148 tensor records count 39,523,515,648 parameters at 4.98 bits each, high for a Q4_K_M because the embedding and output tables are untied and 2.54B of the parameters sit in them over a 248,320-token vocabulary, with output.weight at Q6_K; the recipe is otherwise a stock Q4_K_M, with 49 of the 97 ffn_down and 13 of the 25 attn_v tensors lifted to Q6_K, and relay.weight and relay.bias kept at F32 as both cards say. params_b is the 39,098,816,256 the table counts outside blk.96, the prediction head, which the card states as 39.1B; the head adds 424,699,392 parameters in 263,313,408 bytes, the 0.26 GB the GGUF card states it adds to the Q4 and smaller files, and llama.cpp loads it only under --spec-type draft-mtp. weights_gb is the whole file, which is the safe side of that by 0.26 GB. The base repository's model.safetensors.index.json totals 80,020,930,528 bytes, which is twice 39,984,245,744 parameters plus the 52,439,040 extra bytes the F32 relay costs over BF16: less the 460,730,096 of the image tower, that is the GGUF's own 39,523,515,648 to the parameter. Dense: no expert tensors in the file and no expert count in the header, so a token reads all of it and active_params_b is null. The cache geometry is the priced file's own header: general.architecture quokka, block_count 97 with the 97th the prediction head, embedding_length 5120, feed_forward_length 17408, attention.head_count 24, attention.head_count_kv 4, attention.key_length and value_length both 256, attention.recurrent_layers true on 72 layers and false on the 24 at every fourth plus the head, full_attention_interval 4, relay_after_layer 43, ssm.conv_kernel 4, ssm.state_size 128, ssm.group_count 16, ssm.inner_size 6144, rope.freq_base 10000000, context_length 262144, vocab 248320. config.json agrees on every one and its layer_types names the same 24 full_attention layers. The 224 MiB of recurrent state and the 96 KiB a token are the GGUF card's own figures, and 96 KiB is 24 layers at 2 by 4 KV heads by 256 by 2 bytes to the byte. Vision is the Quokka image tower, 333 tensors under model.image_tower in the base repository's index and Qwen3.8-27B's own encoder kept unchanged; the projector is Matilda-Quokka-1-40B-mmproj-F16.gguf, 927,607,072 bytes over 334 records counting 460,730,096 parameters, a 27-block 1,152-wide tower at patch 16 with clip.projector_type qwen3vl_merger. No released llama.cpp opens the file: quokka is absent from src/llama-arch.cpp on master, read 2026-12-22, and the GGUF card says a stock build stops at unknown model architecture: 'quokka'; Maincode ships 0001-quokka-architecture.patch against b13085 in the GGUF repository, plus vLLM and SGLang plugins and prebuilt llama-server images, from github.com/MaincodeHQ/matilda-quokka. Artificial Analysis lists no page for it: /models/matilda-quokka-1, /models/matilda-quokka, /models/matilda-quokka-1-40b and /models/quokka-1 all answered 404 on 2026-12-22. The price is Qwen3.8 27B's row, read 2026-10-29 and not re-read here; today's endpoint list has 24 active endpoints with the cheapest input at $0.035 (Darkbloom, fp4) and the cheapest output at $1.05 (StreamLake), and no endpoint cheapest on both. The card's benchmark tables are Maincode's own and no figure on this page comes from them."
+  },
+  {
+    "id": "loyal-6gb-27b-tq1",
+    "display_name": "Loyal 6GB",
+    "family": "Qwen",
+    "generation": "current",
+    "params_b": 26.9,
+    "active_params_b": 26.9,
+    "quantisation": "TQ1_0",
+    "weights_gb": 6.16,
+    "kv_cache_gb_per_8k": 0.537,
+    "architecture": {
+      "n_layers": 64,
+      "n_kv_heads": 4,
+      "head_dim": 256,
+      "full_attention_layers": 16,
+      "sliding_window_layers": 0,
+      "note": "Hybrid: 48 linear-attention layers; only 16 full-attention layers hold a growing KV cache, 4,096 bytes a layer and 65,536 bytes across the model, which is 64 KiB a token. The ternary conversion left the geometry alone, so this is Qwen3.8 27B's own, and these are the priced file's own header figures: 64 blocks, a full-attention layer every fourth one, four key-value heads and a head width of 256. The full 256k window costs 17.18 GB against 6.16 GB of weights, so on this model the cache passes the weights at about 94,000 tokens."
+    },
+    "vision": null,
+    "needs_patched_runtime": {
+      "architecture": "qwen35",
+      "refusal": "the architecture table carries that name but the loader takes only two Hadamard sign modes, and the one this file declares is neither",
+      "refuses_at": "unsupported prism.hadamard.sign_mode: explicit-post",
+      "loads_in": "the explicit-post patch Loyal AI ships with the weights",
+      "loads_in_url": "https://huggingface.co/LoyalAI/loyal-6gb",
+      "master_url": "https://github.com/ggml-org/llama.cpp/blob/master/src/llama-model.cpp",
+      "source_url": "https://huggingface.co/LoyalAI/loyal-6gb",
+      "checked": "2026-12-23"
+    },
+    "capabilities": {
+      "summarisation": "unknown",
+      "translation": "unknown",
+      "everyday_coding": "unknown",
+      "complex_reasoning": "unknown",
+      "agentic": "unknown"
+    },
+    "capability_note": "Not yet rated: released after our last ratings pass. Loyal AI's local assistant model, and the smallest 27B on this site by a long way: 6.16 GB of weights, where the four-bit build of the same base asks 16.46 GB and the two ternary Bonsai builds of it ask 7.63 and 7.67. At 1.83 bits a parameter it is the least a model here spends on a weight, and a 27B whose download is smaller than Gemma 4 12B's at four bits. Almost every weight is one of three values, minus one, zero or plus one: 24.33B of the 26.90B parameters are stored that way, with the output head at three bits and the token embeddings at two. It is dense, so a token reads the whole 6.16 GB and the speed is a 27B model's rather than a 6 GB model's. The cache is the base model's and it is cheap: only 16 of the 64 layers hold a growing one, 64 KiB a token, so 32k of context costs 2.15 GB and the model's full 256k window 17.18 GB, and the cache passes the weights at about 94,000 tokens. Text only: the image tower the same base carries elsewhere is not in this file and Loyal AI publishes no projector beside it, which is why the parameter count here is lower than the Bonsai rows' by exactly the size of that tower. Thinking is on by default and the chat template can turn it off; Loyal AI asks for a presence penalty of 1.5 for conversations with tool calls. Loyal AI's own runs put it ahead of the full-precision base on their instruction-following and tool-calling tests, and call this the first checkpoint of a model still in training; nobody else has published a measurement, and nobody has placed it on the index the rest of this site is ranked by. No llama.cpp you can install opens the file. Nobody rents these weights, so the rented side of every sum on this page is Qwen3.8 27B, the model it is built on. The licence is Apache 2.0.",
+    "cloud_equivalent": {
+      "name": "Qwen3.8 27B",
+      "input_price_per_mtok": 0.039,
+      "output_price_per_mtok": 1.25,
+      "source": "OpenRouter, cheapest active endpoint",
+      "source_url": "https://openrouter.ai/qwen/qwen3.8-27b",
+      "is_exact_match": false,
+      "checked": "2026-10-29",
+      "stand_in": true,
+      "stand_in_for": "qwen3.8-27b-q4",
+      "stand_in_basis": "base_model",
+      "note": "Nobody rents Loyal 6GB by the token: it is on none of OpenRouter's 489 models today, and Loyal AI publishes no price per token of its own. It is priced as Qwen3.8 27B, the model its weights were converted from, which is the same model at sixteen times the bits a weight."
+    },
+    "license": "Apache 2.0",
+    "max_context_tokens": 262144,
+    "max_context_note": "256k, which the GGUF header states and Loyal AI's own llama-server command line asks for in full",
+    "frontier_equivalent": {
+      "tier": null,
+      "score": null,
+      "score_note": null,
+      "estimated": null,
+      "basis": "Not listed on the Artificial Analysis index.",
+      "url": null,
+      "checked": "2026-12-23",
+      "index_version": "v4.3"
+    },
+    "sources": [
+      "https://huggingface.co/LoyalAI/loyal-6gb",
+      "https://github.com/ggml-org/llama.cpp/blob/master/src/llama-model.cpp",
+      "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "https://openrouter.ai/qwen/qwen3.8-27b"
+    ],
+    "TODO": "Capability ratings needed. Weights are the publisher's own loyal-6gb.gguf, the one GGUF in the repository, 6,163,839,520 bytes read 2026-12-23 by a ranged request for the first 15 MB of it, which is the repository's own content-length and the card's own figure. Its 851 tensor records count 26,895,998,464 parameters in 6,152,718,336 bytes under an 11,121,184-byte header, so the two halves total to the file size to the byte. That is 1.833 bits a parameter: 24,326,963,200 parameters at TQ1_0 come to 5.13 GB, output.weight at Q3_K over a 248,320-token vocabulary to 0.55 GB, token_embd.weight at Q2_K to 0.42 GB, and 96 F16 and 320 F32 tensors to the remaining 0.06 GB, each of which is the card's own breakdown to the hundredth. general.file_type is 36, which is LLAMA_FTYPE_MOSTLY_TQ1_0 in llama.h. params_b is every tensor the file carries: block_count is 65 and nextn_predict_layers 1, but there is no blk.64 in the file at all, so the prediction head is absent rather than unloaded and nothing is left out of the count. Dense: no expert tensors and no expert count, so a token reads all of it and active_params_b is params_b. The cache geometry is the priced file's own header: general.architecture qwen35, embedding_length 5120, feed_forward_length 17408, attention.head_count 24, head_count_kv 4, key_length and value_length both 256, full_attention_interval 4, context_length 262144, and attention.recurrent_layers false on the 16 blocks at every fourth one of the 64 the file carries. 16 layers at 2 by 4 KV heads by 256 by 2 bytes is 65,536 bytes a token, which is the 0.537 GB per 8k here. The 26,895,998,464 parameters are the two Ternary Bonsai rows' 27.36B less the 460,730,096 of Qwen3.8-27B's image tower, to the parameter, which is the cross-read behind the text-only entry: the repository publishes one GGUF and no projector, the file holds no vision tensor, and its pipeline_tag is text-generation. No released llama.cpp opens the file. qwen35 is in src/llama-arch.cpp on master, read 2026-12-23, but load_hparams_hadamard in src/llama-model.cpp throws on any prism.hadamard.sign_mode but identity or explicit, and the header declares explicit-post; Loyal AI ships runtime/llama-cpp-explicit-post.patch against commit 1f1e6cb26a478c772d8d1c1d456f62ecd1a3be6c, 352 lines over nine files, which widens that check and adds TQ1_0 CUDA kernels of its own. Artificial Analysis lists no page for it: /models/loyal-6gb, /models/loyal-6gb-27b, /models/loyal-ai-6gb and /models/loyal all answered 404 on 2026-12-23. The price is Qwen3.8 27B's row, read 2026-10-29 and not re-read here, which is the open backlog item on the rented prices. loyal.ai/6gb, which the card links, answers 403 from here, so every figure above is off the repository. The card's benchmark tables are Loyal AI's own and no figure on this page comes from them."
   }
 ]

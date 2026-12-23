@@ -214,13 +214,31 @@ for (const m of models) {
   // against, the date it was read, and a source this row already cites.
   const patched = m.needs_patched_runtime;
   if (patched) {
-    for (const k of ['architecture', 'loads_in', 'loads_in_url', 'master_url', 'source_url'] as const) {
+    for (const k of ['architecture', 'refusal', 'refuses_at', 'loads_in', 'loads_in_url', 'master_url', 'source_url'] as const) {
       if (!patched[k]?.trim()) {
         errors.push(`${m.id}: needs_patched_runtime.${k} says nothing, and a file a stock build refuses has to say what opens it`);
       }
     }
     if (/\s/.test(patched.architecture ?? '')) {
       errors.push(`${m.id}: needs_patched_runtime.architecture is "${patched.architecture}", which is not the one word a GGUF header declares`);
+    }
+    // The page reads "declares itself a qwen35 build, and <refusal>, as llama.cpp's own
+    // source has it", so the clause has to fit there: lower case, no closing stop, and no
+    // markup, since the lede under the machine table prints the same words as plain text.
+    const refusal = patched.refusal ?? '';
+    if (refusal && /^[A-Z]/.test(refusal)) {
+      errors.push(`${m.id}: needs_patched_runtime.refusal starts upper case, and the page reads it as a clause after "and"`);
+    }
+    if (/[.!?]$/.test(refusal)) {
+      errors.push(`${m.id}: needs_patched_runtime.refusal ends on a stop, and the page carries the sentence on past it`);
+    }
+    if (/[<>&]/.test(refusal)) {
+      errors.push(`${m.id}: needs_patched_runtime.refusal holds markup, and the lede under the machine table prints it as plain text`);
+    }
+    // The quoted line is the point of the sentence: a reader matches it against what their
+    // own build printed, so it is llama.cpp's wording and not a paraphrase of it.
+    if ((patched.refuses_at ?? '').length > 120) {
+      errors.push(`${m.id}: needs_patched_runtime.refuses_at is ${patched.refuses_at?.length} characters, which is prose and not a line llama.cpp prints`);
     }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(patched.checked ?? '')) errors.push(`${m.id}: needs_patched_runtime.checked must be YYYY-MM-DD`);
     for (const k of ['loads_in_url', 'master_url', 'source_url'] as const) {
