@@ -7976,6 +7976,11 @@ const RETIRED_PAGES: [from: string, to: string][] = [
   // Mellum2.1 12B-A2.5B's 8.58, so it is now the nearest model of another family to each of
   // them and the pair those two made is two pairs.
   ['/compare/gemma-4-12b-q4-vs-mellum2-1-12b-a2-5b-q4/', '/models/gemma-4-12b-q4/'],
+  // 2026-12-24: Edama Petit 0.1 needs 24.40 GB at 32k, 0.03 above Flint 1.1's 24.37, so the
+  // nearest model of another family to the Flint row is Edama rather than the Clover 35B-A3B
+  // at 23.67 it had been paired with. Clover's own nearest was already Gemma 4 31B at 23.12
+  // and it keeps that pair.
+  ['/compare/clover-35b-a3b-q4-vs-flint-v1-1-40b-a2-5b-q4/', '/models/flint-v1.1-40b-a2.5b-q4/'],
 ];
 const redirectLines = ([from, to]: [string, string]) => `${from.replace(/\/$/, '')} ${to} 301\n${from} ${to} 301`;
 const redirectsTxt = `${[...PARENT_REDIRECTS, ...RETIRED_PAGES].map(redirectLines).join('\n')}\n`;

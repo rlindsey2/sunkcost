@@ -47,7 +47,9 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       V4.1-Flash-1214, read in full on 2026-12-16, reads 10.76 GB a token against the formula's 7.21, because its trunk is
       Q8_0 at 1.06 bytes a parameter where its experts are two- and three-bit at 0.28 and no one bits-a-parameter average
       stands for both. The V4-Flash row already on the site has the same shape: 10.81 GB against the 7.10 the formula gives
-      it, which is the speed printed on its page and on the five machine pages that hold it.
+      it, which is the speed printed on its page and on the five machine pages that hold it. **On 2026-12-24 this line
+      holds five models in four families**: Pack-of-Pups, the front of the candidate queue, reads 3.32 GB a token against
+      1.20, and Dory2.0-4B loops 24 of its 52 layers twice a token and cannot say so at all.
 
 ## Backlog (ordered by expected traffic impact)
 
@@ -108,25 +110,24 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       lesson: the 24,333,398,592 bytes this item quoted for its `Q4_K_M` were right when they were read and wrong by the
       time it was priced, because the publisher added a prediction head to every text file on 2026-12-21 and left the model
       weights alone. A byte count in a candidate entry is a reading of a file on a day, not a property of the model.
-      **`LoyalAI/Pack-of-Pups` is still the front of the queue** (2026-12-17, Apache 2.0, 287 likes): a ternary `qwen4_moe`
-      finetune of Qwen4-35B-A3B, which is a row here, shipping 128 `.tern` lookup files, eight safetensors shards and an
-      `unpack.py` and no GGUF of its own, so the file to price is one of the third-party builds, the best read at 16,103
-      downloads. **Loyal 6GB went in on 2026-12-23 and it was not on this queue at all**: it came off Hugging Face's own
+      **`LoyalAI/Pack-of-Pups` is out on `src/fit.ts`, read in full on 2026-12-24** (seo/MODEL-WATCH.md): the third-party
+      `PTQ1_S` build is 17,131,740,704 bytes over 882 records, every field is in hand, and a token reads 3.32 GB of it
+      where the formula gives 1.20 to 1.63, because the ternary experts are 2.25 bits and the trunk around them Q8_0 at
+      8.5. It is the fifth model on Ryan's line and the queue's front is gone with it. **Loyal 6GB went in on 2026-12-23 and it was not on this queue at all**: it came off Hugging Face's own
       likes-this-week list, beside Pack-of-Pups, at 873 likes and 386,094 downloads a week after release. The watch reads
-      release write-ups and family names; the hub's own weekly list is a third place to look and it found a row here. Behind it, `third-intelligence/edama-petit-0.1-31b-a3b`
-      (2026-12-14, Apache 2.0, `nemotron_h` 31B-A3B, Japanese and English) has the publisher's own GGUFs at 12,003
-      downloads, and `nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16` (2026-12-20, licence other) is the ungated successor to
-      the Dory 1.0 named above, with NVIDIA's own GGUF repository up on 2026-12-22 and nothing in it downloaded yet.
+      release write-ups and family names; the hub's own weekly list is a third place to look and it found a row here. Behind it, and **`nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B` is out, read 2026-12-24**: it loops 24 of its 52 layers one to four
+      times a token, two by default, so it wants the same line Nanbeige4.3-3B does, and llama.cpp support is the unmerged
+      ggml-org/llama.cpp#32766 with the card pinning a fork. NVIDIA's own repository publishes BF16 only.
       **`allenai/Olmo-Research-Preview-72B-A4B-Base` is out**: gated for manual approval, base only, and `olmo3moe` is
       carried by a Transformers plugin of its own rather than by master. `mistralai/NemoChonk-Flash-422B-A24B-Preview` (2026-12-16) is the Nano's bigger sibling and waits behind the same `src/fit.ts` line. Then `perplexity-ai/hydra-1-flash` is `glm5-next` with 288 experts and a vision config, carried by master but quantised only by Xylolabs, and `nvidia/Nemotron-Labs-Cascade-3-30B-A3B` (2026-12-18) is `nemotron_h` with 128 experts, licence "other", and one 171-download third-party GGUF, so both wait on bartowski, unsloth or ggml-org. `PrimeIntellect/INTELLECT-4` (2026-12-18) is `deepseek_v4` with no GGUF at all.
 
-- [ ] **Half the table's rented prices were read on one day fifty days ago.** 48 of the 98 rows carry
+- [ ] **Half the table's rented prices were read on one day fifty days ago.** 47 of the 99 rows carry
       `cloud_equivalent.checked` 2026-10-29 and a `source` that says only "OpenRouter, cheapest active endpoint",
       with no endpoint named, so re-checking one means working out which endpoint it meant. Today's read of the
       Qwen3.6 35B-A3B listing is what that costs: the endpoint those seven rows named yesterday is no longer the
-      cheapest, and the output price they printed was 56% above the one to pay. A sweep is 48 reads of OpenRouter's
+      cheapest, and the output price they printed was 56% above the one to pay. A sweep is 47 reads of OpenRouter's
       per-model endpoint list, a few rows a run, and each one should name the endpoint and its precision the way the
-      seven moved today now do.
+      seven moved that day and Nemotron 3.5 Lightning on 2026-12-24 now do.
       **Qwen3.8 27B's list was read on 2026-12-22 and deliberately not applied, because it shows the rule has a hole.**
       Its 24 active endpoints put the cheapest input at $0.035 (Darkbloom, fp4) and the cheapest output at $1.05
       (StreamLake, no precision stated); the row's $0.039 and $1.25 are neither and nobody is cheapest on both. Picking
@@ -324,28 +325,19 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
 
 ## Runs
 
-### 2026-12-23 — Loyal 6GB is a row: a 27B in 6.16 GB, and the refusal is a sign mode, not a name
-`loyal-6gb-27b-tq1` is in `data/models.json`: Loyal AI's ternary conversion of Qwen3.8-27B, 26,895,998,464 parameters in
-one 6,163,839,520-byte GGUF, **1.833 bits a parameter**, the lowest here, and a 27B whose download is smaller than Gemma
-4 12B's at four bits. Read off its own 851 tensor records by a ranged request, tensors plus header totalling to the
-content-length to the byte, and its TQ1_0, Q3_K and Q2_K splits are the card's own. `block_count` is 65 with no `blk.64`
-in the file, so the prediction head is absent rather than unloaded. Cache is the base's, 2.15 GB at 32k. Text only: the
-count is the Bonsai rows' 27.36B less Qwen3.8-27B's image tower, exactly. **`needs_patched_runtime` grew two fields**:
-`qwen35` is on master and what it refuses is `prism.hadamard.sign_mode: explicit-post`, so `refusal` and `refuses_at`
-now say which line a released build stops on in place of the template all three rows asserted; types, validate, guard
-and tests moved with them. `/compare/gemma-4-12b-q4-vs-mellum2-1-12b-a2-5b-q4/` 301s, the new row landing between its
-two sides. Verified: validate, 497 tests, build clean at 421 pages, both new pages read rendered. Watch done to
-2026-12-23. Next: `LoyalAI/Pack-of-Pups`, still the front.
+### 2026-12-24 — Edama Petit 0.1 is a row, and Pack-of-Pups is out on the formula
+`edama-petit-0.1-31b-a3b-q4` is in `data/models.json`: Third Intelligence's Japanese and English 31.22B-A3.05B,
+trained from scratch on Nemotron 3 Nano's hybrid, priced at the publisher's own `Q4_K_M.gguf`, 24,200,616,384 bytes
+over 401 tensor records at **6.20 bits a parameter**, because 2,688-wide tensors and 1,856-wide experts fall off the
+K-quants and the card says so itself. Only 6 of 52 layers cache anything: 6,144 bytes a token, 0.40 GB at the 64k
+ceiling the card supports against 24.20 GB of weights. The bandwidth estimate runs 2.0% fast here, which is why this
+one is a row and **`LoyalAI/Pack-of-Pups` is not**: read in full today, every field in hand, and its ternary experts at
+2.25 bits against a Q8_0 trunk at 8.5 put the estimate two to three times fast. It joins Ryan's `src/fit.ts` line,
+which now holds five models in four families. **Nemotron 3.5 Lightning's price moved with it**, one of the 48 rows read
+blind on 2026-10-29: five active endpoints, Darkbloom cheapest on both at $0.020 and $0.096 at int4, against the $0.025
+and $0.12 it carried, so 47 left. Dory2.0-4B is out as well, looped and on an unmerged llama.cpp PR.
+`/compare/clover-35b-a3b-q4-vs-flint-v1-1-40b-a2-5b-q4/` 301s to the Flint row the new one displaces by 0.03 GB.
+Verified: validate, 497 tests, the build clean at 422 pages, the model page and the new head-to-head read rendered.
+Watch done to 2026-12-24. Next: `third-intelligence`'s queue is spent; `nvidia/Nemotron-Labs-Cascade-3-30B-A3B` and
+`perplexity-ai/hydra-1-flash` both wait on a mainstream quantiser, so take the rented-price sweep instead.
 
-### 2026-12-22 — Matilda Quokka 1 is a row, and its 96 layers are two 27B models stacked
-`matilda-quokka-1-40b-q4` is in `data/models.json`: Maincode's 40B, the front layers of Qwen3.8-27B and the rear layers
-of Qwen3.6-27B stacked with a float32 Relay layer between them and trained as one model, which the base repository's own
-NOTICE names. Priced at the publisher's `Matilda-Quokka-1-40B-Q4_K_M.gguf`, 24,596,712,928 bytes over 1,148 tensor
-records counting 39,523,515,648 parameters at **4.98 bits**, high for a Q4_K_M because an untied embedding and output
-pair holds 2.54B of them. `params_b` is the 39,098,816,256 outside `blk.96`, the prediction head llama.cpp loads only
-under `--spec-type draft-mtp`; the base safetensors index totals to the same parameter. 24 of 96 layers cache 4,096 bytes
-a token, 96 KiB across the model: 3.22 GB at 32k, 25.77 GB at the 256k ceiling against 24.60 GB of weights. **The
-`needs_patched_runtime` decision came out yes**: master has no `quokka` and Maincode ships the patch, the engine plugins
-and prebuilt images itself, Raon-1 nano's shape rather than GigaChat4's flat no. Priced as Qwen3.8 27B. Straight to main;
-`/compare/qwen3-32b-q4-vs-nanbeige4-3-33b-q4/` 301s to the Nanbeige row it displaces by 0.05 GB. Verified: validate, 497
-tests, the build clean at 419 pages, both new pages read rendered. Watch done to 2026-12-22. Next: `LoyalAI/Pack-of-Pups`.

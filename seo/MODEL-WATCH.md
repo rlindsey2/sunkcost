@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-23
+Last checked: 2026-12-24
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,98 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-24 · Edama Petit 0.1 is a row, and Pack-of-Pups is out on the same line as DeepSeek V4.1-Flash
+
+**`edama-petit-0.1-31b-a3b-q4` is in `data/models.json`.**
+[third-intelligence/edama-petit-0.1-31b-a3b](https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b) went up
+2026-12-14, Apache 2.0, 191 likes, and is Third Intelligence's Japanese and English reasoning model, **trained from
+scratch on the architecture NVIDIA's Nemotron 3 Nano uses**. It was second in the queue behind Pack-of-Pups and it is
+the better-sourced of the two: the publisher ships its own GGUF repository,
+[edama-petit-0.1-31b-a3b-gguf](https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b-gguf), at 27,084
+downloads today, with Q4_0, NVFP4, Q4_K_M, Q5_K_M and Q8_0 in it.
+
+**The file priced is the publisher's own `edama-petit-0.1-31b-a3b-Q4_K_M.gguf`, 24,200,616,384 bytes**, the
+repository's own content-length. Read by a ranged request for the first 40 MB: its 401 tensor records count
+**31,224,242,496 parameters** in 24,197,748,480 bytes under a 2,867,904-byte header, which totals to the file size to
+the byte. The base repository's safetensors index states `total_size` 62,448,490,880, which is the same count at bf16
+plus 5,888 bytes — the 2,944 mamba `A_log` and `D` values held in float32 — so the two files agree on the parameter
+count exactly.
+
+**Its four-bit file is not four bits, and this is the second row in four days to say so.** The model is 2,688 wide with
+1,856-wide experts and neither divides by the 256-element block the K-quants need, so `llama-quantize` falls back to
+the 32-block types: 110 tensors come out Q5_0 at 5.5 bits, 25 Q8_0 at 8.5, only 29 take a K-quant (the 4,096-wide
+`attn_output` and `ssm_out`), and 237 F32 norms hold the rest. **24.20 GB at 6.20 bits a parameter from a build named
+`Q4_K_M`.** Third Intelligence states the mechanism on the GGUF card in its own words, which is the first time a
+publisher here has. Relic-Y2K 20B on 2026-12-21 was the same ruling read off the header; this one was read off the
+header and then confirmed by the card. It also explains the backlog's one outlier: Nemotron 3.5 Lightning at 6.45 bits
+is the same architecture at the same odd widths.
+
+**The cache is almost free.** The header reads `general.architecture nemotron_h_moe`, `block_count` 52,
+`embedding_length` 2688, `attention.head_count` 32, `head_count_kv` an array of 52 that is 2 on six layers and 0 on the
+rest, `key_length` and `value_length` 128, `expert_count` 128, `expert_used_count` 6, `expert_shared_count` 1,
+`context_length` 262144, `vocab_size` 65280. `config.json` agrees on all of them and its `layers_block_type` counts 23
+Mamba-2, 23 MoE and 6 attention with the attention layers at 5, 12, 19, 26, 33 and 42, exactly where the GGUF's
+`attn_k` tensors sit. 6 layers at 2 by 2 KV heads by 128 by 2 bytes is 6,144 bytes a token: **0.05 GB per 8k, 0.20 GB
+at 32k, 0.40 GB at the full 64k**.
+
+**`max_context_tokens` is 65536 and not the 262144 both files count.** The card says quality and stability were checked
+only to about 64k and that longer contexts are not supported in this preview, which is a stronger statement than the
+MedGemma rows' "validated at", so the ceiling here is the supported one with the config's figure in the note.
+
+**The formula holds on this one.** `active_params_b` is 3,050,905,920, read off the same records: 6 of 128 routed
+experts in each of the 23 MoE layers, the shared expert, the attention and Mamba-2 trunk and the output head. The
+card's "about 3.2B" is that plus the whole 175,472,640-parameter token embedding, of which a decode step reads one row.
+A token reads 2,317,901,568 bytes where `weights_gb × active / params` gives 2,364,559,000, so the bandwidth estimate
+runs **2.0% fast** — the first candidate in a fortnight where that check passes.
+
+Text only (the card says the model does not accept image or video input, `config.json` has no vision config, no vision
+tensor in the file), so `vision` is null. A stock build opens it: `src/llama-arch.cpp` on master registers
+`nemotron_h_moe` and `src/models/nemotron-h-moe.cpp` builds exactly the tensors this file carries, `ffn_up_exps` and
+`ffn_down_exps` with no gate and `ffn_exp_probs_b` among them, and the GGUF card says the files were built and checked
+with commit `a10292098171621ff1daae85e880f6db0c0aeea4`. Artificial Analysis lists no page for it (four slugs, all 404).
+Nobody rents it: none of OpenRouter's 489 models today, and the repository is not deployed on Inference Providers.
+Priced as Nemotron 3.5 Lightning, the nearest row here in size and shape, whose own price was re-read in the same run.
+
+**`LoyalAI/Pack-of-Pups` is out, on `src/fit.ts` and on nothing else, and it was the front of the queue.** Read in full
+today. The base repository ships no GGUF, so the file is `DogukanUrker/Pack-of-Pups-PTQ1_S-GGUF`'s
+`pack-of-pups-PTQ1_S.gguf`, 17,131,740,704 bytes, 19,310 downloads, which also ships
+`runtime/pack-of-pups-ptq1s-prism.patch` — the same prism family Loyal 6GB needed yesterday, so
+`needs_patched_runtime` would have been a yes with a named refusal. Every other field is in hand. Its 882 tensor
+records hold four types: a custom 146 at exactly **2.25 bits an element** over 32,212,254,720 ternary expert values in
+9,059,696,640 bytes, a custom 143 at exactly **1.75 bits** over the 20,480,458,752 `per_layer_token_embd` entries of
+the Engram table in 4,480,100,352 bytes, 326 Q8_0 tensors at 8.5 bits over 2,628,255,744 parameters, and 435 F32. The
+four total to 17,120,705,024 bytes under an 11,035,680-byte header, the file size to the byte. `params_b` is the
+35,037,607,040 outside the Engram table, which is the card's own 35B with Engram "on top of" it. Header:
+`general.architecture qwen4exp`, `block_count` 40, `embedding_length` 2048, `head_count` 16, `head_count_kv` 2,
+`key_length` and `value_length` 256, `expert_count` 256, `expert_used_count` 8, `full_attention_interval` 4 over 10
+full-attention layers, `context_length` 1048576. **The blocker is the quant mix.** Active is 3,323,425,920 and a token
+reads 3,323,679,232 bytes of the file, where `weights_gb × active / params` gives 1.63 GB on the whole file and 1.20 GB
+on the 12.65 GB left once the Engram table is `lazy_weights`. That is **two to nearly three times the speed it
+reaches**, because the ternary experts are 2.25 bits and the trunk around them is Q8_0 at 8.5 and no one
+bits-a-parameter average stands for both. It is DeepSeek V4.1-Flash-1214's ruling exactly. Pack-of-Pups joins
+Nanbeige4.3-3B, DeepSeek V4.1-Flash-1214, NemoChonk Nano 95B-A7B and NemoChonk Flash 422B-A24B on Ryan's line in
+`seo/LOG.md`, and it is now the strongest case there: five models, four families, one line of arithmetic.
+
+**`nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B` is out too, on the same line and a second one.** The queue named it on
+2026-12-20 as the ungated successor to Dory 1.0, and NVIDIA's own GGUF repository is up at 26,381 downloads. It is a
+**looped** model: 14 input layers, 24 recurrent layers run k times with k from 1 to 4 per request, 14 output layers, and
+the card recommends two loops. So a token reads the recurrent trunk twice at the default and `validate-data.ts` refuses
+an active count above the total, the Nanbeige4.3-3B ruling. Separately, llama.cpp support is the unmerged
+ggml-org/llama.cpp#32766 and the card pins a build of `shan18/llama.cpp`, branch `nemotron-academia`, revision
+`c7a2009584dce855eb7dece379010e89f1ceb521`. NVIDIA publishes only `NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16.gguf` at 8.24
+GB in that repository, so the file to price would be a third-party quant in any case. Worth re-reading the week #32766
+merges, but only after the loop line moves. Licence OpenMDW 1.1.
+
+**Three new names on Hugging Face's likes-this-week list, none of them priceable.** `zai-org/GLM-5.4` (2026-12-01, 748
+likes, licence other) is `glm_loop`, `GlmLoopForConditionalGeneration`, published at mxfp8 with no GGUF at all, and the
+architecture name says it is a fourth looped model this month. `tencent/Hy4.1-flash` (2026-12-22, 253 likes) is
+`hy_v4_flash` with no GGUF, the successor to the Hy4-flash already ruled out in the backlog. `FermionResearch/Neutrino-2`
+(2026-12-23, 212 likes, Fermion Community Licence 1.1) declares `neutrino2`, is tagged `looped` and names
+`thinkingmachines/Inkling-2-Mini` as its base, which is a row here; no GGUF yet, and whether it folds its loop into an
+active fraction the way Inkling 2 Mini does is what a read of its card would decide. `jesdga/Mistral-5-Nano-Basalt`
+(2026-12-17, 895,182 downloads) is a third-party build in a format this site has not met; the Mistral 5 Nano behind it
+is a name this watch has not written down and is worth a pass of its own.
 
 ### 2026-12-23 · Loyal 6GB is a row: a 27B in 6.16 GB, and master refuses it over a sign mode
 

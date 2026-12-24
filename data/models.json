@@ -3205,12 +3205,12 @@
     "capability_note": "Not yet rated: released after our last ratings pass. NVIDIA's Mamba hybrid: almost no KV cache, so long contexts cost nothing in memory.",
     "cloud_equivalent": {
       "name": "Nemotron 3.5 Lightning",
-      "input_price_per_mtok": 0.025,
-      "output_price_per_mtok": 0.12,
-      "source": "OpenRouter, cheapest active endpoint",
+      "input_price_per_mtok": 0.02,
+      "output_price_per_mtok": 0.096,
+      "source": "OpenRouter, cheapest of five active endpoints on both prices: Darkbloom at int4",
       "source_url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-24"
     },
     "license": "OpenMDW 1.1",
     "max_context_tokens": 262144,
@@ -6335,5 +6335,67 @@
       "https://openrouter.ai/qwen/qwen3.8-27b"
     ],
     "TODO": "Capability ratings needed. Weights are the publisher's own loyal-6gb.gguf, the one GGUF in the repository, 6,163,839,520 bytes read 2026-12-23 by a ranged request for the first 15 MB of it, which is the repository's own content-length and the card's own figure. Its 851 tensor records count 26,895,998,464 parameters in 6,152,718,336 bytes under an 11,121,184-byte header, so the two halves total to the file size to the byte. That is 1.833 bits a parameter: 24,326,963,200 parameters at TQ1_0 come to 5.13 GB, output.weight at Q3_K over a 248,320-token vocabulary to 0.55 GB, token_embd.weight at Q2_K to 0.42 GB, and 96 F16 and 320 F32 tensors to the remaining 0.06 GB, each of which is the card's own breakdown to the hundredth. general.file_type is 36, which is LLAMA_FTYPE_MOSTLY_TQ1_0 in llama.h. params_b is every tensor the file carries: block_count is 65 and nextn_predict_layers 1, but there is no blk.64 in the file at all, so the prediction head is absent rather than unloaded and nothing is left out of the count. Dense: no expert tensors and no expert count, so a token reads all of it and active_params_b is params_b. The cache geometry is the priced file's own header: general.architecture qwen35, embedding_length 5120, feed_forward_length 17408, attention.head_count 24, head_count_kv 4, key_length and value_length both 256, full_attention_interval 4, context_length 262144, and attention.recurrent_layers false on the 16 blocks at every fourth one of the 64 the file carries. 16 layers at 2 by 4 KV heads by 256 by 2 bytes is 65,536 bytes a token, which is the 0.537 GB per 8k here. The 26,895,998,464 parameters are the two Ternary Bonsai rows' 27.36B less the 460,730,096 of Qwen3.8-27B's image tower, to the parameter, which is the cross-read behind the text-only entry: the repository publishes one GGUF and no projector, the file holds no vision tensor, and its pipeline_tag is text-generation. No released llama.cpp opens the file. qwen35 is in src/llama-arch.cpp on master, read 2026-12-23, but load_hparams_hadamard in src/llama-model.cpp throws on any prism.hadamard.sign_mode but identity or explicit, and the header declares explicit-post; Loyal AI ships runtime/llama-cpp-explicit-post.patch against commit 1f1e6cb26a478c772d8d1c1d456f62ecd1a3be6c, 352 lines over nine files, which widens that check and adds TQ1_0 CUDA kernels of its own. Artificial Analysis lists no page for it: /models/loyal-6gb, /models/loyal-6gb-27b, /models/loyal-ai-6gb and /models/loyal all answered 404 on 2026-12-23. The price is Qwen3.8 27B's row, read 2026-10-29 and not re-read here, which is the open backlog item on the rented prices. loyal.ai/6gb, which the card links, answers 403 from here, so every figure above is off the repository. The card's benchmark tables are Loyal AI's own and no figure on this page comes from them."
+  },
+  {
+    "id": "edama-petit-0.1-31b-a3b-q4",
+    "display_name": "Edama Petit 0.1 31B-A3B",
+    "family": "Edama",
+    "generation": "current",
+    "params_b": 31.22,
+    "active_params_b": 3.05,
+    "quantisation": "Q4_K_M",
+    "weights_gb": 24.2,
+    "kv_cache_gb_per_8k": 0.05,
+    "architecture": {
+      "n_layers": 52,
+      "n_kv_heads": 2,
+      "head_dim": 128,
+      "full_attention_layers": 6,
+      "sliding_window_layers": 0,
+      "note": "Only 6 of the 52 layers are attention at all. The rest are 23 Mamba-2 blocks, which hold a fixed-size state instead of a cache that grows, and 23 mixture-of-experts feed-forward blocks, and config.json names which is which layer by layer: attention sits at layers 5, 12, 19, 26, 33 and 42. A cached token costs 1,024 bytes a layer, at two key-value heads by a 128-wide head, so 6,144 bytes across the model. That is 0.20 GB at 32k, and the full 64k window costs 0.40 GB against 24.20 GB of weights, so the cache never comes near them. The priced file's GGUF header and config.json agree on every one of those counts."
+    },
+    "vision": null,
+    "capabilities": {
+      "summarisation": "unknown",
+      "translation": "unknown",
+      "everyday_coding": "unknown",
+      "complex_reasoning": "unknown",
+      "agentic": "unknown"
+    },
+    "capability_note": "Not yet rated: released after our last ratings pass. Third Intelligence's Japanese and English reasoning model, 31.22B parameters with 3.05B of them firing on each token, trained from scratch on the architecture NVIDIA's Nemotron 3 Nano uses. The thing to know before buying memory for it is that the publisher's own four-bit build is not four bits. llama.cpp's K-quant formats need tensor rows that divide by 256, and this model is 2,688 wide with 1,856-wide experts, neither of which does, so llama-quantize falls back to the nearest 32-block types. In the file priced here 110 weight tensors come out Q5_0 and 25 come out Q8_0, only 29 take a K-quant at all, and the result is 24.20 GB at 6.20 bits a parameter from a build named Q4_K_M. Third Intelligence says so on the card itself. What that means for a machine: 32k of context costs 0.20 GB, so 24.40 GB in all, which clears a 32 GB card and a 36 GB Mac and misses a 24 GB card. The publisher's Q4_0 of the same weights is 17.77 GB, which a 24 GB card does hold at 32k, and its NVFP4 is 19.58 GB. The cache is the cheap half of this model: with 6 attention layers out of 52, a token costs 6,144 bytes and the full 64k window costs 0.40 GB, so the context is close to free. Speed is a small model's rather than a 31B's, because 6 of the 128 experts in a layer fire per token and a token reads about 2.3 GB of the file. Two things on the card are worth reading before you buy for it. The context ceiling is 64k in this preview, where the config counts 256k token positions, and Third Intelligence calls this a research preview it has not validated for production. It is text only, it was not tuned for languages other than Japanese and English, and the card names function calling and short-form coding as its weak spots. A stock llama.cpp opens the file. Nobody rents these weights, so the rented side of every sum on this page is Nemotron 3.5 Lightning, NVIDIA's own 31.6B-A3B hybrid of the architecture this one is built on. The licence is Apache 2.0.",
+    "cloud_equivalent": {
+      "name": "Nemotron 3.5 Lightning",
+      "input_price_per_mtok": 0.02,
+      "output_price_per_mtok": 0.096,
+      "source": "OpenRouter, cheapest of five active endpoints on both prices: Darkbloom at int4",
+      "source_url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning",
+      "is_exact_match": false,
+      "checked": "2026-12-24",
+      "stand_in": true,
+      "stand_in_for": "nemotron-3.5-lightning-30b-q4",
+      "stand_in_basis": "nearest_size",
+      "note": "Nobody rents Edama Petit by the token: it is on none of OpenRouter's 489 models today and the repository is not deployed on Inference Providers. It is priced as Nemotron 3.5 Lightning, NVIDIA's own 31.6B-A3B hybrid of the architecture this model was built on, which is the closest row here in both size and shape: the same 52 layers, the same six attention layers among them and the same cache a token."
+    },
+    "license": "Apache 2.0",
+    "max_context_tokens": 65536,
+    "max_context_note": "64k, which is as far as Third Intelligence supports this preview; config.json and the GGUF header both count 256k token positions",
+    "frontier_equivalent": {
+      "tier": null,
+      "score": null,
+      "score_note": null,
+      "estimated": null,
+      "basis": "Not listed on the Artificial Analysis index.",
+      "url": null,
+      "checked": "2026-12-24",
+      "index_version": "v4.3"
+    },
+    "sources": [
+      "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b",
+      "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b/raw/main/config.json",
+      "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b-gguf",
+      "https://github.com/ggml-org/llama.cpp/blob/master/src/models/nemotron-h-moe.cpp",
+      "https://openrouter.ai/nvidia/nemotron-3.5-lightning"
+    ],
+    "TODO": "Capability ratings needed. Weights are the publisher's own edama-petit-0.1-31b-a3b-Q4_K_M.gguf, 24,200,616,384 bytes read 2026-12-24 by a ranged request for the first 40 MB of it, which is the repository's own content-length, of which 24,197,748,480 is tensors and 2,867,904 the header, so the figure checks itself to the byte. Its 401 tensor records count 31,224,242,496 parameters, and 24,197,748,480 bytes over them is 6.20 bits a parameter. The base repository's safetensors index states total_size 62,448,490,880, which is the same count at bf16 plus 5,888 bytes, the 2,944 mamba A_log and D values held in float32 rather than bf16, so the two files agree on the parameter count exactly. The recipe is 110 Q5_0 tensors, 25 Q8_0, 29 Q4_K and 237 F32 norms: the expert matrices are 1,856 wide and the model 2,688, neither divisible by the 256-element block the K-quants need, so only the 4,096-wide attn_output and ssm_out tensors keep a K-quant, and the GGUF card states that mechanism in its own words. active_params_b is 3,050,905,920, which is 6 of 128 routed experts in each of the 23 MoE layers plus the shared expert, the attention and Mamba-2 trunk and the output head, read off the same tensor records; the card's 'about 3.2B' is that figure plus the whole 175,472,640-parameter token embedding, of which a decode step reads one row. A token therefore reads 2,317,901,568 bytes of the file where weights_gb times active over params gives 2,364,559,000, so the site's bandwidth estimate runs 2.0% fast here rather than the 50% and more that keeps the ternary and MXFP4 candidates off the site. The publisher's other builds in the same repository are Q4_0 at 17,765,780,928 bytes, NVFP4 at 19,583,069,632, Q5_K_M at 25,714,594,752 and Q8_0 at 33,204,663,744. The cache geometry is the priced file's own header: general.architecture nemotron_h_moe, block_count 52, embedding_length 2688, attention.head_count 32, attention.head_count_kv an array of 52 that is 2 on six layers and 0 on the rest, key_length and value_length both 128, expert_count 128, expert_used_count 6, expert_shared_count 1, expert_feed_forward_length 1856, context_length 262144, vocab_size 65280. config.json agrees on all of them and its layers_block_type counts 23 mamba, 23 moe and 6 attention with the attention layers at 5, 12, 19, 26, 33 and 42, which is where the GGUF's attn_k tensors sit. 6 layers at 2 by 2 KV heads by 128 by 2 bytes is 6,144 bytes a token, which is the 0.05 GB per 8k here. max_context_tokens is 65536 rather than the 262144 both files count, because the card says quality and stability were checked only to about 64k and that longer contexts are not supported in this preview. Text only: the card says the model does not accept image or video input, config.json has no vision config and the file carries no vision tensor. A stock build opens it: src/llama-arch.cpp on master registers nemotron_h_moe and src/models/nemotron-h-moe.cpp builds exactly the tensors this file carries, including ffn_up_exps and ffn_down_exps with no gate and ffn_exp_probs_b, both read 2026-12-24, and the GGUF card says the files were built and checked with commit a10292098171621ff1daae85e880f6db0c0aeea4. Artificial Analysis lists no page for it: /models/edama-petit-0-1-31b-a3b, /models/edama-petit, /models/edama-petit-31b and /models/edama all answered 404 on 2026-12-24. Nobody rents these weights: OpenRouter lists 489 models on 2026-12-24 and none of them is this one, and the repository is not deployed on Inference Providers. The stand-in price is the Nemotron 3.5 Lightning row, re-read off OpenRouter in the same run: five active endpoints, Darkbloom cheapest on both prices at $0.020 and $0.096 per million at int4, against the $0.025 and $0.12 that row carried from 2026-10-29. The card's benchmark tables are the publisher's own, run on their own harness, and no figure on this page comes from them."
   }
 ]
