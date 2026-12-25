@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-24
+Last checked: 2026-12-25
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,64 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-25 · Ling 3.2 flash is a row, and the architecture that blocked it was never the GGUF's
+
+**`ling-3.2-flash-iq3-m` is in `data/models.json`.** [inclusionAI/Ling-3.2-flash](https://huggingface.co/inclusionAI/Ling-3.2-flash)
+went up 2026-12-07, MIT, 317 likes, and is the successor to the Ling 3.1 flash row: 560B total and 25B active on the
+card's own table, 63 Kimi Delta Attention layers and 9 gated MLA layers in a 7:1 pattern, 512 routed experts of which 8
+fire, one shared, four leading dense layers, and text, image and video input.
+
+**The blocker in the backlog was a misread and it had stood since 2026-12-09.** That line said `bailing_moe_v3_vl` is
+not in master's architecture table, which is true and is not the question: `bailing_moe_v3_vl` is the Transformers
+`model_type` in `config.json`. The GGUF's own `general.architecture` is **`bailingmoe3`**, which master has registered
+in `src/llama-arch.cpp` and builds in `src/models/bailingmoe3.cpp` with the `kda.*` keys, and `tools/mtmd` carries the
+projector's `ling3vl` type. A stock build opens the file. **The lesson is the ranged read itself**: a candidate ruled
+out against master's table has to be ruled out against the header the quantiser wrote, not against the publisher's
+`model_type`, because the converter picks the GGUF name and the two are often different words. Worth re-reading every
+name this watch has parked on that reason.
+
+**The file priced is `vultr/Ling-3.2-flash-GGUF`'s IQ3_M, not its Q4_K_M, and the reason is the quant mix again.**
+Vultr publishes four builds with a KL divergence against bf16 for each: Q5_K_M 439.75 GB at 0.0188, Q4_K_M 374.10 GB at
+0.0326, IQ3_M 270.02 GB at 0.1161, IQ3_S 267.37 GB at 0.1344. The README's own sizes match the shards to the byte
+(Q4_K_M 374,096,086,432, IQ3_M 270,022,194,464, read today by ranged requests for the first 40 MB of each shard). The
+recipe is per layer rather than per tensor kind — Vultr calls it hybrid quantisation from a measured importance score —
+so the same tensor kind takes different types on different layers. **On Q4_K_M that puts the trunk at 8.48 bits a
+parameter against 5.21 for the routed experts**, and a token reads 22.53 GB where `weights_gb × active / params` gives
+16.70: **26% fast**, which is the DeepSeek V4.1-Flash shape at a third of the size. On IQ3_M the two sides are 4.28 and
+3.82 bits, a token reads 12.54 GB against the formula's 12.05, and the estimate runs **3.9% fast** — inside the 9% the
+2026-12-10 row was accepted at and nowhere near the 49% and up that rules a candidate out. So the four-bit file is the
+one this site cannot price and the three-bit one is the row. It is also the build that leaves room to work in: 374.10
+GB of weights fits 384 GB with the 2.72 GB cache at the full window and about 7 GB over, where 270.02 GB does not have
+to be argued for.
+
+**The cache is the Ling 3.1 flash geometry to the byte.** Header: `block_count` 72, `embedding_length` 4096,
+`attention.head_count` 64, `head_count_kv` an array of 72 that is 1 on layers 7, 15, 23, 31, 39, 47, 55, 63 and 71 and 0
+on the other 63, `attention.key_length` 576, `kv_lora_rank` 512, `rope.dimension_count` 64, `kda.head_dim` 128,
+`ssm.conv_kernel` 4, `leading_dense_block_count` 4, `expert_count` 512, `expert_used_count` 8, `expert_shared_count` 1,
+`context_length` 262144, `vocab_size` 157184. Nine latent layers at 1,152 bytes each is **10,368 bytes a token**, 0.085
+GB per 8k, 2.72 GB at the full 256k. The 63 KDA layers carry `ssm_*` tensors and cache nothing. `max_context_tokens` is
+262144: the card's 1M is YaRN at a factor of four over it, which is what inclusionAI's own SGLang command sets.
+
+**`params_b` is the card's 560B.** The 1,603 tensor records count 563,946,483,520 and the base repository's safetensors
+total 572,572,234,288, the difference being the 452M vision tower the GGUF leaves in `Ling-3.2-flash-mmproj-f16.gguf`
+(909,250,560 bytes, 334 records, `clip` with a 27-layer 1,152-wide encoder) and the multi-token-prediction weights the
+card says the checkpoint still carries with MTP off by default. That is the same note Ling 3.1 flash's row already
+holds. Active is 24.25B read off the records against the card's 25B.
+
+**Price and index.** OpenRouter has one active endpoint, DeepInfra at fp4 over the full 262,144-token window, $0.30 in
+and $0.90 out, read today off `/api/v1/models/inclusionai/ling-3.2-flash/endpoints`. Artificial Analysis scores it
+**30 on Intelligence Index v5.1.1**, read off its own page today, which is a later version again than the v5.1 the
+2026-12-19 run read and worth carrying to the index item in `seo/LOG.md`. The card claims 33 on v5.0.2, which is
+inclusionAI's own figure and is not used here.
+
+**Two names resolved and one new one.** `jesdga/Mistral-5-Nano-Basalt`, which yesterday's entry wanted a pass of its
+own, is a third-party build of **Mistral 5 Nano**, which is `mistralai/NemoChonk-Nano-95B-A7B-Preview` under its
+product name: already read in full on 2026-12-18 and already out on Ryan's `src/fit.ts` line, so there is nothing new
+behind it. `inclusionAI/Ling-3.3-flash` is new on 2026-12-24, MIT, 155 likes and no downloads yet, and is the next
+model in this family; three GGUF repositories of it exist today and all three are at zero downloads, so it wants
+re-reading the week one of them has traction. Nothing else turned up: Hugging Face's likes-this-week list holds the
+same names as yesterday.
 
 ### 2026-12-24 · Edama Petit 0.1 is a row, and Pack-of-Pups is out on the same line as DeepSeek V4.1-Flash
 

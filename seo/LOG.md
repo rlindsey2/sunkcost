@@ -92,11 +92,15 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       parameters in 15.03 GB of files, close to but not the same as the Inkling 2 Mini row's 26.39B at 17.63 GB, so a read of
       its card decides whether it is an alias of those weights or a row. **Xing4.1-Preview** is new to the
       watch on 2026-11-30 and wants re-reading the week a GGUF of it appears: 286.5B, which four-bit would fit here.
-      **`inclusionAI/Ling-3.2-flash`** is new on 2026-12-08, MIT, and the family already has four rows, so it is the first
-      name to re-read: 72 layers of `bailing_moe_v3_vl` with latent attention and 512 experts, published at FP8 only, and
-      its one GGUF today is a nought-download `VQ` build. Five GGUFs of it exist as of 2026-12-09 and none is the one to price:
-      the best read is a 119-download `IQ2_M`, and `bailing_moe_v3_vl` is still not in master's table, so it waits on bartowski,
-      unsloth or ggml-org. **Nanbeige4.3-3B (2026-12-08) is out on a ruling none of these share**: every field is in hand, read
+      **Ling 3.2 flash went in on 2026-12-25 and the ruling that held it out for 16 days was wrong**: this item said
+      `bailing_moe_v3_vl` is not in master's table, which is true of the Transformers `model_type` and not of the GGUF, whose
+      own `general.architecture` is `bailingmoe3` and is on master. A name parked on master's architecture table is parked on a
+      reading of `config.json`, so re-read it against a ranged read of the header a quantiser actually wrote before leaving it
+      there; `GigaChat4-37B-A4B` and `Solar-Open2-250B` above are the two to check first. The same run also settled that
+      `jesdga/Mistral-5-Nano-Basalt` is a build of **Mistral 5 Nano**, which is NemoChonk Nano 95B-A7B under its product name
+      and already out on `src/fit.ts`. **`inclusionAI/Ling-3.3-flash`** is new on 2026-12-24, MIT, 560B and 25B active like its
+      predecessor, and is the next name here: three GGUF repositories of it exist and all three are at nought downloads, so it
+      wants re-reading the week one of them has traction. **Nanbeige4.3-3B (2026-12-08) is out on a ruling none of these share**: every field is in hand, read
       off the files on 2026-12-09, and the blocker is that `src/fit.ts` cannot express a dense model that reads its layers twice
       a token, which is now a line on Ryan's side. Sage-Evolve-35B went in on 2026-12-10, Cadence 9B on 2026-12-11, Apodex
       1.1 mini on 2026-12-13 and ZAYA1.5-8B-Diffusion on 2026-12-15, and Haru-122B and theta-3B both went out on 2026-12-12.
@@ -170,7 +174,10 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       2026-12-19 and it is the stronger case**: Muse Glimmer 1.5 30B is Muse Glimmer 30B's architecture to the byte with
       eight times the window, and the two get no head-to-head because one is Meta's `QAT Q4_K` and the other bartowski's
       `Q4_K_M`. A release and its successor is exactly the comparison a reader comes for, and the label is the only thing
-      in the way.
+      in the way. **A third pair joined them on 2026-12-25 and it is the same shape at the top of the table**: Ling 3.2 flash is
+      Ling 3.1 flash's successor at the same 560B and 25B active and the same 72-layer geometry, and the two get no head-to-head
+      because one is bartowski's `Q4_K_M` and the other vultr's `IQ3_M`. Here the labels do mark a real difference, 270.02 GB
+      against 357.97, which is the reader's question rather than a reason to withhold the page.
 
 - [ ] **Bonsai 2 should be `legacy` and the flag alone will not do it.** **Muse Glimmer 30B wants the same thing from
       2026-12-19**: artificialanalysis.ai calls it deprecated in so many words and points a reader at Muse Glimmer 1.5,
@@ -196,9 +203,11 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       `checkSourceLinks()` reads the shape of a URL and never asks whether it resolves, so every one of the 295
       source links on this site could rot the same way without a page saying so.
 
-- [ ] **The version the index has moved to wants re-reading before anything else here.** It is **v5.1** as of
-      2026-12-19, read off artificialanalysis.ai/models/muse-glimmer-1-5 and the Muse Glimmer page beside it, which also
-      rescores Muse Glimmer 30B at 6 against the 18 its row carries on v4.3. A model page read 2026-11-24
+- [ ] **The version the index has moved to wants re-reading before anything else here.** It is **v5.1.1** as of
+      2026-12-25, read off artificialanalysis.ai/models/ling-3-2-flash, which was **v5.1** on 2026-12-19 off
+      artificialanalysis.ai/models/muse-glimmer-1-5 and the Muse Glimmer page beside it, the latter also rescoring Muse Glimmer
+      30B at 6 against the 18 its row carries on v4.3. The version moved twice in six days, so read it again on the day of the
+      switch rather than trusting a figure in this item. A model page read 2026-11-24
       states **v5.0.2**, where `frontier_basis.superseded_by` says v5.0.1, and that name is printed under the score on every
       page of a scored row, so the switch starts with the leaderboard's own current version.
       **The move to Intelligence Index v5.0.1 waits on Artificial Analysis.** It scores 10 of the 54 rows here and
@@ -325,19 +334,16 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
 
 ## Runs
 
-### 2026-12-24 — Edama Petit 0.1 is a row, and Pack-of-Pups is out on the formula
-`edama-petit-0.1-31b-a3b-q4` is in `data/models.json`: Third Intelligence's Japanese and English 31.22B-A3.05B,
-trained from scratch on Nemotron 3 Nano's hybrid, priced at the publisher's own `Q4_K_M.gguf`, 24,200,616,384 bytes
-over 401 tensor records at **6.20 bits a parameter**, because 2,688-wide tensors and 1,856-wide experts fall off the
-K-quants and the card says so itself. Only 6 of 52 layers cache anything: 6,144 bytes a token, 0.40 GB at the 64k
-ceiling the card supports against 24.20 GB of weights. The bandwidth estimate runs 2.0% fast here, which is why this
-one is a row and **`LoyalAI/Pack-of-Pups` is not**: read in full today, every field in hand, and its ternary experts at
-2.25 bits against a Q8_0 trunk at 8.5 put the estimate two to three times fast. It joins Ryan's `src/fit.ts` line,
-which now holds five models in four families. **Nemotron 3.5 Lightning's price moved with it**, one of the 48 rows read
-blind on 2026-10-29: five active endpoints, Darkbloom cheapest on both at $0.020 and $0.096 at int4, against the $0.025
-and $0.12 it carried, so 47 left. Dory2.0-4B is out as well, looped and on an unmerged llama.cpp PR.
-`/compare/clover-35b-a3b-q4-vs-flint-v1-1-40b-a2-5b-q4/` 301s to the Flint row the new one displaces by 0.03 GB.
-Verified: validate, 497 tests, the build clean at 422 pages, the model page and the new head-to-head read rendered.
-Watch done to 2026-12-24. Next: `third-intelligence`'s queue is spent; `nvidia/Nemotron-Labs-Cascade-3-30B-A3B` and
-`perplexity-ai/hydra-1-flash` both wait on a mainstream quantiser, so take the rented-price sweep instead.
+### 2026-12-25 — Ling 3.2 flash is a row, and the architecture that blocked it was never the GGUF's
+`ling-3.2-flash-iq3-m` is in `data/models.json`: inclusionAI's successor to the Ling 3.1 flash row, 560B total and 25B
+active, 63 Kimi Delta Attention layers and 9 gated MLA, priced at `vultr/Ling-3.2-flash-GGUF`'s **IQ3_M, 270.02 GB over
+1,603 records at 3.83 bits a parameter**, reading text, images and video. **The blocker was a misread that stood 16
+days**: `bailing_moe_v3_vl` is the Transformers `model_type`, where the GGUF's own architecture is `bailingmoe3`, which
+master registers, builds with the `kda.*` keys and has a `ling3vl` projector for. A candidate parked on master's table
+wants re-reading against the header the quantiser wrote. **Q4_K_M is not the file priced**: Vultr's per-layer recipe
+puts its trunk at 8.48 bits against 5.21 for the routed experts, so a token reads 22.53 GB where the formula gives
+16.70, 26% fast; at IQ3_M the sides are 4.28 and 3.82 and the estimate runs 3.9% fast. Nine latent layers at 1,152
+bytes is 10,368 a token, 2.72 GB at 256k against 270 GB of weights. Price: OpenRouter's one endpoint, DeepInfra at fp4.
+Verified: validate, 497 tests, the build clean at 424 pages, the model page and the new head-to-head read rendered.
+Watch done to 2026-12-25. Next: the rented-price sweep, whose hole is the item below it in the backlog.
 
