@@ -14,8 +14,8 @@
       "changed": "2026-11-29"
     },
     "/compare/": {
-      "hash": "c8ddf624101f39e4",
-      "changed": "2026-12-25"
+      "hash": "5a7e63ab6f312924",
+      "changed": "2026-12-26"
     },
     "/compare/amd-radeon-ai-pro-r9700-32gb-vs-nvidia-geforce-rtx-3060-12gb/": {
       "hash": "f713683ded0fba67",
@@ -118,8 +118,12 @@
       "changed": "2026-12-25"
     },
     "/compare/flint-v1-1-40b-a2-5b-q4-vs-edama-petit-0-1-31b-a3b-q4/": {
-      "hash": "47be0a953682999f",
-      "changed": "2026-12-24"
+      "hash": "556584aef2c6db6d",
+      "changed": "2026-12-26"
+    },
+    "/compare/flint-v1-1-40b-a2-5b-q4-vs-flint-40b-a2-5b-ud-q4/": {
+      "hash": "9e60210163ae6c70",
+      "changed": "2026-12-26"
     },
     "/compare/gemma-3-12b-q4-vs-gemma-4-12b-q4/": {
       "hash": "307320cdf1da55c0",
@@ -178,8 +182,12 @@
       "changed": "2026-11-28"
     },
     "/compare/gemma-4-e4b-q4-vs-devstral-2-123b-q4/": {
-      "hash": "da5e5d007f671a34",
-      "changed": "2026-12-12"
+      "hash": "81251786e893318b",
+      "changed": "2026-12-26"
+    },
+    "/compare/gemma-4-e4b-q4-vs-medgemma-2-e4b-q4/": {
+      "hash": "b8a49e2828412f99",
+      "changed": "2026-12-26"
     },
     "/compare/glm-4-5-air-q4-vs-ling-3-2-air-q4/": {
       "hash": "d7a4530f8f104acb",
@@ -197,13 +205,17 @@
       "hash": "97fa92b54d89c551",
       "changed": "2026-12-03"
     },
+    "/compare/glm-5-3-flash-ud-q4-vs-glm-5-3-slim-ud-iq2-m/": {
+      "hash": "85ec6dd72723dc6b",
+      "changed": "2026-12-26"
+    },
     "/compare/glm-5-3-flash-ud-q4-vs-hunyuan-hy3-q4/": {
-      "hash": "f80130554aeb5237",
-      "changed": "2026-11-18"
+      "hash": "64da172f795f0617",
+      "changed": "2026-12-26"
     },
     "/compare/glm-5-3-flash-ud-q4-vs-ling-3-1-flash-q4/": {
-      "hash": "8912f50df5211317",
-      "changed": "2026-12-08"
+      "hash": "51552436dac7726d",
+      "changed": "2026-12-26"
     },
     "/compare/gpt-oss-120b-mxfp4-vs-ling-3-0-tiny-q4/": {
       "hash": "6fa604fe17796f9c",
@@ -214,16 +226,16 @@
       "changed": "2026-10-29"
     },
     "/compare/gpt-oss-20b-mxfp4-vs-gemma-4-e4b-q4/": {
-      "hash": "4a6c6eef5735aa52",
-      "changed": "2026-12-07"
+      "hash": "6e0fcb3187773481",
+      "changed": "2026-12-26"
     },
     "/compare/gpt-oss-20b-mxfp4-vs-ministral-3-14b-q4/": {
       "hash": "7048dbe2b382955e",
       "changed": "2026-12-07"
     },
     "/compare/granite-4-2-30b-q4-vs-flint-40b-a2-5b-ud-q4/": {
-      "hash": "cde47dea0c8d27f2",
-      "changed": "2026-12-18"
+      "hash": "8a38694bc63e7617",
+      "changed": "2026-12-26"
     },
     "/compare/granite-4-2-30b-q4-vs-glm-4-7-flash-q4/": {
       "hash": "d90e04beaf58eca1",
@@ -238,8 +250,8 @@
       "changed": "2026-12-04"
     },
     "/compare/hunyuan-hy3-q4-vs-glm-5-3-slim-ud-iq2-m/": {
-      "hash": "80483cf9ab66e5a9",
-      "changed": "2026-11-18"
+      "hash": "954061dfcad6f494",
+      "changed": "2026-12-26"
     },
     "/compare/hunyuan-hy3-q4-vs-ling-3-0-flash-q4/": {
       "hash": "ce8460335f8275f9",
@@ -598,8 +610,8 @@
       "changed": "2026-12-12"
     },
     "/compare/minimax-m3-1-flash-ud-q4-vs-glm-5-3-flash-ud-q4/": {
-      "hash": "4a139b8544d545ca",
-      "changed": "2026-12-25"
+      "hash": "5d4cfe7aa9656d20",
+      "changed": "2026-12-26"
     },
     "/compare/minimax-m3-1-flash-ud-q4-vs-ling-3-2-flash-iq3-m/": {
       "hash": "967f8471fd6c2127",
@@ -646,12 +658,16 @@
       "changed": "2026-11-07"
     },
     "/compare/muse-glimmer-1-5-30b-qat-q4-vs-relic-y2k-20b-q4/": {
-      "hash": "bb89cd3620c93a44",
-      "changed": "2026-12-21"
+      "hash": "d8bbc291f59d2bf1",
+      "changed": "2026-12-26"
     },
     "/compare/muse-glimmer-30b-q4-vs-gemma-4-26b-a4b-q4/": {
-      "hash": "b9d8fe001cf6369b",
-      "changed": "2026-12-17"
+      "hash": "bba01fb0c02e032a",
+      "changed": "2026-12-26"
+    },
+    "/compare/muse-glimmer-30b-q4-vs-muse-glimmer-1-5-30b-qat-q4/": {
+      "hash": "b8f1c77e4eaac540",
+      "changed": "2026-12-26"
     },
     "/compare/nanbeige4-3-33b-q4-vs-matilda-quokka-1-40b-q4/": {
       "hash": "82f75f5663dc5aa7",
@@ -670,8 +686,8 @@
       "changed": "2026-12-10"
     },
     "/compare/nemotron-3-5-lightning-30b-q4-vs-flint-40b-a2-5b-ud-q4/": {
-      "hash": "794d62aca93107dd",
-      "changed": "2026-12-24"
+      "hash": "76e1e0acb71e3048",
+      "changed": "2026-12-26"
     },
     "/compare/nemotron-3-5-lightning-30b-q4-vs-qwen3-235b-a22b-2507-q4/": {
       "hash": "285e4c8a63ee2ed1",
@@ -818,8 +834,8 @@
       "changed": "2026-11-16"
     },
     "/compare/qwen3-5-9b-q4-vs-medgemma-2-e4b-q4/": {
-      "hash": "c6efcf01d9edd076",
-      "changed": "2026-12-20"
+      "hash": "f2169eec6922a185",
+      "changed": "2026-12-26"
     },
     "/compare/qwen3-5-9b-q4-vs-nemotron-3-5-lightning-30b-q4/": {
       "hash": "672a9a3ad794c607",
@@ -842,8 +858,8 @@
       "changed": "2026-12-18"
     },
     "/compare/qwen3-6-35b-a3b-q4-vs-muse-glimmer-30b-q4/": {
-      "hash": "f1d27296bbc7151f",
-      "changed": "2026-12-18"
+      "hash": "a3f937724fe3b6a1",
+      "changed": "2026-12-26"
     },
     "/compare/qwen3-6-35b-a3b-q4-vs-qwen4-35b-a3b-q4/": {
       "hash": "d8683182b663ef09",
@@ -1338,12 +1354,12 @@
       "changed": "2026-12-24"
     },
     "/models/flint-40b-a2.5b-ud-q4/": {
-      "hash": "e03b95ed57c9a449",
-      "changed": "2026-12-24"
+      "hash": "50b81e7e3e072fba",
+      "changed": "2026-12-26"
     },
     "/models/flint-v1.1-40b-a2.5b-q4/": {
-      "hash": "db2131219d9556aa",
-      "changed": "2026-12-24"
+      "hash": "1f5b43412475648a",
+      "changed": "2026-12-26"
     },
     "/models/gemma-3-12b-q4/": {
       "hash": "ac00d9eb73993cad",
@@ -1366,8 +1382,8 @@
       "changed": "2026-12-24"
     },
     "/models/gemma-4-e4b-q4/": {
-      "hash": "727bd8408db394f7",
-      "changed": "2026-12-23"
+      "hash": "184300ac99e426f8",
+      "changed": "2026-12-26"
     },
     "/models/glm-4.5-air-q4/": {
       "hash": "68772c841525a463",
@@ -1378,12 +1394,12 @@
       "changed": "2026-12-24"
     },
     "/models/glm-5.3-flash-ud-q4/": {
-      "hash": "9346a96dc8df8e7a",
-      "changed": "2026-12-24"
+      "hash": "197dd430efd3394b",
+      "changed": "2026-12-26"
     },
     "/models/glm-5.3-slim-ud-iq2-m/": {
-      "hash": "e543c59ea8cca6bb",
-      "changed": "2026-12-24"
+      "hash": "a61c7b3beceeedb0",
+      "changed": "2026-12-26"
     },
     "/models/gpt-oss-120b-mxfp4/": {
       "hash": "e63d8a94230ce88f",
@@ -1494,8 +1510,8 @@
       "changed": "2026-12-24"
     },
     "/models/medgemma-2-e4b-q4/": {
-      "hash": "3f03c2cd699ae8cd",
-      "changed": "2026-12-23"
+      "hash": "c869f8ec7df832f7",
+      "changed": "2026-12-26"
     },
     "/models/mellum2.1-12b-a2.5b-q4/": {
       "hash": "fa4d8f6744db7f55",
@@ -1538,12 +1554,12 @@
       "changed": "2026-12-24"
     },
     "/models/muse-glimmer-1.5-30b-qat-q4/": {
-      "hash": "7ff9bf4dfb5e2ce1",
-      "changed": "2026-12-24"
+      "hash": "ae52f2e6e31e9edd",
+      "changed": "2026-12-26"
     },
     "/models/muse-glimmer-30b-q4/": {
-      "hash": "e9202a83adc3d307",
-      "changed": "2026-12-24"
+      "hash": "dff88803ab956f2c",
+      "changed": "2026-12-26"
     },
     "/models/nanbeige4.3-33b-q4/": {
       "hash": "58ef8f8d92ccdd2a",

@@ -582,7 +582,7 @@ export function memoryNeighbourPairs(data: Dataset): [Model, Model][] {
 /**
  * Each model against the model of its own family nearest it in the memory it needs,
  * stronger side first, where the two are within a tenth of each other, both are current
- * and both are quantised the same way.
+ * and the two are different models.
  *
  * The rule above turns its own family away, and for most of a family that is right: at
  * one size a maker's rows are the quantisations and the generations the ladder and the
@@ -594,11 +594,15 @@ export function memoryNeighbourPairs(data: Dataset): [Model, Model][] {
  *
  * Three conditions keep the pair a real choice rather than a restatement. Both sides are
  * current, because where one is superseded the generation rule says that in its own
- * words and says it better. Both carry the same quantisation label, because the same
- * model at two precisions is one row's file size against another's and the model page
- * already lists those. And the two are within `MODEL_MEMORY_GAP` of each other in what
- * they ask of a machine, the same tenth and the same footprint the cross-family rule
- * reads, so the page opens on a figure a reader can act on.
+ * words and says it better. The two carry different names, because the same model at two
+ * precisions is one row's file size against another's and the model page already lists
+ * those; that is `otherQuantisations`'s own test, a shared `display_name`, rather than
+ * the quantisation label, which told a release apart from its successor and Flint apart
+ * from Flint 1.1 — two post-trainings of one base, each priced off the quantiser that
+ * published it, which is a choice and not a restatement. And the two are within
+ * `MODEL_MEMORY_GAP` of each other in what they ask of a machine, the same tenth and the
+ * same footprint the cross-family rule reads, so the page opens on a figure a reader can
+ * act on.
  *
  * One pair per model, its own nearest, for the reason the rule above gives: a band
  * writes a grid of near-identical pages around a crowded size.
@@ -614,7 +618,7 @@ export function familyMemoryPairs(data: Dataset): [Model, Model][] {
   for (const m of pool) {
     if (!current(m)) continue;
     const near = pool
-      .filter((o) => o.id !== m.id && o.family === m.family && current(o) && o.quantisation === m.quantisation)
+      .filter((o) => o.id !== m.id && o.family === m.family && current(o) && o.display_name !== m.display_name)
       .sort((x, y) => Math.abs(need(x) - need(m)) - Math.abs(need(y) - need(m)) || x.id.localeCompare(y.id))[0];
     if (!near) continue;
     if (Math.abs(need(near) - need(m)) / Math.min(need(near), need(m)) > MODEL_MEMORY_GAP) continue;

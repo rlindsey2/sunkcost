@@ -13,7 +13,7 @@ import {
 import { computeView } from '../src/compute';
 import { footprintGb, kvScaleFor } from '../src/fit';
 import {
-  appleChip, chipStepNames, discontinuedOn, generationNames, gpuCores, gpuPart, machineVerdict, runnersFor,
+  appleChip, chipStepNames, discontinuedOn, generationNames, gpuCores, gpuPart, machineVerdict, otherQuantisations, runnersFor,
   sameSilicon, shortHardwareLabel,
 } from '../src/pagekit';
 import { defaultState } from '../src/state';
@@ -688,17 +688,17 @@ describe('two models of one family that need about the same memory', () => {
   const current = (m: Model) => (m.generation ?? 'current') === 'current';
   const nearest = (m: Model) =>
     pool
-      .filter((o) => o.id !== m.id && o.family === m.family && current(o) && o.quantisation === m.quantisation)
+      .filter((o) => o.id !== m.id && o.family === m.family && current(o) && o.display_name !== m.display_name)
       .sort((x, y) => Math.abs(need(x) - need(m)) - Math.abs(need(y) - need(m)) || x.id.localeCompare(y.id))[0];
 
   it('cuts pairs at all', () => {
     expect(pairs.length).toBeGreaterThan(0);
   });
 
-  it('takes two models of one family at one quantisation, neither superseded, the stronger first', () => {
+  it('takes two different models of one family, neither superseded, the stronger first', () => {
     for (const [a, b] of pairs) {
       expect(a.family).toBe(b.family);
-      expect(a.quantisation).toBe(b.quantisation);
+      expect(a.display_name).not.toBe(b.display_name);
       expect(a.id).not.toBe(b.id);
       expect(current(a)).toBe(true);
       expect(current(b)).toBe(true);
@@ -740,6 +740,33 @@ describe('two models of one family that need about the same memory', () => {
     expect(pairs.map(([a, b]) => key(a, b))).not.toContain(
       key(model('mistral-small-4-119b-q4'), model('devstral-2-123b-q4')),
     );
+  });
+
+  it('keeps two post-trainings of one base that the quantisation label used to cut', () => {
+    // Flint and Flint 1.1 are two post-trainings of one base, each priced off the
+    // quantiser that published it, so their labels differ and the models do not; the
+    // same goes for a release and its successor, and for a family's two builds of one
+    // size. "Flint or Flint 1.1" is the question a reader with 32 GB types.
+    const key = (a: Model, b: Model) => [a.id, b.id].sort().join('|');
+    const have = pairs.map(([a, b]) => key(a, b));
+    for (const [x, y] of [
+      ['flint-40b-a2.5b-ud-q4', 'flint-v1.1-40b-a2.5b-q4'],
+      ['muse-glimmer-30b-q4', 'muse-glimmer-1.5-30b-qat-q4'],
+      ['gemma-4-e4b-q4', 'medgemma-2-e4b-q4'],
+    ]) {
+      expect(model(x).quantisation).not.toBe(model(y).quantisation);
+      expect(have).toContain(key(model(x), model(y)));
+    }
+  });
+
+  it('still turns away one model at two precisions, by the name the two share', () => {
+    // what the quantisation label was standing in for: the same weights at two
+    // precisions is one row's file size against another's, and the model page lists
+    // those already. otherQuantisations() reads a shared display_name for it, and so
+    // does this rule.
+    for (const [a, b] of pairs) expect(otherQuantisations(a, data).map((x) => x.id)).not.toContain(b.id);
+    const twice = data.models.filter((m) => otherQuantisations(m, data).length > 0);
+    expect(twice.length).toBeGreaterThan(0);
   });
 });
 

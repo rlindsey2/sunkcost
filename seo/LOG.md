@@ -49,7 +49,14 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       stands for both. The V4-Flash row already on the site has the same shape: 10.81 GB against the 7.10 the formula gives
       it, which is the speed printed on its page and on the five machine pages that hold it. **On 2026-12-24 this line
       holds five models in four families**: Pack-of-Pups, the front of the candidate queue, reads 3.32 GB a token against
-      1.20, and Dory2.0-4B loops 24 of its 52 layers twice a token and cannot say so at all.
+      1.20, and Dory2.0-4B loops 24 of its 52 layers twice a token and cannot say so at all. **On 2026-12-26 it holds
+      seven, and the two it took that day are the week's two biggest names.** Tencent's Hy4.1-flash reads 10.31 GB a
+      token against the 7.25 the formula gives it, because a 63.36B per-layer embedding table it barely touches is 29% of
+      its parameters while the 7.00B trunk it reads whole is quantised at 8.75 bits; Ling 3.3 flash reads 23.11 GB
+      against 14.91 for the same reason, a 16.41B trunk at 8.84 bits over experts at 4.66. Both are read off their own
+      files in seo/MODEL-WATCH.md. What that pair settles is where the fault falls: it is the trunk's bits, not the
+      experts'. Vultr's IQ3_M of Ling 3.2 flash put the trunk at 4.28 bits and the estimate landed within 3.9%, which is
+      why that model is a row; every other build read since keeps the trunk at Q8_0, and none of them can be priced.
 
 ## Backlog (ordered by expected traffic impact)
 
@@ -123,7 +130,19 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       times a token, two by default, so it wants the same line Nanbeige4.3-3B does, and llama.cpp support is the unmerged
       ggml-org/llama.cpp#32766 with the card pinning a fork. NVIDIA's own repository publishes BF16 only.
       **`allenai/Olmo-Research-Preview-72B-A4B-Base` is out**: gated for manual approval, base only, and `olmo3moe` is
-      carried by a Transformers plugin of its own rather than by master. `mistralai/NemoChonk-Flash-422B-A24B-Preview` (2026-12-16) is the Nano's bigger sibling and waits behind the same `src/fit.ts` line. Then `perplexity-ai/hydra-1-flash` is `glm5-next` with 288 experts and a vision config, carried by master but quantised only by Xylolabs, and `nvidia/Nemotron-Labs-Cascade-3-30B-A3B` (2026-12-18) is `nemotron_h` with 128 experts, licence "other", and one 171-download third-party GGUF, so both wait on bartowski, unsloth or ggml-org. `PrimeIntellect/INTELLECT-4` (2026-12-18) is `deepseek_v4` with no GGUF at all.
+      carried by a Transformers plugin of its own rather than by master. `mistralai/NemoChonk-Flash-422B-A24B-Preview` (2026-12-16) is the Nano's bigger sibling and waits behind the same `src/fit.ts` line. Then `perplexity-ai/hydra-1-flash` is `glm5-next` with 288 experts and a vision config, carried by master but quantised only by Xylolabs, and `nvidia/Nemotron-Labs-Cascade-3-30B-A3B` (2026-12-18) is `nemotron_h` with 128 experts, licence "other", and one 171-download third-party GGUF, so both wait on bartowski, unsloth or ggml-org. `PrimeIntellect/INTELLECT-4` (2026-12-18) is `deepseek_v4` with no GGUF at all. **Three names went out on 2026-12-26
+      and one came in.** `tencent/Hy4.1-flash` and `inclusionAI/Ling-3.3-flash` are out on `src/fit.ts`, both read in
+      full (seo/MODEL-WATCH.md), and the Hy4-flash line above is settled with them: `hy_v4_flash` is registered on
+      master, so the unmerged patch that held it is gone and the indexer was never the question. `FermionResearch/Neutrino-2`
+      (2026-12-23) publishes two `.weights` files in a format of its own and no safetensors, so there is nothing to read
+      until a GGUF of it has traction. The one that came in is **`zai-org/GLM-5.4`** (2026-12-01, 921 likes),
+      753,985,860,610 parameters on `glm_loop`, which master registers as `glm-loop`, with third-party GGUFs at 181 to
+      331 GB that all fit 384 GB. It is the biggest name the watch has not read, and because a loop is the shape Ryan's
+      line was opened for, its header is the next read rather than its price. **And two rows wait on Ryan for a reason
+      no other candidate has**: `LoyalAI/Loyal-Puli-1.5-30B` and `Loyal-Puli-30B` are ternary builds of two models
+      already priced here, with the publisher's own GGUF ladder, under a licence whose section 11 bars Anthropic and
+      restricts integration with Claude and Claude Code. Stating a published file size is not using the weights, but the
+      agent writing the page is Claude Code, so the call is his.
 
 - [ ] **Half the table's rented prices were read on one day fifty days ago.** 47 of the 99 rows carry
       `cloud_equivalent.checked` 2026-10-29 and a `source` that says only "OpenRouter, cheapest active endpoint",
@@ -165,19 +184,13 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       in `cloud_equivalent.note`, which nothing reads back either. Either the field should be what the page prints or the note
       should be held against it. And on an unscored row `index_version` is read by nothing at all, so it can say any index.
 
-- [ ] **Two Flint rows sit 6.8% apart in memory and no page puts them side by side.** `familyMemoryPairs()` cuts the
-      pair on the one condition that does not fit it: both sides have to carry the same quantisation label, and Flint is
-      unsloth's `UD-Q4_K_XL` where Flint 1.1 is ggml-org's `Q4_K_M`. The condition's own reason is the same model at two
-      precisions, which these are not — they are two post-trainings of one base, each priced off the quantiser that
-      published it, and "Flint or Flint 1.1" is the question a reader with 32 GB types. The rule is in `src/versus-card.ts`,
-      so a push, and it wants reading against every other same-family pair before it moves. **A second pair joined it on
-      2026-12-19 and it is the stronger case**: Muse Glimmer 1.5 30B is Muse Glimmer 30B's architecture to the byte with
-      eight times the window, and the two get no head-to-head because one is Meta's `QAT Q4_K` and the other bartowski's
-      `Q4_K_M`. A release and its successor is exactly the comparison a reader comes for, and the label is the only thing
-      in the way. **A third pair joined them on 2026-12-25 and it is the same shape at the top of the table**: Ling 3.2 flash is
-      Ling 3.1 flash's successor at the same 560B and 25B active and the same 72-layer geometry, and the two get no head-to-head
-      because one is bartowski's `Q4_K_M` and the other vultr's `IQ3_M`. Here the labels do mark a real difference, 270.02 GB
-      against 357.97, which is the reader's question rather than a reason to withhold the page.
+- [ ] **Ling 3.2 flash and Ling 3.1 flash get no head-to-head, and the memory gap is why.** The
+      quantisation-label condition that held three same-family pairs apart went on 2026-12-26 and this pair was not one
+      of them: the two are 270.02 GB against 357.97, 33% apart in what they need at 32k, where `MODEL_MEMORY_GAP`
+      allows a tenth. A successor at the same 560B and 25B active and the same 72-layer geometry is the comparison a
+      reader comes for, and here the labels mark a real difference rather than hide one, so what would carry it is a
+      rule that reaches a release and its successor by their names rather than by their footprints.
+      `modelGenerationPairs()` does that already for a row the maker has retired, and neither of these is retired.
 
 - [ ] **Bonsai 2 should be `legacy` and the flag alone will not do it.** **Muse Glimmer 30B wants the same thing from
       2026-12-19**: artificialanalysis.ai calls it deprecated in so many words and points a reader at Muse Glimmer 1.5,
@@ -334,16 +347,16 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
 
 ## Runs
 
-### 2026-12-25 — Ling 3.2 flash is a row, and the architecture that blocked it was never the GGUF's
-`ling-3.2-flash-iq3-m` is in `data/models.json`: inclusionAI's successor to the Ling 3.1 flash row, 560B total and 25B
-active, 63 Kimi Delta Attention layers and 9 gated MLA, priced at `vultr/Ling-3.2-flash-GGUF`'s **IQ3_M, 270.02 GB over
-1,603 records at 3.83 bits a parameter**, reading text, images and video. **The blocker was a misread that stood 16
-days**: `bailing_moe_v3_vl` is the Transformers `model_type`, where the GGUF's own architecture is `bailingmoe3`, which
-master registers, builds with the `kda.*` keys and has a `ling3vl` projector for. A candidate parked on master's table
-wants re-reading against the header the quantiser wrote. **Q4_K_M is not the file priced**: Vultr's per-layer recipe
-puts its trunk at 8.48 bits against 5.21 for the routed experts, so a token reads 22.53 GB where the formula gives
-16.70, 26% fast; at IQ3_M the sides are 4.28 and 3.82 and the estimate runs 3.9% fast. Nine latent layers at 1,152
-bytes is 10,368 a token, 2.72 GB at 256k against 270 GB of weights. Price: OpenRouter's one endpoint, DeepInfra at fp4.
-Verified: validate, 497 tests, the build clean at 424 pages, the model page and the new head-to-head read rendered.
-Watch done to 2026-12-25. Next: the rented-price sweep, whose hole is the item below it in the backlog.
-
+### 2026-12-26 — Two builds of one family get a head-to-head, and the label stops cutting them
+`familyMemoryPairs()` turned a same-family pair away unless both sides carried the same quantisation label. The
+label was standing in for "one model at two precisions", which this site already tests by the shared
+`display_name` `otherQuantisations()` reads, so the rule reads that instead and the build check and the index's
+own clause read it with it. Four pages, each the question a reader with one machine types: Flint 1.1 against
+Flint, Muse Glimmer 30B against Muse Glimmer 1.5, Gemma 4 E4B against MedGemma 2 E4B, GLM-5.3-Flash against
+GLM-5.3-SLIM. Ling 3.2 flash against Ling 3.1 flash is not among them and the backlog was wrong about why: the
+two are 33% apart in the memory they need, so the tenth cuts them and the label never came into it.
+Verified: 499 tests, typecheck, validate, the build clean at 428 pages and 248 comparisons, and all four pages
+read rendered.
+Watch done to 2026-12-26. Hy4.1-flash and Ling 3.3 flash are both out on `src/fit.ts`, read off their own files,
+and GLM-5.4 is the name behind them; figures and the licence question on the two Loyal Puli rows are in
+seo/MODEL-WATCH.md. Next: GLM-5.4's GGUF header, 754B parameters at `glm-loop`, builds of 181 to 331 GB.

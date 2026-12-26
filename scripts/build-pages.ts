@@ -7130,7 +7130,7 @@ const modelMatchUpKinds = (): MatchUpKind<Model>[] => {
     },
     {
       pairs: familyMemoryPairs(data),
-      clause: 'Each model against the one of its own family nearest it in the memory it needs, where neither is superseded and both are quantised the same way, which is the choice between two builds a maker sells side by side',
+      clause: 'Each model against the one of its own family nearest it in the memory it needs, where neither is superseded and the two are different models rather than one model at two precisions, which is the choice between two builds a maker sells side by side',
     },
   ];
 };
@@ -9516,7 +9516,7 @@ function checkFamilyMemoryPairs() {
   const current = (m: Model) => (m.generation ?? 'current') === 'current';
   const nearest = (m: Model) =>
     pool
-      .filter((o) => o.id !== m.id && o.family === m.family && current(o) && o.quantisation === m.quantisation)
+      .filter((o) => o.id !== m.id && o.family === m.family && current(o) && o.display_name !== m.display_name)
       .sort((x, y) => Math.abs(need(x) - need(m)) - Math.abs(need(y) - need(m)) || x.id.localeCompare(y.id))[0];
 
   const SAYS = 'What is left to choose between them';
@@ -9531,7 +9531,7 @@ function checkFamilyMemoryPairs() {
       continue;
     }
     if (a.family !== b.family) problems.push(`${path} sets two families against each other and was cut as one family`);
-    if (a.quantisation !== b.quantisation) problems.push(`${path} sets ${a.quantisation} against ${b.quantisation}, and the rule holds the quantisation still`);
+    if (a.display_name === b.display_name) problems.push(`${path} sets ${a.display_name} against itself at another precision, which the model page lists already`);
     for (const m of [a, b]) if (!current(m)) problems.push(`${path} carries ${m.display_name}, which is superseded, where the generation rule says it better`);
     const spread = Math.abs(need(a) - need(b)) / Math.min(need(a), need(b));
     if (spread > MODEL_MEMORY_GAP)

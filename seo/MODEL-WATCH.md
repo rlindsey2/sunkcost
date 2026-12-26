@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-25
+Last checked: 2026-12-26
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,88 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-26 · Hy4.1-flash and Ling 3.3 flash both read far more a token than the formula allows
+
+**Nothing was added today.** The two biggest open releases of the week were read in full off their own files and
+both are out on the `src/fit.ts` line on Ryan's side of seo/LOG.md, for the same reason and with the same shape.
+Both reads were ranged requests for the first 40 MB of every shard, the method the 2026-12-08 entry set up.
+
+**`tencent/Hy4.1-flash`** ([repo](https://huggingface.co/tencent/Hy4.1-flash), 2026-12-22, licence
+`tencent-hy-license`, 390 likes) is Tencent's flash multimodal release, 42 layers, 512 experts of which 16 fire,
+text and image in. **The runtime blocker the backlog carried for Hy4-flash is gone**: `src/llama-arch.cpp` on
+master registers `hy_v4_flash` (read today), the GGUF's own `general.architecture` is that word, and the
+compressed indexer that looked like a second blocker never came into it — the header states it as
+`attention.indexer.head_count` 16, `key_length` 128, `top_k` 2048 and master builds it. GGUFs went up from 2026-12-24
+on, AngelSlim's own at 147,281 downloads and bartowski's at 2,468, both read today.
+
+- **The file read is [bartowski's](https://huggingface.co/bartowski/Hy4.1-flash-GGUF) `Q4_K_M`, five shards of
+  136,305,479,232 bytes.** Its 1,380 tensor records, which is `split.tensors.count`, hold **218,938,353,741
+  parameters in 136,299,960,660 bytes**, 4.98 bits a parameter, the rest of the file being the five headers.
+- **Three parts at three precisions.** One tensor, `per_layer_token_embd.weight`, is 63,360,615,936 of those
+  parameters at Q5_0, 43.56 GB, and a token touches 64 rows of 96 values in it. The 123 routed-expert tensors are
+  148,579,024,896 parameters at 4.58 bits, 85.09 GB, and 16 of 512 experts fire. The trunk is the remaining
+  6,998,712,909 parameters at **8.75 bits**, 7.65 GB, and a token reads all of it.
+- **So a token reads 7.65 GB of trunk and 2.66 GB of experts, 10.31 GB**, where `weights_gb × active / params`
+  gives 7.25: the estimate runs **42% fast**. Treating the embedding table as `lazy_weights` the way the Qwen4
+  35B-A3B row does does not rescue it — 92.74 GB resident over 155.58B parameters gives 6.94 GB, 49% fast.
+- **[Xylolabs'](https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF) `Q4_K_M` is worse, and it is the same fault**:
+  133,447,774,356 bytes over the same 1,380 records, the table down at 4.50 bits and the trunk up at 9.15, so a
+  token reads 10.81 GB against 7.10, **52% fast**.
+- Geometry, for the day a row is possible: `block_count` 42, `embedding_length` 3072, `attention.head_count` 32 on
+  12 layers and 64 on 30, `head_count_kv` 1, `key_length` 576, `kv_lora_rank` 512, `key_length_mla` and
+  `value_length_mla` 256, `attention.sliding_window` 512 on the 30, `expert_count` 512, `expert_used_count` 16,
+  `expert_feed_forward_length` 1536, `leading_dense_block_count` 1, `ple.layers` [1, 11, 21, 31],
+  `embedding_length_per_layer_input` 96, `context_length` 1048576, `vocab_size` 120832, `general.file_type` 15.
+  Xylolabs publishes the projector as `mmproj-Hy4.1-flash-BF16.gguf`, 1,044,397,760 bytes.
+
+**`inclusionAI/Ling-3.3-flash`** ([repo](https://huggingface.co/inclusionAI/Ling-3.3-flash), 2026-12-24, MIT) is
+the Ling 3.2 flash row's successor at the same 560B and 25B active, and the traction this item was waiting for
+arrived: [Xylolabs](https://huggingface.co/Xylolabs/Ling-3.3-flash-GGUF) published a ladder on 2026-12-25, 5,138
+downloads. Its `Q4_K_M` is eight shards of 336,897,971,552 bytes, whose 1,666 records hold **564,013,730,368
+parameters in 336,891,373,824 bytes**, 4.78 bits a parameter. The split is the same shape: experts 547,608,330,240 parameters at **4.66 bits**, trunk 16,405,400,128
+at **8.84**, 8 of 512 experts firing, so a token reads **23.11 GB against the formula's 14.91, 55% fast**. The
+header is `bailingmoe3` again, with `context_length` 1048576 where Ling 3.2 flash's is 262144, nine MLA layers of
+72 on `head_count_kv` 1, `key_length` 576, `kv_lora_rank` 512, `expert_group_count` 8 of which 4 are used, and an
+`attention.indexer` block the 3.2 header does not carry. IQ3_M is 255.21 GB and Q3_K_M 277.67, both inside 384 GB.
+
+**What these two settle is where the fault lies, and it is the trunk's bits rather than the experts'.** Vultr's
+IQ3_M of Ling 3.2 flash put its trunk at 4.28 bits against 3.82 for the experts and the estimate landed within
+3.9%, which is why that model is a row and its own Q4_K_M, at 8.48 against 5.21, is not. Every build read since
+keeps the trunk at Q8_0 while taking the experts to four bits or below, and none of them can be priced here. So a
+candidate is worth checking build by build rather than once: the question is not the model's but the quantiser's.
+
+**`zai-org/GLM-5.4`** ([repo](https://huggingface.co/zai-org/GLM-5.4), 2026-12-01, licence `other`, 921 likes) is
+the biggest name this watch has not read. Its `config.json` gives `GlmLoopForConditionalGeneration` and
+`model_type` `glm_loop` with `quant_method` mxfp8, and its safetensors index counts **753,985,860,610 parameters**
+over 282 shards. Master registers it as `glm-loop` in `src/llama-arch.cpp`. Z.ai publishes no GGUF; the builds are
+third-party, [V3sr's](https://huggingface.co/V3sr/GLM-5.4-chonk-GGUF) at IQ1_S 181.49 GB, IQ2_XS 250.34 and IQ3_XS
+330.67, all of which fit 384 GB, at 7,885 downloads. **Its header is the next read**, and because a loop is the
+shape Ryan's `src/fit.ts` line was opened for, how many times a token crosses its layers is the first question
+rather than the last.
+
+**Two Loyal rows wait on Ryan, and not on a figure.**
+[`LoyalAI/Loyal-Puli-1.5-30B`](https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B) (2026-12-24) and
+[`Loyal-Puli-30B`](https://huggingface.co/LoyalAI/Loyal-Puli-30B) (2026-12-22) are ternary builds of Muse Glimmer
+1.5 30B and Muse Glimmer 30B, both rows here, text only with the vision tower removed, 27.85B parameters at a 131k
+window. Loyal publishes its own GGUF ladder for the 1.5: `Loyal-Puli-1.5-30B-Q4_K_M.gguf` at 16,935,315,872 bytes,
+28,381 downloads, with a `TQ1_G` of 7,603,581,504 bytes that needs the patch shipped beside it, the shape the Loyal
+6GB row already describes. Everything a row needs is a ranged read away. What stops a run adding them is the
+licence: Loyal's modifications are under its No Anthropic License v1.0, whose section 11 bars Anthropic and its
+subsidiaries from using, modifying or distributing the model and restricts integration with Anthropic products,
+Claude and Claude Code named. Reading a public model card and stating a published file size is not using the
+weights, and this site is Ryan's rather than Anthropic's, so there is a good case that nothing in the licence
+reaches a page about the model. But the agent that would write it is Claude Code, which the licence names, and
+that is a call for Ryan to make rather than for a run.
+
+**`FermionResearch/Neutrino-2`** ([repo](https://huggingface.co/FermionResearch/Neutrino-2), 2026-12-23, licence
+`fermion-community-license-1.1`, 507 likes) publishes `neutrino-2-mac.weights` and `neutrino-2-server.weights` in a
+format of its own with a `WEIGHTS_MANIFEST.json`, no safetensors and no config beyond an architecture name. One
+third-party GGUF exists at 2,482 downloads. Nothing to read until a build has traction.
+
+**Where the day's names came from.** Hugging Face's own likes-this-week list, the third place to look that the
+2026-12-23 entry found, gave every one of them; the web searches for December releases returned aggregator posts
+and nothing the hub had not already shown.
 
 ### 2026-12-25 · Ling 3.2 flash is a row, and the architecture that blocked it was never the GGUF's
 
