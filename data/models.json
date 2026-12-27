@@ -25,10 +25,10 @@
       "name": "Llama 3.1 8B Instruct",
       "input_price_per_mtok": 0.02,
       "output_price_per_mtok": 0.04,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, cheapest of four active endpoints on both prices: DeepInfra at fp8",
       "source_url": "https://openrouter.ai/meta-llama/llama-3.1-8b-instruct",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "Llama 3.1 Community License",
     "sources": [
@@ -76,10 +76,10 @@
       "name": "Llama 3.1 8B Instruct",
       "input_price_per_mtok": 0.02,
       "output_price_per_mtok": 0.04,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, cheapest of four active endpoints on both prices: DeepInfra at fp8",
       "source_url": "https://openrouter.ai/meta-llama/llama-3.1-8b-instruct",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "Llama 3.1 Community License",
     "sources": [
@@ -127,10 +127,10 @@
       "name": "Ministral 3 8B",
       "input_price_per_mtok": 0.15,
       "output_price_per_mtok": 0.15,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, the one active endpoint: Mistral, precision not stated",
       "source_url": "https://openrouter.ai/mistralai/ministral-8b-2512",
       "is_exact_match": false,
-      "checked": "2026-10-29",
+      "checked": "2026-12-27",
       "note": "Nobody rents Qwen3 8B by the token any more: it has no active OpenRouter endpoint. Priced as Ministral 3 8B, the current hosted model closest to it on the intelligence index (5 against 5) and the nearest to it in size.",
       "stand_in": true,
       "stand_in_for": "ministral-3-8b-q4",
@@ -180,12 +180,12 @@
     "capability_note": "The sweet spot for a 24 GB machine. Everyday coding help is usable; long agent loops drift.",
     "cloud_equivalent": {
       "name": "Qwen3 14B",
-      "input_price_per_mtok": 0.1,
-      "output_price_per_mtok": 0.22,
-      "source": "OpenRouter, cheapest active endpoint",
+      "input_price_per_mtok": 0.096,
+      "output_price_per_mtok": 0.192,
+      "source": "OpenRouter, cheapest of four active endpoints on both prices: DeepInfra at fp8 on its flex tier",
       "source_url": "https://openrouter.ai/qwen/qwen3-14b",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "Apache 2.0",
     "sources": [
@@ -231,12 +231,12 @@
     "capability_note": "Strong for day-to-day coding help. Slips on long multi-step chains.",
     "cloud_equivalent": {
       "name": "Qwen3 32B",
-      "input_price_per_mtok": 0.08,
-      "output_price_per_mtok": 0.28,
-      "source": "OpenRouter, cheapest active endpoint",
+      "input_price_per_mtok": 0.064,
+      "output_price_per_mtok": 0.224,
+      "source": "OpenRouter, cheapest of five active endpoints on both prices: DeepInfra at fp8 on its flex tier",
       "source_url": "https://openrouter.ai/qwen/qwen3-32b",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "Apache 2.0",
     "sources": [
@@ -282,12 +282,12 @@
     "capability_note": "Near-lossless precision. Only worth it if you have the memory to spare; it halves your speed.",
     "cloud_equivalent": {
       "name": "Qwen3 32B",
-      "input_price_per_mtok": 0.08,
-      "output_price_per_mtok": 0.28,
-      "source": "OpenRouter, cheapest active endpoint",
+      "input_price_per_mtok": 0.064,
+      "output_price_per_mtok": 0.224,
+      "source": "OpenRouter, cheapest of five active endpoints on both prices: DeepInfra at fp8 on its flex tier",
       "source_url": "https://openrouter.ai/qwen/qwen3-32b",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "Apache 2.0",
     "sources": [
@@ -335,10 +335,10 @@
       "name": "Qwen3 30B-A3B Instruct 2507",
       "input_price_per_mtok": 0.09,
       "output_price_per_mtok": 0.3,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, cheapest of two active endpoints on both prices: SiliconFlow at fp8",
       "source_url": "https://openrouter.ai/qwen/qwen3-30b-a3b-instruct-2507",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "Apache 2.0",
     "sources": [
@@ -386,10 +386,10 @@
       "name": "Qwen3-Coder 30B-A3B",
       "input_price_per_mtok": 0.07,
       "output_price_per_mtok": 0.28,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, cheapest of two active endpoints on both prices: SiliconFlow at fp8",
       "source_url": "https://openrouter.ai/qwen/qwen3-coder-30b-a3b-instruct",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "Apache 2.0",
     "sources": [
@@ -435,12 +435,12 @@
     "capability_note": "The closest thing to a frontier model that fits in 256 GB. Needs an Ultra-class Mac.",
     "cloud_equivalent": {
       "name": "Qwen3 235B-A22B 2507",
-      "input_price_per_mtok": 0.0875,
-      "output_price_per_mtok": 0.35,
-      "source": "OpenRouter, cheapest active endpoint",
+      "input_price_per_mtok": 0.072,
+      "output_price_per_mtok": 0.44,
+      "source": "OpenRouter, cheapest of four active endpoints on both prices: DeepInfra at fp8 on its flex tier",
       "source_url": "https://openrouter.ai/qwen/qwen3-235b-a22b-2507",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "Apache 2.0",
     "sources": [
@@ -498,13 +498,13 @@
     "capability_note": "Strong multilingual for its size and light on KV cache. Not a coding model.",
     "cloud_equivalent": {
       "name": "Gemma 3 12B it",
-      "input_price_per_mtok": 0.05,
-      "output_price_per_mtok": 0.15,
-      "source": "OpenRouter, cheapest active endpoint",
+      "input_price_per_mtok": 0.04,
+      "output_price_per_mtok": 0.12,
+      "source": "OpenRouter, cheapest of four active endpoints on both prices: DeepInfra at bf16 on its flex tier",
       "source_url": "https://openrouter.ai/google/gemma-3-12b-it",
       "is_exact_match": true,
-      "checked": "2026-10-29",
-      "note": "Single provider on OpenRouter; price is fragile."
+      "checked": "2026-12-27",
+      "note": "Two providers rent it on OpenRouter: DeepInfra on three service tiers and NextBit on one, and NextBit's int4 endpoint is nearly nine times the price per input token, so this figure rests on a single provider."
     },
     "license": "Gemma Terms of Use",
     "sources": [
@@ -562,12 +562,12 @@
     "capability_note": "Good writer and translator. Coding is serviceable; tool use is not its thing.",
     "cloud_equivalent": {
       "name": "Gemma 3 27B it",
-      "input_price_per_mtok": 0.08,
-      "output_price_per_mtok": 0.16,
-      "source": "OpenRouter, cheapest active endpoint",
+      "input_price_per_mtok": 0.064,
+      "output_price_per_mtok": 0.128,
+      "source": "OpenRouter, cheapest of four active endpoints on both prices: DeepInfra at fp8 on its flex tier",
       "source_url": "https://openrouter.ai/google/gemma-3-27b-it",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "Gemma Terms of Use",
     "sources": [
@@ -621,12 +621,12 @@
     "capability_note": "Well-rounded, follows instructions tightly, decent function calling. Nothing exceptional.",
     "cloud_equivalent": {
       "name": "Mistral Small 3.2 24B",
-      "input_price_per_mtok": 0.075,
-      "output_price_per_mtok": 0.2,
-      "source": "OpenRouter, cheapest active endpoint",
+      "input_price_per_mtok": 0.06,
+      "output_price_per_mtok": 0.16,
+      "source": "OpenRouter, cheapest of four active endpoints on both prices: DeepInfra at fp8 on its flex tier",
       "source_url": "https://openrouter.ai/mistralai/mistral-small-3.2-24b-instruct",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "Apache 2.0",
     "sources": [
@@ -784,10 +784,10 @@
       "name": "Llama 3.3 70B Instruct",
       "input_price_per_mtok": 0.1,
       "output_price_per_mtok": 0.32,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, cheapest of seven active endpoints on both prices: DeepInfra at fp8",
       "source_url": "https://openrouter.ai/meta-llama/llama-3.3-70b-instruct",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "Llama 3.3 Community License",
     "sources": [
@@ -894,10 +894,10 @@
       "name": "gpt-oss-120b",
       "input_price_per_mtok": 0.03,
       "output_price_per_mtok": 0.15,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, cheapest of nineteen active endpoints on both prices: Near AI at fp4",
       "source_url": "https://openrouter.ai/openai/gpt-oss-120b",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "Apache 2.0",
     "sources": [
@@ -943,12 +943,12 @@
     "capability_note": "Built for agentic coding; unusually good tool use for a model this size. Needs 96 GB or more.",
     "cloud_equivalent": {
       "name": "GLM-4.5-Air",
-      "input_price_per_mtok": 0.13,
-      "output_price_per_mtok": 0.85,
-      "source": "OpenRouter, cheapest active endpoint",
+      "input_price_per_mtok": 0.14,
+      "output_price_per_mtok": 0.86,
+      "source": "OpenRouter, cheapest of two active endpoints on both prices: SiliconFlow at fp8",
       "source_url": "https://openrouter.ai/z-ai/glm-4.5-air",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "MIT",
     "sources": [
@@ -1006,12 +1006,12 @@
     "capability_note": "Enormous context on paper. Reception on quality-for-size was mixed; the 30B MoEs are usually the better buy.",
     "cloud_equivalent": {
       "name": "Llama 4 Scout",
-      "input_price_per_mtok": 0.1,
-      "output_price_per_mtok": 0.3,
-      "source": "OpenRouter, cheapest active endpoint",
+      "input_price_per_mtok": 0.08,
+      "output_price_per_mtok": 0.24,
+      "source": "OpenRouter, cheapest of three active endpoints on both prices: DeepInfra at fp8 on its flex tier",
       "source_url": "https://openrouter.ai/meta-llama/llama-4-scout",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "Llama 4 Community License",
     "sources": [
@@ -1071,12 +1071,12 @@
     "capability_note": "Not yet rated: released after our last ratings pass. Sizes and prices are current.",
     "cloud_equivalent": {
       "name": "Gemma 4 31B it",
-      "input_price_per_mtok": 0.1,
-      "output_price_per_mtok": 0.34,
-      "source": "OpenRouter, cheapest active endpoint",
+      "input_price_per_mtok": 0.069,
+      "output_price_per_mtok": 0.116,
+      "source": "OpenRouter, cheapest of twenty-two active endpoints at fifteen input tokens to each output: PrimeIntellect at fp8",
       "source_url": "https://openrouter.ai/google/gemma-4-31b-it",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "Apache 2.0",
     "sources": [
@@ -1206,12 +1206,12 @@
     "capability_note": "Not yet rated: released after our last ratings pass. Sizes and prices are current.",
     "cloud_equivalent": {
       "name": "Qwen3.8 27B",
-      "input_price_per_mtok": 0.039,
-      "output_price_per_mtok": 1.25,
-      "source": "OpenRouter, cheapest active endpoint",
+      "input_price_per_mtok": 0.04,
+      "output_price_per_mtok": 1.35,
+      "source": "OpenRouter, cheapest of twenty-three active endpoints at fifteen input tokens to each output: Near AI at fp8",
       "source_url": "https://openrouter.ai/qwen/qwen3.8-27b",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "Apache 2.0",
     "sources": [
@@ -1263,10 +1263,10 @@
       "name": "Mistral Small 4",
       "input_price_per_mtok": 0.15,
       "output_price_per_mtok": 0.6,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, the one active endpoint: Mistral, precision not stated",
       "source_url": "https://openrouter.ai/mistralai/mistral-small-2603",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "Apache 2.0",
     "sources": [
@@ -1329,10 +1329,10 @@
       "name": "Muse Glimmer 30B",
       "input_price_per_mtok": 0.3,
       "output_price_per_mtok": 1.2,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, cheapest of three active endpoints on both prices: DeepInfra at bf16",
       "source_url": "https://openrouter.ai/meta/muse-glimmer-30b",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "Apache 2.0",
     "max_context_tokens": 131072,
@@ -1497,10 +1497,10 @@
       "name": "Granite 4.2 8B",
       "input_price_per_mtok": 0.06,
       "output_price_per_mtok": 0.15,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, the one active endpoint: CoreWeave at bf16",
       "source_url": "https://openrouter.ai/ibm-granite/granite-4.2-8b",
       "is_exact_match": false,
-      "checked": "2026-10-29",
+      "checked": "2026-12-27",
       "stand_in": true,
       "stand_in_for": "granite-4.2-8b-q4",
       "stand_in_basis": "nearest_score",
@@ -1557,10 +1557,10 @@
       "name": "Ling 3.1 Flash",
       "input_price_per_mtok": 0.075,
       "output_price_per_mtok": 0.225,
-      "source": "OpenRouter, cheapest of two active endpoints: DeepInfra and Novita tied on it",
+      "source": "OpenRouter, the one active endpoint: Ant Digital at fp8",
       "source_url": "https://openrouter.ai/inclusionai/ling-3.1-flash",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "MIT",
     "max_context_tokens": 262144,
@@ -1668,10 +1668,10 @@
       "name": "Granite 4.2 8B",
       "input_price_per_mtok": 0.06,
       "output_price_per_mtok": 0.15,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, the one active endpoint: CoreWeave at bf16",
       "source_url": "https://openrouter.ai/ibm-granite/granite-4.2-8b",
       "is_exact_match": false,
-      "checked": "2026-10-29",
+      "checked": "2026-12-27",
       "stand_in": true,
       "stand_in_for": "granite-4.2-8b-q4",
       "stand_in_basis": "nearest_size",
@@ -1725,10 +1725,10 @@
       "name": "Granite 4.2 8B",
       "input_price_per_mtok": 0.06,
       "output_price_per_mtok": 0.15,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, the one active endpoint: CoreWeave at bf16",
       "source_url": "https://openrouter.ai/ibm-granite/granite-4.2-8b",
       "is_exact_match": false,
-      "checked": "2026-10-29",
+      "checked": "2026-12-27",
       "stand_in": true,
       "stand_in_for": "granite-4.2-8b-q4",
       "stand_in_basis": "nearest_score",
@@ -1923,10 +1923,10 @@
       "name": "Qwen3.5 122B-A10B",
       "input_price_per_mtok": 0.26,
       "output_price_per_mtok": 2.08,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, the one active endpoint: Alibaba, precision not stated",
       "source_url": "https://openrouter.ai/qwen/qwen3.5-122b-a10b",
       "is_exact_match": false,
-      "checked": "2026-10-29",
+      "checked": "2026-12-27",
       "stand_in": true,
       "stand_in_for": "qwen3.5-122b-a10b-ud-q4",
       "stand_in_basis": "finetune",
@@ -1983,10 +1983,10 @@
       "name": "Granite 4.2 8B",
       "input_price_per_mtok": 0.06,
       "output_price_per_mtok": 0.15,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, the one active endpoint: CoreWeave at bf16",
       "source_url": "https://openrouter.ai/ibm-granite/granite-4.2-8b",
       "is_exact_match": false,
-      "checked": "2026-10-29",
+      "checked": "2026-12-27",
       "stand_in": true,
       "stand_in_for": "granite-4.2-8b-q4",
       "stand_in_basis": "nearest_size",
@@ -2043,10 +2043,10 @@
       "name": "Granite 4.2 8B",
       "input_price_per_mtok": 0.06,
       "output_price_per_mtok": 0.15,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, the one active endpoint: CoreWeave at bf16",
       "source_url": "https://openrouter.ai/ibm-granite/granite-4.2-8b",
       "is_exact_match": false,
-      "checked": "2026-10-29",
+      "checked": "2026-12-27",
       "stand_in": true,
       "stand_in_for": "granite-4.2-8b-q4",
       "stand_in_basis": "nearest_size",
@@ -2590,10 +2590,10 @@
       "name": "Granite 4.2 8B",
       "input_price_per_mtok": 0.06,
       "output_price_per_mtok": 0.15,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, the one active endpoint: CoreWeave at bf16",
       "source_url": "https://openrouter.ai/ibm-granite/granite-4.2-8b",
       "is_exact_match": false,
-      "checked": "2026-10-29",
+      "checked": "2026-12-27",
       "stand_in": true,
       "stand_in_for": "granite-4.2-8b-q4",
       "stand_in_basis": "nearest_score",
@@ -2654,12 +2654,12 @@
     "capability_note": "Not yet rated: released after our last ratings pass. The previous dense Qwen at this size; Qwen3.8 27B scores higher for the same memory.",
     "cloud_equivalent": {
       "name": "Qwen3.6 27B",
-      "input_price_per_mtok": 0.25,
-      "output_price_per_mtok": 2.0,
-      "source": "OpenRouter, cheapest active endpoint",
+      "input_price_per_mtok": 0.256,
+      "output_price_per_mtok": 2.56,
+      "source": "OpenRouter, cheapest of seven active endpoints on both prices: DeepInfra at fp8 on its flex tier",
       "source_url": "https://openrouter.ai/qwen/qwen3.6-27b",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "Apache 2.0",
     "max_context_tokens": 262144,
@@ -2707,12 +2707,12 @@
     "capability_note": "Not yet rated: released after our last ratings pass. Qwen's current coding model: 80B on disk but only 3B active per token.",
     "cloud_equivalent": {
       "name": "Qwen3-Coder Next",
-      "input_price_per_mtok": 0.12,
+      "input_price_per_mtok": 0.11,
       "output_price_per_mtok": 0.8,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, cheapest of two active endpoints on both prices: Chutes at fp4",
       "source_url": "https://openrouter.ai/qwen/qwen3-coder-next",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "Apache 2.0",
     "max_context_tokens": 262144,
@@ -2771,10 +2771,10 @@
       "name": "Qwen3.5 122B-A10B",
       "input_price_per_mtok": 0.26,
       "output_price_per_mtok": 2.08,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, the one active endpoint: Alibaba, precision not stated",
       "source_url": "https://openrouter.ai/qwen/qwen3.5-122b-a10b",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "Apache 2.0",
     "max_context_tokens": 262144,
@@ -2834,10 +2834,10 @@
       "name": "Qwen3.8 Flash",
       "input_price_per_mtok": 0.15,
       "output_price_per_mtok": 0.47,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, two active endpoints and both at this price: Alibaba, precision not stated",
       "source_url": "https://openrouter.ai/qwen/qwen3.8-flash",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "qwen-community-1.0",
     "max_context_tokens": 262144,
@@ -2886,10 +2886,10 @@
       "name": "Granite 4.2 8B",
       "input_price_per_mtok": 0.06,
       "output_price_per_mtok": 0.15,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, the one active endpoint: CoreWeave at bf16",
       "source_url": "https://openrouter.ai/ibm-granite/granite-4.2-8b",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "Apache 2.0",
     "max_context_tokens": 131072,
@@ -2938,10 +2938,10 @@
       "name": "GLM-4.7-Flash",
       "input_price_per_mtok": 0.0605,
       "output_price_per_mtok": 0.4,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, the one active endpoint: Cloudflare, precision not stated",
       "source_url": "https://openrouter.ai/z-ai/glm-4.7-flash",
       "is_exact_match": false,
-      "checked": "2026-10-29",
+      "checked": "2026-12-27",
       "stand_in": true,
       "stand_in_for": "glm-4.7-flash-q4",
       "stand_in_basis": "nearest_score",
@@ -2994,10 +2994,10 @@
       "name": "Ministral 3 8B",
       "input_price_per_mtok": 0.15,
       "output_price_per_mtok": 0.15,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, the one active endpoint: Mistral, precision not stated",
       "source_url": "https://openrouter.ai/mistralai/ministral-8b-2512",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "Apache 2.0",
     "max_context_tokens": 262144,
@@ -3046,10 +3046,10 @@
       "name": "Ministral 3 14B",
       "input_price_per_mtok": 0.2,
       "output_price_per_mtok": 0.2,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, the one active endpoint: Mistral, precision not stated",
       "source_url": "https://openrouter.ai/mistralai/ministral-14b-2512",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "Apache 2.0",
     "max_context_tokens": 262144,
@@ -3261,10 +3261,10 @@
       "name": "GLM-4.7-Flash",
       "input_price_per_mtok": 0.0605,
       "output_price_per_mtok": 0.4,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, the one active endpoint: Cloudflare, precision not stated",
       "source_url": "https://openrouter.ai/z-ai/glm-4.7-flash",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "MIT",
     "max_context_tokens": 202752,
@@ -3464,12 +3464,12 @@
     "capability_note": "Not yet rated: released after our last ratings pass. The DeepSeek that replaced the R1 distills. Its compressed cache makes a million-token context practical.",
     "cloud_equivalent": {
       "name": "DeepSeek V4-Flash",
-      "input_price_per_mtok": 0.04732,
-      "output_price_per_mtok": 0.09464,
-      "source": "OpenRouter, cheapest active endpoint at 15:1 input to output",
+      "input_price_per_mtok": 0.07,
+      "output_price_per_mtok": 0.14,
+      "source": "OpenRouter, cheapest of nine active endpoints on both prices: Cohere at fp8",
       "source_url": "https://openrouter.ai/deepseek/deepseek-v4-flash",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "MIT",
     "max_context_tokens": 1048576,
@@ -3517,12 +3517,12 @@
     "capability_note": "Not yet rated: released after our last ratings pass. 10B active out of 229B; fast for its size once it fits.",
     "cloud_equivalent": {
       "name": "MiniMax M2.7",
-      "input_price_per_mtok": 0.21,
-      "output_price_per_mtok": 0.84,
-      "source": "OpenRouter, cheapest active endpoint",
+      "input_price_per_mtok": 0.6,
+      "output_price_per_mtok": 1.8,
+      "source": "OpenRouter, the one active endpoint: Groq, precision not stated",
       "source_url": "https://openrouter.ai/minimax/minimax-m2.7",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "MiniMax Non-Commercial License",
     "max_context_tokens": 204800,
@@ -3753,10 +3753,10 @@
       "name": "LFM2.5 24B-A2B",
       "input_price_per_mtok": 0.05,
       "output_price_per_mtok": 0.7,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, the one active endpoint: Liquid, precision not stated",
       "source_url": "https://openrouter.ai/liquid/lfm-2.5-24b-a2b",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "LFM Open License v1.0 (commercial use under $10M a year)",
     "max_context_tokens": 131072,
@@ -3813,12 +3813,12 @@
     "capability_note": "Not yet rated: released after our last ratings pass. NVIDIA quantised this one itself, to two bits with quantisation-aware training, so that a 74B model fits in 24 GB. It reads video as well as images and text.",
     "cloud_equivalent": {
       "name": "Qwen3.6 27B",
-      "input_price_per_mtok": 0.25,
-      "output_price_per_mtok": 2.0,
-      "source": "OpenRouter, cheapest active endpoint",
+      "input_price_per_mtok": 0.256,
+      "output_price_per_mtok": 2.56,
+      "source": "OpenRouter, cheapest of seven active endpoints on both prices: DeepInfra at fp8 on its flex tier",
       "source_url": "https://openrouter.ai/qwen/qwen3.6-27b",
       "is_exact_match": false,
-      "checked": "2026-10-29",
+      "checked": "2026-12-27",
       "stand_in": true,
       "stand_in_for": "qwen3.6-27b-q4",
       "stand_in_basis": "nearest_score",
@@ -3873,12 +3873,12 @@
     "capability_note": "Not yet rated: released after our last ratings pass. Reflection's first open-weights model: 501B total with 23.4B active, built for reasoning, software engineering and long agent runs, and predominantly for English.",
     "cloud_equivalent": {
       "name": "Beam 1.0 501B-A23B",
-      "input_price_per_mtok": 0.25,
-      "output_price_per_mtok": 1,
-      "source": "OpenRouter, cheapest of five active endpoints: Nebius at FP8",
+      "input_price_per_mtok": 0.125,
+      "output_price_per_mtok": 0.4,
+      "source": "OpenRouter, cheapest of four active endpoints on both prices: Reflection, precision not stated",
       "source_url": "https://openrouter.ai/reflection/beam-1.0-501b-a23b",
       "is_exact_match": true,
-      "checked": "2026-10-29"
+      "checked": "2026-12-27"
     },
     "license": "Apache 2.0",
     "max_context_tokens": 1048576,
@@ -4047,12 +4047,12 @@
     "capability_note": "Not yet rated: released after our last ratings pass. Nanbeige built it for coding and tool use, and it is dense: every one of its 33.12B parameters runs for every token, so a token reads the whole 21 GB on disk. English and Chinese.",
     "cloud_equivalent": {
       "name": "Gemma 4 31B it",
-      "input_price_per_mtok": 0.1,
-      "output_price_per_mtok": 0.34,
-      "source": "OpenRouter, cheapest active endpoint",
+      "input_price_per_mtok": 0.069,
+      "output_price_per_mtok": 0.116,
+      "source": "OpenRouter, cheapest of twenty-two active endpoints at fifteen input tokens to each output: PrimeIntellect at fp8",
       "source_url": "https://openrouter.ai/google/gemma-4-31b-it",
       "is_exact_match": false,
-      "checked": "2026-10-30",
+      "checked": "2026-12-27",
       "stand_in": true,
       "stand_in_for": "gemma-4-31b-q4",
       "stand_in_basis": "nearest_size",
@@ -4109,10 +4109,10 @@
       "name": "Granite 4.2 8B",
       "input_price_per_mtok": 0.06,
       "output_price_per_mtok": 0.15,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, the one active endpoint: CoreWeave at bf16",
       "source_url": "https://openrouter.ai/ibm-granite/granite-4.2-8b",
       "is_exact_match": false,
-      "checked": "2026-11-01",
+      "checked": "2026-12-27",
       "stand_in": true,
       "stand_in_for": "granite-4.2-8b-q4",
       "stand_in_basis": "nearest_size",
@@ -4167,10 +4167,10 @@
       "name": "GLM-4.7-Flash",
       "input_price_per_mtok": 0.0605,
       "output_price_per_mtok": 0.4,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, the one active endpoint: Cloudflare, precision not stated",
       "source_url": "https://openrouter.ai/z-ai/glm-4.7-flash",
       "is_exact_match": false,
-      "checked": "2026-11-03",
+      "checked": "2026-12-27",
       "stand_in": true,
       "stand_in_for": "glm-4.7-flash-q4",
       "stand_in_basis": "nearest_size",
@@ -4353,16 +4353,16 @@
     "capability_note": "Not yet rated: released after our last ratings pass. Nous Research fine-tuned Alibaba's Qwen3.8-27B to change how it answers on politically sensitive subjects and left the rest alone: supervised fine-tuning on 52.8 million tokens of text over two epochs, no reinforcement learning, no change to any layer, and the vision encoder frozen, with another open model, Inkling, as the teacher. On Nous's own 803-prompt evaluation, judged by Grok 4.7, factual recall rose from 2.32 to 2.98 out of 5 and the share of answers taking the Chinese state's framing fell from 22% to 0.9%. Those are Nous's own figures rather than an independent test, and nobody has placed this model on the index the rest of this site is ranked by. The checkpoint also ships without the base model's multi-token-prediction head, so it carries slightly fewer parameters than Qwen3.8 27B even though the Q4_K_M file priced here is the larger of the two.",
     "cloud_equivalent": {
       "name": "Qwen3.8 27B",
-      "input_price_per_mtok": 0.039,
-      "output_price_per_mtok": 1.25,
-      "source": "OpenRouter, cheapest active endpoint",
+      "input_price_per_mtok": 0.04,
+      "output_price_per_mtok": 1.35,
+      "source": "OpenRouter, cheapest of twenty-three active endpoints at fifteen input tokens to each output: Near AI at fp8",
       "source_url": "https://openrouter.ai/qwen/qwen3.8-27b",
       "is_exact_match": false,
-      "checked": "2026-11-10",
+      "checked": "2026-12-27",
       "stand_in": true,
       "stand_in_for": "qwen3.8-27b-q4",
       "stand_in_basis": "finetune",
-      "note": "Nobody rents Arete-27B by the token, on a read of OpenRouter's whole model list today. It is a fine-tune of Qwen3.8 27B and shares its architecture to the layer, so it is priced as that: $0.039 and $1.25 per million tokens at Chutes, the cheapest of 25 active endpoints on both prices taken together."
+      "note": "Nobody rents Arete-27B by the token, on a read of OpenRouter's whole model list today. It is a fine-tune of Qwen3.8 27B and shares its architecture to the layer, so it is priced as that: $0.04 and $1.35 per million tokens at Near AI. No endpoint is cheapest on both prices — input is $0.035 at Darkbloom and output $1.05 at StreamLake — so the figure is the one of the 23 that bills least at fifteen input tokens to each output."
     },
     "license": "Apache 2.0",
     "max_context_tokens": 262144,
@@ -4428,10 +4428,10 @@
       "name": "Granite 4.2 8B",
       "input_price_per_mtok": 0.06,
       "output_price_per_mtok": 0.15,
-      "source": "OpenRouter, cheapest active endpoint",
+      "source": "OpenRouter, the one active endpoint: CoreWeave at bf16",
       "source_url": "https://openrouter.ai/ibm-granite/granite-4.2-8b",
       "is_exact_match": false,
-      "checked": "2026-11-13",
+      "checked": "2026-12-27",
       "stand_in": true,
       "stand_in_for": "granite-4.2-8b-q4",
       "stand_in_basis": "nearest_size",
@@ -4490,12 +4490,12 @@
     "capability_note": "Not yet rated: released after our last ratings pass. The largest instruction-following model of Ai2's Olmo 3 family. Ai2 publishes the pretraining data, the post-training datasets, the training code and the intermediate checkpoints alongside the weights, all under Apache 2.0. It is dense, English-only, and built from the Olmo-3-32B base through supervised fine-tuning, preference optimisation and reinforcement learning on verifiable rewards. Its chat template takes tool definitions and tells the model its own knowledge stops at December 2024. On Ai2's own evaluation table it beats Qwen3 32B with thinking off at maths and competition problems, 93.4 against 84.3 on MATH and 67.8 against 27.9 on AIME 2024, and trails it on general knowledge, 80.9 against 85.8 on MMLU and 48.6 against 54.4 on GPQA. Those are the publisher's figures, and nobody has placed this model on the index the rest of this site is ranked by.",
     "cloud_equivalent": {
       "name": "Gemma 4 31B it",
-      "input_price_per_mtok": 0.1,
-      "output_price_per_mtok": 0.34,
-      "source": "OpenRouter, cheapest active endpoint",
+      "input_price_per_mtok": 0.069,
+      "output_price_per_mtok": 0.116,
+      "source": "OpenRouter, cheapest of twenty-two active endpoints at fifteen input tokens to each output: PrimeIntellect at fp8",
       "source_url": "https://openrouter.ai/google/gemma-4-31b-it",
       "is_exact_match": false,
-      "checked": "2026-11-14",
+      "checked": "2026-12-27",
       "stand_in": true,
       "stand_in_for": "gemma-4-31b-q4",
       "stand_in_basis": "nearest_size",
@@ -4552,12 +4552,12 @@
     "capability_note": "Not yet rated: released after our last ratings pass. The reasoning model of Ai2's Olmo 3 family, and the same weights, the same geometry and the same memory as Olmo 3.1 32B Instruct: what differs is the training after the base model and what the model does with a question. It writes its working out between <think> tags before it answers, and Ai2's own recommended settings allow 32,768 tokens for the two together, so a hard question can cost tens of thousands of generated tokens before the reply starts. That is the trade on a machine that generates every token itself. Ai2 publishes the pretraining data, the post-training datasets, the training code and the intermediate checkpoints with the weights, all under Apache 2.0. It is dense and English-only. On Ai2's own evaluation table it is level with Qwen 3 32B at maths, 96.2 against 95.4 on MATH and 78.1 against 70.9 on AIME 2025, well ahead at following awkward instructions, 68.1 against 37.3 on IFBench, and behind on general knowledge and competition coding, 86.4 against 88.8 on MMLU, 57.5 against 67.3 on GPQA and 83.3 against 90.2 on LiveCodeBench v3. Those are the publisher's figures, and nobody has placed this model on the index the rest of this site is ranked by.",
     "cloud_equivalent": {
       "name": "Gemma 4 31B it",
-      "input_price_per_mtok": 0.1,
-      "output_price_per_mtok": 0.34,
-      "source": "OpenRouter, cheapest active endpoint",
+      "input_price_per_mtok": 0.069,
+      "output_price_per_mtok": 0.116,
+      "source": "OpenRouter, cheapest of twenty-two active endpoints at fifteen input tokens to each output: PrimeIntellect at fp8",
       "source_url": "https://openrouter.ai/google/gemma-4-31b-it",
       "is_exact_match": false,
-      "checked": "2026-11-15",
+      "checked": "2026-12-27",
       "stand_in": true,
       "stand_in_for": "gemma-4-31b-q4",
       "stand_in_basis": "nearest_size",
@@ -5228,16 +5228,16 @@
     "capability_note": "Not yet rated: released after our last ratings pass. This is LG AI Research's first open-weight vision language model: the EXAONE 4.0 language model with a 1.29B vision encoder added, 33B in total and dense, so every parameter is read for every token where a mixture of experts of the same size reads a tenth of its own. LG's own figures put it level with GPT-5 mini on the vision benchmarks it publishes, 78.7 against 79.0 on MMMU and 85.0 against 79.1 on MathVista, and ahead of models of its size at document reading and Korean reasoning. Those are the publisher's measurements; Artificial Analysis lists the model and has not scored it. It answers in two modes, reasoning on by default and switched off per request. The licence is the thing to settle before buying a machine for it: EXAONE AI Model License 1.2 - NC allows research, teaching and personal study and prohibits commercial use outright, so anything that earns money needs a separate agreement with LG. llama.cpp has loaded it since build b9453, and LG publishes the four-bit file and the vision projector itself rather than leaving them to a quantiser.",
     "cloud_equivalent": {
       "name": "Gemma 4 31B it",
-      "input_price_per_mtok": 0.1,
-      "output_price_per_mtok": 0.34,
-      "source": "OpenRouter, cheapest active endpoint",
+      "input_price_per_mtok": 0.069,
+      "output_price_per_mtok": 0.116,
+      "source": "OpenRouter, cheapest of twenty-two active endpoints at fifteen input tokens to each output: PrimeIntellect at fp8",
       "source_url": "https://openrouter.ai/google/gemma-4-31b-it",
       "is_exact_match": false,
-      "checked": "2026-11-28",
+      "checked": "2026-12-27",
       "stand_in": true,
       "stand_in_for": "gemma-4-31b-q4",
       "stand_in_basis": "nearest_size",
-      "note": "Nobody rents EXAONE 4.5, and nobody rents any EXAONE: no endpoint for one among OpenRouter's 476 models today, and Artificial Analysis lists no provider for it either. Priced as Gemma 4 31B it, the closest hosted model of the same shape, dense and multimodal at 31.27B against 33B, where every parameter runs for every token. That is $0.10 and $0.34 per million tokens, the pair this site already holds for Gemma, re-read today and unchanged."
+      "note": "Nobody rents EXAONE 4.5, and nobody rents any EXAONE: no endpoint for one among OpenRouter's 476 models today, and Artificial Analysis lists no provider for it either. Priced as Gemma 4 31B it, the closest hosted model of the same shape, dense and multimodal at 31.27B against 33B, where every parameter runs for every token. That is $0.069 and $0.116 per million tokens at PrimeIntellect, the pair this site already holds for Gemma, which bills least of the 22 endpoints active on 27 December at fifteen input tokens to each output."
     },
     "license": "EXAONE AI Model License 1.2 - NC (non-commercial)",
     "max_context_tokens": 262144,
@@ -5484,10 +5484,10 @@
       "name": "GLM-4.7-Flash",
       "input_price_per_mtok": 0.0605,
       "output_price_per_mtok": 0.4,
-      "source": "OpenRouter, the one active endpoint: Cloudflare",
+      "source": "OpenRouter, the one active endpoint: Cloudflare, precision not stated",
       "source_url": "https://openrouter.ai/z-ai/glm-4.7-flash",
       "is_exact_match": false,
-      "checked": "2026-12-03",
+      "checked": "2026-12-27",
       "stand_in": true,
       "stand_in_for": "glm-4.7-flash-q4",
       "stand_in_basis": "nearest_size",
@@ -5948,10 +5948,10 @@
       "name": "Granite 4.2 8B",
       "input_price_per_mtok": 0.06,
       "output_price_per_mtok": 0.15,
-      "source": "OpenRouter, the one active endpoint: CoreWeave",
+      "source": "OpenRouter, the one active endpoint: CoreWeave at bf16",
       "source_url": "https://openrouter.ai/ibm-granite/granite-4.2-8b",
       "is_exact_match": false,
-      "checked": "2026-12-15",
+      "checked": "2026-12-27",
       "stand_in": true,
       "stand_in_for": "granite-4.2-8b-q4",
       "stand_in_basis": "nearest_size",
@@ -6298,12 +6298,12 @@
     "capability_note": "Not yet rated: released after our last ratings pass. Maincode's 40B reasoning model, and the first one here assembled out of other models' layers rather than pretrained: the front layers of Qwen3.8-27B and the rear layers of Qwen3.6-27B are stacked into one 96-layer model, with a new Relay layer between them that maps the hidden state of the front part into what the rear part expects, and the whole thing is then trained as one model. Maincode puts the base at about 8,800 GPU-hours, against the hundreds of times more that pretraining the same shape would take. What a buyer gets is a 39.1B dense model built from two 27B ones: 24.60 GB of weights at Maincode's own Q4_K_M, every byte of which a token reads, so it runs at a 39B model's speed and not a 27B one's. The cache is cheap for something this deep, because only 24 of the 96 layers hold one and the other 72 keep a fixed recurrent state: 32k of context costs 3.22 GB, and the weights plus the longest context the model takes come to about 50 GB. It reads images as well as text. Thinking is on by default, at three depths, and the chat template can turn it off. A quarter of a gigabyte of the file is a head that drafts the next token for speculative decoding, which llama.cpp loads only when you start it with --spec-type draft-mtp, so a machine running the model the ordinary way has 0.26 GB more room than the figures here give it. Nobody rents these weights, so the rented side of every sum on this page is Qwen3.8 27B, the model its front layers, tokenizer and image tower come from. The licence is Apache 2.0.",
     "cloud_equivalent": {
       "name": "Qwen3.8 27B",
-      "input_price_per_mtok": 0.039,
-      "output_price_per_mtok": 1.25,
-      "source": "OpenRouter, cheapest active endpoint",
+      "input_price_per_mtok": 0.04,
+      "output_price_per_mtok": 1.35,
+      "source": "OpenRouter, cheapest of twenty-three active endpoints at fifteen input tokens to each output: Near AI at fp8",
       "source_url": "https://openrouter.ai/qwen/qwen3.8-27b",
       "is_exact_match": false,
-      "checked": "2026-10-29",
+      "checked": "2026-12-27",
       "stand_in": true,
       "stand_in_for": "qwen3.8-27b-q4",
       "stand_in_basis": "base_model",
@@ -6330,7 +6330,7 @@
       "https://github.com/ggml-org/llama.cpp/blob/master/src/llama-arch.cpp",
       "https://openrouter.ai/qwen/qwen3.8-27b"
     ],
-    "TODO": "Capability ratings needed. Weights are Maincode/Matilda-Quokka-1-40B-GGUF's own Matilda-Quokka-1-40B-Q4_K_M.gguf, 24,596,712,928 bytes read 2026-12-22 by a ranged request for the first 40 MB of it, of which 24,585,700,352 is tensors and 11,012,576 the header, so the figure checks itself to the byte against the repository's content-length. Its 1,148 tensor records count 39,523,515,648 parameters at 4.98 bits each, high for a Q4_K_M because the embedding and output tables are untied and 2.54B of the parameters sit in them over a 248,320-token vocabulary, with output.weight at Q6_K; the recipe is otherwise a stock Q4_K_M, with 49 of the 97 ffn_down and 13 of the 25 attn_v tensors lifted to Q6_K, and relay.weight and relay.bias kept at F32 as both cards say. params_b is the 39,098,816,256 the table counts outside blk.96, the prediction head, which the card states as 39.1B; the head adds 424,699,392 parameters in 263,313,408 bytes, the 0.26 GB the GGUF card states it adds to the Q4 and smaller files, and llama.cpp loads it only under --spec-type draft-mtp. weights_gb is the whole file, which is the safe side of that by 0.26 GB. The base repository's model.safetensors.index.json totals 80,020,930,528 bytes, which is twice 39,984,245,744 parameters plus the 52,439,040 extra bytes the F32 relay costs over BF16: less the 460,730,096 of the image tower, that is the GGUF's own 39,523,515,648 to the parameter. Dense: no expert tensors in the file and no expert count in the header, so a token reads all of it and active_params_b is null. The cache geometry is the priced file's own header: general.architecture quokka, block_count 97 with the 97th the prediction head, embedding_length 5120, feed_forward_length 17408, attention.head_count 24, attention.head_count_kv 4, attention.key_length and value_length both 256, attention.recurrent_layers true on 72 layers and false on the 24 at every fourth plus the head, full_attention_interval 4, relay_after_layer 43, ssm.conv_kernel 4, ssm.state_size 128, ssm.group_count 16, ssm.inner_size 6144, rope.freq_base 10000000, context_length 262144, vocab 248320. config.json agrees on every one and its layer_types names the same 24 full_attention layers. The 224 MiB of recurrent state and the 96 KiB a token are the GGUF card's own figures, and 96 KiB is 24 layers at 2 by 4 KV heads by 256 by 2 bytes to the byte. Vision is the Quokka image tower, 333 tensors under model.image_tower in the base repository's index and Qwen3.8-27B's own encoder kept unchanged; the projector is Matilda-Quokka-1-40B-mmproj-F16.gguf, 927,607,072 bytes over 334 records counting 460,730,096 parameters, a 27-block 1,152-wide tower at patch 16 with clip.projector_type qwen3vl_merger. No released llama.cpp opens the file: quokka is absent from src/llama-arch.cpp on master, read 2026-12-22, and the GGUF card says a stock build stops at unknown model architecture: 'quokka'; Maincode ships 0001-quokka-architecture.patch against b13085 in the GGUF repository, plus vLLM and SGLang plugins and prebuilt llama-server images, from github.com/MaincodeHQ/matilda-quokka. Artificial Analysis lists no page for it: /models/matilda-quokka-1, /models/matilda-quokka, /models/matilda-quokka-1-40b and /models/quokka-1 all answered 404 on 2026-12-22. The price is Qwen3.8 27B's row, read 2026-10-29 and not re-read here; today's endpoint list has 24 active endpoints with the cheapest input at $0.035 (Darkbloom, fp4) and the cheapest output at $1.05 (StreamLake), and no endpoint cheapest on both. The card's benchmark tables are Maincode's own and no figure on this page comes from them."
+    "TODO": "Capability ratings needed. Weights are Maincode/Matilda-Quokka-1-40B-GGUF's own Matilda-Quokka-1-40B-Q4_K_M.gguf, 24,596,712,928 bytes read 2026-12-22 by a ranged request for the first 40 MB of it, of which 24,585,700,352 is tensors and 11,012,576 the header, so the figure checks itself to the byte against the repository's content-length. Its 1,148 tensor records count 39,523,515,648 parameters at 4.98 bits each, high for a Q4_K_M because the embedding and output tables are untied and 2.54B of the parameters sit in them over a 248,320-token vocabulary, with output.weight at Q6_K; the recipe is otherwise a stock Q4_K_M, with 49 of the 97 ffn_down and 13 of the 25 attn_v tensors lifted to Q6_K, and relay.weight and relay.bias kept at F32 as both cards say. params_b is the 39,098,816,256 the table counts outside blk.96, the prediction head, which the card states as 39.1B; the head adds 424,699,392 parameters in 263,313,408 bytes, the 0.26 GB the GGUF card states it adds to the Q4 and smaller files, and llama.cpp loads it only under --spec-type draft-mtp. weights_gb is the whole file, which is the safe side of that by 0.26 GB. The base repository's model.safetensors.index.json totals 80,020,930,528 bytes, which is twice 39,984,245,744 parameters plus the 52,439,040 extra bytes the F32 relay costs over BF16: less the 460,730,096 of the image tower, that is the GGUF's own 39,523,515,648 to the parameter. Dense: no expert tensors in the file and no expert count in the header, so a token reads all of it and active_params_b is null. The cache geometry is the priced file's own header: general.architecture quokka, block_count 97 with the 97th the prediction head, embedding_length 5120, feed_forward_length 17408, attention.head_count 24, attention.head_count_kv 4, attention.key_length and value_length both 256, attention.recurrent_layers true on 72 layers and false on the 24 at every fourth plus the head, full_attention_interval 4, relay_after_layer 43, ssm.conv_kernel 4, ssm.state_size 128, ssm.group_count 16, ssm.inner_size 6144, rope.freq_base 10000000, context_length 262144, vocab 248320. config.json agrees on every one and its layer_types names the same 24 full_attention layers. The 224 MiB of recurrent state and the 96 KiB a token are the GGUF card's own figures, and 96 KiB is 24 layers at 2 by 4 KV heads by 256 by 2 bytes to the byte. Vision is the Quokka image tower, 333 tensors under model.image_tower in the base repository's index and Qwen3.8-27B's own encoder kept unchanged; the projector is Matilda-Quokka-1-40B-mmproj-F16.gguf, 927,607,072 bytes over 334 records counting 460,730,096 parameters, a 27-block 1,152-wide tower at patch 16 with clip.projector_type qwen3vl_merger. No released llama.cpp opens the file: quokka is absent from src/llama-arch.cpp on master, read 2026-12-22, and the GGUF card says a stock build stops at unknown model architecture: 'quokka'; Maincode ships 0001-quokka-architecture.patch against b13085 in the GGUF repository, plus vLLM and SGLang plugins and prebuilt llama-server images, from github.com/MaincodeHQ/matilda-quokka. Artificial Analysis lists no page for it: /models/matilda-quokka-1, /models/matilda-quokka, /models/matilda-quokka-1-40b and /models/quokka-1 all answered 404 on 2026-12-22. The price is Qwen3.8 27B's row, re-read 2026-12-27: 23 active endpoints, cheapest input $0.035 at Darkbloom's fp4 and cheapest output $1.05 at StreamLake, so no endpoint is cheapest on both and the row takes the one that bills least at this site's default of fifteen input tokens to each output, Near AI's fp8 endpoint. The card's benchmark tables are Maincode's own and no figure on this page comes from them."
   },
   {
     "id": "loyal-6gb-27b-tq1",
@@ -6371,12 +6371,12 @@
     "capability_note": "Not yet rated: released after our last ratings pass. Loyal AI's local assistant model, and the smallest 27B on this site by a long way: 6.16 GB of weights, where the four-bit build of the same base asks 16.46 GB and the two ternary Bonsai builds of it ask 7.63 and 7.67. At 1.83 bits a parameter it is the least a model here spends on a weight, and a 27B whose download is smaller than Gemma 4 12B's at four bits. Almost every weight is one of three values, minus one, zero or plus one: 24.33B of the 26.90B parameters are stored that way, with the output head at three bits and the token embeddings at two. It is dense, so a token reads the whole 6.16 GB and the speed is a 27B model's rather than a 6 GB model's. The cache is the base model's and it is cheap: only 16 of the 64 layers hold a growing one, 64 KiB a token, so 32k of context costs 2.15 GB and the model's full 256k window 17.18 GB, and the cache passes the weights at about 94,000 tokens. Text only: the image tower the same base carries elsewhere is not in this file and Loyal AI publishes no projector beside it, which is why the parameter count here is lower than the Bonsai rows' by exactly the size of that tower. Thinking is on by default and the chat template can turn it off; Loyal AI asks for a presence penalty of 1.5 for conversations with tool calls. Loyal AI's own runs put it ahead of the full-precision base on their instruction-following and tool-calling tests, and call this the first checkpoint of a model still in training; nobody else has published a measurement, and nobody has placed it on the index the rest of this site is ranked by. No llama.cpp you can install opens the file. Nobody rents these weights, so the rented side of every sum on this page is Qwen3.8 27B, the model it is built on. The licence is Apache 2.0.",
     "cloud_equivalent": {
       "name": "Qwen3.8 27B",
-      "input_price_per_mtok": 0.039,
-      "output_price_per_mtok": 1.25,
-      "source": "OpenRouter, cheapest active endpoint",
+      "input_price_per_mtok": 0.04,
+      "output_price_per_mtok": 1.35,
+      "source": "OpenRouter, cheapest of twenty-three active endpoints at fifteen input tokens to each output: Near AI at fp8",
       "source_url": "https://openrouter.ai/qwen/qwen3.8-27b",
       "is_exact_match": false,
-      "checked": "2026-10-29",
+      "checked": "2026-12-27",
       "stand_in": true,
       "stand_in_for": "qwen3.8-27b-q4",
       "stand_in_basis": "base_model",
@@ -6401,7 +6401,7 @@
       "https://huggingface.co/Qwen/Qwen3.8-27B",
       "https://openrouter.ai/qwen/qwen3.8-27b"
     ],
-    "TODO": "Capability ratings needed. Weights are the publisher's own loyal-6gb.gguf, the one GGUF in the repository, 6,163,839,520 bytes read 2026-12-23 by a ranged request for the first 15 MB of it, which is the repository's own content-length and the card's own figure. Its 851 tensor records count 26,895,998,464 parameters in 6,152,718,336 bytes under an 11,121,184-byte header, so the two halves total to the file size to the byte. That is 1.833 bits a parameter: 24,326,963,200 parameters at TQ1_0 come to 5.13 GB, output.weight at Q3_K over a 248,320-token vocabulary to 0.55 GB, token_embd.weight at Q2_K to 0.42 GB, and 96 F16 and 320 F32 tensors to the remaining 0.06 GB, each of which is the card's own breakdown to the hundredth. general.file_type is 36, which is LLAMA_FTYPE_MOSTLY_TQ1_0 in llama.h. params_b is every tensor the file carries: block_count is 65 and nextn_predict_layers 1, but there is no blk.64 in the file at all, so the prediction head is absent rather than unloaded and nothing is left out of the count. Dense: no expert tensors and no expert count, so a token reads all of it and active_params_b is params_b. The cache geometry is the priced file's own header: general.architecture qwen35, embedding_length 5120, feed_forward_length 17408, attention.head_count 24, head_count_kv 4, key_length and value_length both 256, full_attention_interval 4, context_length 262144, and attention.recurrent_layers false on the 16 blocks at every fourth one of the 64 the file carries. 16 layers at 2 by 4 KV heads by 256 by 2 bytes is 65,536 bytes a token, which is the 0.537 GB per 8k here. The 26,895,998,464 parameters are the two Ternary Bonsai rows' 27.36B less the 460,730,096 of Qwen3.8-27B's image tower, to the parameter, which is the cross-read behind the text-only entry: the repository publishes one GGUF and no projector, the file holds no vision tensor, and its pipeline_tag is text-generation. No released llama.cpp opens the file. qwen35 is in src/llama-arch.cpp on master, read 2026-12-23, but load_hparams_hadamard in src/llama-model.cpp throws on any prism.hadamard.sign_mode but identity or explicit, and the header declares explicit-post; Loyal AI ships runtime/llama-cpp-explicit-post.patch against commit 1f1e6cb26a478c772d8d1c1d456f62ecd1a3be6c, 352 lines over nine files, which widens that check and adds TQ1_0 CUDA kernels of its own. Artificial Analysis lists no page for it: /models/loyal-6gb, /models/loyal-6gb-27b, /models/loyal-ai-6gb and /models/loyal all answered 404 on 2026-12-23. The price is Qwen3.8 27B's row, read 2026-10-29 and not re-read here, which is the open backlog item on the rented prices. loyal.ai/6gb, which the card links, answers 403 from here, so every figure above is off the repository. The card's benchmark tables are Loyal AI's own and no figure on this page comes from them."
+    "TODO": "Capability ratings needed. Weights are the publisher's own loyal-6gb.gguf, the one GGUF in the repository, 6,163,839,520 bytes read 2026-12-23 by a ranged request for the first 15 MB of it, which is the repository's own content-length and the card's own figure. Its 851 tensor records count 26,895,998,464 parameters in 6,152,718,336 bytes under an 11,121,184-byte header, so the two halves total to the file size to the byte. That is 1.833 bits a parameter: 24,326,963,200 parameters at TQ1_0 come to 5.13 GB, output.weight at Q3_K over a 248,320-token vocabulary to 0.55 GB, token_embd.weight at Q2_K to 0.42 GB, and 96 F16 and 320 F32 tensors to the remaining 0.06 GB, each of which is the card's own breakdown to the hundredth. general.file_type is 36, which is LLAMA_FTYPE_MOSTLY_TQ1_0 in llama.h. params_b is every tensor the file carries: block_count is 65 and nextn_predict_layers 1, but there is no blk.64 in the file at all, so the prediction head is absent rather than unloaded and nothing is left out of the count. Dense: no expert tensors and no expert count, so a token reads all of it and active_params_b is params_b. The cache geometry is the priced file's own header: general.architecture qwen35, embedding_length 5120, feed_forward_length 17408, attention.head_count 24, head_count_kv 4, key_length and value_length both 256, full_attention_interval 4, context_length 262144, and attention.recurrent_layers false on the 16 blocks at every fourth one of the 64 the file carries. 16 layers at 2 by 4 KV heads by 256 by 2 bytes is 65,536 bytes a token, which is the 0.537 GB per 8k here. The 26,895,998,464 parameters are the two Ternary Bonsai rows' 27.36B less the 460,730,096 of Qwen3.8-27B's image tower, to the parameter, which is the cross-read behind the text-only entry: the repository publishes one GGUF and no projector, the file holds no vision tensor, and its pipeline_tag is text-generation. No released llama.cpp opens the file. qwen35 is in src/llama-arch.cpp on master, read 2026-12-23, but load_hparams_hadamard in src/llama-model.cpp throws on any prism.hadamard.sign_mode but identity or explicit, and the header declares explicit-post; Loyal AI ships runtime/llama-cpp-explicit-post.patch against commit 1f1e6cb26a478c772d8d1c1d456f62ecd1a3be6c, 352 lines over nine files, which widens that check and adds TQ1_0 CUDA kernels of its own. Artificial Analysis lists no page for it: /models/loyal-6gb, /models/loyal-6gb-27b, /models/loyal-ai-6gb and /models/loyal all answered 404 on 2026-12-23. The price is Qwen3.8 27B's row, re-read 2026-12-27 against the 23 endpoints active that day. loyal.ai/6gb, which the card links, answers 403 from here, so every figure above is off the repository. The card's benchmark tables are Loyal AI's own and no figure on this page comes from them."
   },
   {
     "id": "edama-petit-0.1-31b-a3b-q4",

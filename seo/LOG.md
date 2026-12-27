@@ -57,6 +57,12 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       files in seo/MODEL-WATCH.md. What that pair settles is where the fault falls: it is the trunk's bits, not the
       experts'. Vultr's IQ3_M of Ling 3.2 flash put the trunk at 4.28 bits and the estimate landed within 3.9%, which is
       why that model is a row; every other build read since keeps the trunk at Q8_0, and none of them can be priced.
+      **On 2026-12-27 it holds eight, and the eighth proves a loop term would not be enough.** GLM-5.4 reads 38.98 GB a
+      token against the 24.29 the formula gives it, 38% short, and counting its loop out leaves 28.85 against 17.95, the
+      same 38%: a second pass over 28 of 78 layers scales the bytes and the active count together, so the ratio never
+      moves. The gap is a trunk at 8.50 bits against experts at 3.44, and the lightest rung of the same ladder widens it
+      to 6.64 against 1.75. So of the two shapes this line was opened for, the bits are the one that matters; a loop
+      alone is priceable, which Inkling 2 Mini already shows.
 
 ## Backlog (ordered by expected traffic impact)
 
@@ -127,37 +133,34 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       8.5. It is the fifth model on Ryan's line and the queue's front is gone with it. **Loyal 6GB went in on 2026-12-23 and it was not on this queue at all**: it came off Hugging Face's own
       likes-this-week list, beside Pack-of-Pups, at 873 likes and 386,094 downloads a week after release. The watch reads
       release write-ups and family names; the hub's own weekly list is a third place to look and it found a row here. Behind it, and **`nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B` is out, read 2026-12-24**: it loops 24 of its 52 layers one to four
-      times a token, two by default, so it wants the same line Nanbeige4.3-3B does, and llama.cpp support is the unmerged
-      ggml-org/llama.cpp#32766 with the card pinning a fork. NVIDIA's own repository publishes BF16 only.
+      times a token, two by default, so it wants the same line Nanbeige4.3-3B does. **The runtime half of that ruling
+      went on 2026-12-27**: NVIDIA publishes `Dory2.0-4B-GGUF` itself now, at 122,439 downloads, so only the loop holds it.
       **`allenai/Olmo-Research-Preview-72B-A4B-Base` is out**: gated for manual approval, base only, and `olmo3moe` is
       carried by a Transformers plugin of its own rather than by master. `mistralai/NemoChonk-Flash-422B-A24B-Preview` (2026-12-16) is the Nano's bigger sibling and waits behind the same `src/fit.ts` line. Then `perplexity-ai/hydra-1-flash` is `glm5-next` with 288 experts and a vision config, carried by master but quantised only by Xylolabs, and `nvidia/Nemotron-Labs-Cascade-3-30B-A3B` (2026-12-18) is `nemotron_h` with 128 experts, licence "other", and one 171-download third-party GGUF, so both wait on bartowski, unsloth or ggml-org. `PrimeIntellect/INTELLECT-4` (2026-12-18) is `deepseek_v4` with no GGUF at all. **Three names went out on 2026-12-26
       and one came in.** `tencent/Hy4.1-flash` and `inclusionAI/Ling-3.3-flash` are out on `src/fit.ts`, both read in
       full (seo/MODEL-WATCH.md), and the Hy4-flash line above is settled with them: `hy_v4_flash` is registered on
       master, so the unmerged patch that held it is gone and the indexer was never the question. `FermionResearch/Neutrino-2`
       (2026-12-23) publishes two `.weights` files in a format of its own and no safetensors, so there is nothing to read
-      until a GGUF of it has traction. The one that came in is **`zai-org/GLM-5.4`** (2026-12-01, 921 likes),
-      753,985,860,610 parameters on `glm_loop`, which master registers as `glm-loop`, with third-party GGUFs at 181 to
-      331 GB that all fit 384 GB. It is the biggest name the watch has not read, and because a loop is the shape Ryan's
-      line was opened for, its header is the next read rather than its price. **And two rows wait on Ryan for a reason
+      until a GGUF of it has traction. **`zai-org/GLM-5.4` is out, read in full on 2026-12-27**
+      (seo/MODEL-WATCH.md): Xylolabs' `IQ3_S`, the largest of its five rungs that fits 384 GB, is 331,086,844,480 bytes
+      over 1,501 records holding 743,377,032,194 parameters, every field is in hand, and a token reads 38.98 GB of it
+      where the formula gives 24.29. It is the eighth model on Ryan's `src/fit.ts` line and the one that shows a loop
+      term alone would not clear it. Xylolabs pins its own llama.cpp branch to build, so `needs_patched_runtime` wants
+      reading against a release before any row of it, whatever master's table says. **And two rows wait on Ryan for a reason
       no other candidate has**: `LoyalAI/Loyal-Puli-1.5-30B` and `Loyal-Puli-30B` are ternary builds of two models
       already priced here, with the publisher's own GGUF ladder, under a licence whose section 11 bars Anthropic and
       restricts integration with Claude and Claude Code. Stating a published file size is not using the weights, but the
       agent writing the page is Claude Code, so the call is his.
 
-- [ ] **Half the table's rented prices were read on one day fifty days ago.** 47 of the 99 rows carry
-      `cloud_equivalent.checked` 2026-10-29 and a `source` that says only "OpenRouter, cheapest active endpoint",
-      with no endpoint named, so re-checking one means working out which endpoint it meant. Today's read of the
-      Qwen3.6 35B-A3B listing is what that costs: the endpoint those seven rows named yesterday is no longer the
-      cheapest, and the output price they printed was 56% above the one to pay. A sweep is 47 reads of OpenRouter's
-      per-model endpoint list, a few rows a run, and each one should name the endpoint and its precision the way the
-      seven moved that day and Nemotron 3.5 Lightning on 2026-12-24 now do.
-      **Qwen3.8 27B's list was read on 2026-12-22 and deliberately not applied, because it shows the rule has a hole.**
-      Its 24 active endpoints put the cheapest input at $0.035 (Darkbloom, fp4) and the cheapest output at $1.05
-      (StreamLake, no precision stated); the row's $0.039 and $1.25 are neither and nobody is cheapest on both. Picking
-      cheapest output would print $0.175 of input, where at this site's default of 15 input tokens to each output one the
-      cheapest of the 24 bills is Near AI's $0.04 and $1.35 at fp8, about half that. Every row the rule has moved so far
-      had a near-flat input price, so the two readings agreed; this is the first where they do not. Settle it before the
-      sweep moves a row whose two prices disagree. Matilda Quokka 1 holds this price unchanged and says so in its TODO.
+- [ ] **Five rows name an OpenRouter endpoint that is gone, and a re-read cannot fix them.** The 2026-12-27
+      sweep covered 54 rows and these five refused it: `ling-3.0-flash-q4`, `devstral-2-123b-q4`,
+      `laguna-xs-2.1-q4`, `hunyuan-hy3-q4` and `inkling-small-ud-q4`. Not one of the five slugs is among
+      OpenRouter's 496 models today, each `/endpoints` call answers 404, and `tencent/hy3` 308-redirects to
+      `tencent/hy4`, a different generation. Each row still says `is_exact_match: true` and links a listing
+      OpenRouter has delisted, so each wants a stand-in with a reason, the way the other borrowed rows carry one,
+      rather than another read. `thinkingmachines/inkling-small:batch` does survive at $0.36 and $0.96, which is a real price
+      for those weights and a different product from the interactive endpoint the rest of this site compares
+      against: decide which that is before it becomes the Inkling Small row's figure.
 
 - [ ] **`needs_patched_runtime` is held by its own shape and by nothing outside it.** The field went in 2026-12-09 on
       Raon-1 nano and holds five strings, a date and both links against the row's Sources, and the build check holds the page
@@ -347,16 +350,15 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
 
 ## Runs
 
-### 2026-12-26 — Two builds of one family get a head-to-head, and the label stops cutting them
-`familyMemoryPairs()` turned a same-family pair away unless both sides carried the same quantisation label. The
-label was standing in for "one model at two precisions", which this site already tests by the shared
-`display_name` `otherQuantisations()` reads, so the rule reads that instead and the build check and the index's
-own clause read it with it. Four pages, each the question a reader with one machine types: Flint 1.1 against
-Flint, Muse Glimmer 30B against Muse Glimmer 1.5, Gemma 4 E4B against MedGemma 2 E4B, GLM-5.3-Flash against
-GLM-5.3-SLIM. Ling 3.2 flash against Ling 3.1 flash is not among them and the backlog was wrong about why: the
-two are 33% apart in the memory they need, so the tenth cuts them and the label never came into it.
-Verified: 499 tests, typecheck, validate, the build clean at 428 pages and 248 comparisons, and all four pages
-read rendered.
-Watch done to 2026-12-26. Hy4.1-flash and Ling 3.3 flash are both out on `src/fit.ts`, read off their own files,
-and GLM-5.4 is the name behind them; figures and the licence question on the two Loyal Puli rows are in
-seo/MODEL-WATCH.md. Next: GLM-5.4's GGUF header, 754B parameters at `glm-loop`, builds of 181 to 331 GB.
+### 2026-12-27 — Half the table's rented prices are re-read, and the rule that was missing is the site's own mix
+44 rows carried a price read 2026-10-29 behind a source that said only "OpenRouter, cheapest active endpoint", and
+10 more borrowed one from them. All 54 are re-read off OpenRouter's per-model endpoint API and each now names its
+endpoint and precision. **The hole the Qwen3.8 27B read opened on 2026-12-22 is closed**: where no endpoint is
+cheapest on both prices, the row takes the one that bills least at this site's own default of fifteen input tokens
+to each output, which `defaults.json` already assumes and the DeepSeek V4-Flash row already did. It decides two of
+the 30 listings, Gemma 4 31B it and Qwen3.8 27B. 24 rows move: Beam halves to $0.125/$0.40, Gemma 4 31B falls to
+$0.069/$0.116, DeepSeek V4-Flash rises to $0.07/$0.14, and MiniMax M2.7 is down to one endpoint at nearly three
+times the input price. Verified: validate on 105 models, 499 tests, the build clean at 428 pages and 248
+comparisons, six price lines read rendered. Watch done to 2026-12-27: GLM-5.4 is read in full and out on
+`src/fit.ts`, and the read settles that its loop is not the reason (seo/MODEL-WATCH.md).
+Next: the five rows below whose endpoint is gone.

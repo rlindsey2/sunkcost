@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-26
+Last checked: 2026-12-27
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,57 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-27 · GLM-5.4 is read in full, and the loop is not what rules it out
+
+**Nothing was added today.** `zai-org/GLM-5.4`, the biggest name this watch had not read, is out on the
+`src/fit.ts` line on Ryan's side of seo/LOG.md, and the useful half of the read is that the loop it is built on
+is not what rules it out.
+
+**[`zai-org/GLM-5.4`](https://huggingface.co/zai-org/GLM-5.4)** (2026-12-01, licence `other` named `glm-5.4`,
+1,028 likes and 14,124 downloads today) is Z.ai's first Loop Transformer flagship, text and image in. Its
+`config.json` gives `GlmLoopForConditionalGeneration` and `model_type` `glm_loop`: **78 layers as 26 prelude, 28
+looped and 24 coda, `loop_cycles` 2**, hidden size 6144, 256 experts with 8 per token and 1 shared, three leading
+dense layers, latent attention at `kv_lora_rank` 512 with `qk_rope_head_dim` 64, a 32-head indexer at `index_topk`
+2048, a 128-token window on the looped layers, a 1,048,576 window and a 154,880 vocabulary. Its safetensors index
+counts 753,985,860,610 parameters over 282 shards. llama.cpp master registers it as `glm-loop` in
+`src/llama-arch.cpp`, read today, and Xylolabs' card credits
+[ggml-org/llama.cpp#35707](https://github.com/ggml-org/llama.cpp/pull/35707) for that support.
+
+**The file read is [Xylolabs'](https://huggingface.co/Xylolabs/GLM-5.4-GGUF) `IQ3_S`**, the largest rung of its
+ladder that fits the 384 GB the roomiest machine here hands a model: eight shards of **331,086,844,480 bytes**,
+40,666 downloads, read today by ranged requests for the first 40 MB of every shard. Its **1,501 tensor records**,
+which is `split.tensors.count`, hold **743,377,032,194 parameters in 331,077,316,616 bytes**, 3.56 bits a
+parameter; the 10.6B the safetensors index counts above that are the vision tower and the one MTP layer, which
+this build drops. The header's own `loop.start` 26, `loop.end` 54 and `loop.count` 2 match the config.
+
+- **The parts and their precisions.** The 225 routed-expert tensors are 724,775,731,200 parameters at **3.44
+  bits**, 311.43 GB, and 8 of 256 experts fire. Everything a token reads whole is above eight: attention
+  12,872,230,656 parameters at **8.50 bits** over 13.68 GB, the shared expert 2,831,155,200 at 8.50, the three
+  dense layers 797,921,280 at 11.99, the output head 951,588,864 at 8.50, the indexer 196,809,984 at 8.99. Only
+  `token_embd.weight` is light, 951,582,720 parameters at Q4_K.
+- **So a token reads 38.98 GB**: 25.40 GB of everything it reads whole, because the 28 looped layers read theirs
+  twice, and 13.58 GB of experts. `weights_gb × active / params` gives 24.29 at the loop-inclusive active count of 54.54B, so the
+  estimate runs **38% low on bytes and 60% fast on speed**.
+- **The loop is not the fault.** Counting the loop out — 40.30B active, 28.85 GB a token — the formula gives
+  17.95 against 28.85, the same 38% short. The ratio does not move, because a second pass scales the bytes and the
+  active count together. What breaks it is the gap between a trunk at 8.50 bits and experts at 3.44, which is the
+  2026-12-26 ruling again: the question is the quantiser's, not the model's.
+- **No lighter rung closes it.** The ladder is IQ1_M 183.79 GB, IQ2_S 232.87, IQ2_M 268.45, IQ3_S 331.09 and
+  Q4_K_M 427.59, the last of which fits nothing here. The lighter rungs take their bits off the experts and leave
+  the part a token reads whole: shard one of `IQ1_M`, read today, puts its experts at **1.75 bits** and its
+  attention at **6.64**, a wider gap than IQ3_S's, not a narrower one. Xylolabs' card reports KL divergence from
+  BF16 across the ladder, 0.0203 at Q4_K_M to 0.2360 at IQ1_M, and replaced its IQ2_S and IQ1_M today.
+- Xylolabs' card pins its own branch of llama.cpp at commit `67ce250e` to build, so `needs_patched_runtime` wants
+  reading against a release before any row of this model, whatever master's architecture table says.
+
+**Where the day's names came from.** Hugging Face's likes-this-week list again. The one name on it this file has
+not seen is `Sauers/daughter-eim1` (2026-12-24, 241 likes), a character-level Chinese poetry model published as a
+`pytorch` checkpoint with a `daughter.py` beside it and no architecture llama.cpp carries: out on kind, like
+Strands Decider 2B. The web searches for December releases returned aggregator posts and newsletters naming what
+the hub had already shown. `nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF` now exists at 122,439 downloads, which
+settles half of that candidate's 2026-12-24 ruling, but not the half that matters: it loops 24 of its 52 layers,
+so it waits on the same line as GLM-5.4.
 
 ### 2026-12-26 · Hy4.1-flash and Ling 3.3 flash both read far more a token than the formula allows
 
