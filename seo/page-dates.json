@@ -10,8 +10,8 @@
       "changed": "2026-12-27"
     },
     "/best/": {
-      "hash": "f575be3313ebe550",
-      "changed": "2026-12-27"
+      "hash": "0b1607ae32738a53",
+      "changed": "2026-12-28"
     },
     "/compare/": {
       "hash": "5a7e63ab6f312924",
@@ -38,8 +38,8 @@
       "changed": "2026-12-18"
     },
     "/compare/beam-1-0-501b-a23b-ud-q4-vs-inkling-small-ud-q4/": {
-      "hash": "8dd373b627b7c77d",
-      "changed": "2026-12-27"
+      "hash": "abce96d0227b6c5b",
+      "changed": "2026-12-28"
     },
     "/compare/cadence-9b-q4-vs-zaya1-5-8b-diffusion-q4/": {
       "hash": "992610b3a52555d9",
@@ -62,8 +62,8 @@
       "changed": "2026-12-27"
     },
     "/compare/deepseek-v4-flash-ud-q4-vs-inkling-small-ud-q4/": {
-      "hash": "db10843fa8b2ae81",
-      "changed": "2026-12-27"
+      "hash": "1c1daf6c32504ab7",
+      "changed": "2026-12-28"
     },
     "/compare/deepseek-v4-flash-ud-q4-vs-minimax-m2-7-q4/": {
       "hash": "13dc9aae7caa483c",
@@ -74,16 +74,16 @@
       "changed": "2026-12-27"
     },
     "/compare/devstral-2-123b-q4-vs-deepseek-r1-distill-qwen-32b-q4/": {
-      "hash": "ecab476324e03651",
-      "changed": "2026-12-12"
+      "hash": "5d05b216f6564818",
+      "changed": "2026-12-28"
     },
     "/compare/devstral-2-123b-q4-vs-ling-3-2-air-q4/": {
-      "hash": "ac7befacee82da44",
-      "changed": "2026-12-12"
+      "hash": "72df03dce57e7513",
+      "changed": "2026-12-28"
     },
     "/compare/devstral-2-123b-q4-vs-mistral-medium-3-5-128b-q4/": {
-      "hash": "3c2e4eff47ad3249",
-      "changed": "2026-12-12"
+      "hash": "6752911fb4ae6c08",
+      "changed": "2026-12-28"
     },
     "/compare/devstral-small-2-24b-q4-vs-gemma-3-27b-q4/": {
       "hash": "000a5fadf31dd876",
@@ -182,8 +182,8 @@
       "changed": "2026-12-27"
     },
     "/compare/gemma-4-e4b-q4-vs-devstral-2-123b-q4/": {
-      "hash": "81251786e893318b",
-      "changed": "2026-12-26"
+      "hash": "4fa5ea41b7d87de9",
+      "changed": "2026-12-28"
     },
     "/compare/gemma-4-e4b-q4-vs-medgemma-2-e4b-q4/": {
       "hash": "b8a49e2828412f99",
@@ -210,8 +210,8 @@
       "changed": "2026-12-26"
     },
     "/compare/glm-5-3-flash-ud-q4-vs-hunyuan-hy3-q4/": {
-      "hash": "64da172f795f0617",
-      "changed": "2026-12-26"
+      "hash": "6ba14ee6b02d220d",
+      "changed": "2026-12-28"
     },
     "/compare/glm-5-3-flash-ud-q4-vs-ling-3-1-flash-q4/": {
       "hash": "51552436dac7726d",
@@ -250,24 +250,24 @@
       "changed": "2026-12-04"
     },
     "/compare/hunyuan-hy3-q4-vs-glm-5-3-slim-ud-iq2-m/": {
-      "hash": "954061dfcad6f494",
-      "changed": "2026-12-26"
+      "hash": "6297b3c202a11dce",
+      "changed": "2026-12-28"
     },
     "/compare/hunyuan-hy3-q4-vs-ling-3-0-flash-q4/": {
-      "hash": "ce8460335f8275f9",
-      "changed": "2026-11-25"
+      "hash": "c53635fa5eb12ecf",
+      "changed": "2026-12-28"
     },
     "/compare/hunyuan-hy3-q4-vs-sage-s2-1-flash-q4/": {
-      "hash": "3532b33f1f27b57f",
-      "changed": "2026-11-18"
+      "hash": "cf8009a409f4bf17",
+      "changed": "2026-12-28"
     },
     "/compare/hy-memory-30b-a3b-q4-vs-laguna-xs-2-1-q4/": {
-      "hash": "f4e660012cc5b29c",
-      "changed": "2026-11-07"
+      "hash": "f0d1e0a0185bfc01",
+      "changed": "2026-12-28"
     },
     "/compare/inkling-small-ud-q4-vs-hunyuan-hy3-q4/": {
-      "hash": "75397db07653a766",
-      "changed": "2026-11-18"
+      "hash": "75b27d3b0ba6c0c8",
+      "changed": "2026-12-28"
     },
     "/compare/kat-coder-v2-5-q4-vs-qwen4-35b-a3b-q4/": {
       "hash": "e205f758927ad7bd",
@@ -290,20 +290,20 @@
       "changed": "2026-12-12"
     },
     "/compare/ling-3-0-flash-q4-vs-lingsante-3-1-air-vl-q4/": {
-      "hash": "1d51d7a4efaeadbc",
-      "changed": "2026-11-25"
+      "hash": "6e308c5019c725d5",
+      "changed": "2026-12-28"
     },
     "/compare/ling-3-0-flash-q4-vs-minimax-m2-7-q4/": {
-      "hash": "945e05b1dd717aac",
-      "changed": "2026-12-27"
+      "hash": "14a16a3d030524e1",
+      "changed": "2026-12-28"
     },
     "/compare/ling-3-0-flash-q4-vs-ornith-1-5-122b-q4/": {
-      "hash": "314afa275a107de7",
-      "changed": "2026-11-25"
+      "hash": "e1c37d1f6fa10ffe",
+      "changed": "2026-12-28"
     },
     "/compare/ling-3-0-flash-q4-vs-qwen3-5-122b-a10b-ud-q4/": {
-      "hash": "8469eef16d8a7707",
-      "changed": "2026-11-25"
+      "hash": "37aa1a0a6f8e6b15",
+      "changed": "2026-12-28"
     },
     "/compare/ling-3-0-tiny-q4-vs-granite-4-2-8b-q4/": {
       "hash": "fb3a872b41f79f00",
@@ -794,8 +794,8 @@
       "changed": "2026-12-27"
     },
     "/compare/qwen3-30b-a3b-2507-q4-vs-laguna-xs-2-1-q4/": {
-      "hash": "cfced01c85f956b6",
-      "changed": "2026-11-16"
+      "hash": "3872c8ccf3bcfd91",
+      "changed": "2026-12-28"
     },
     "/compare/qwen3-30b-a3b-2507-q4-vs-qwen3-coder-30b-a3b-q4/": {
       "hash": "eedfb21651fc4fa9",
@@ -898,8 +898,8 @@
       "changed": "2026-12-20"
     },
     "/compare/qwen3-coder-30b-a3b-q4-vs-laguna-xs-2-1-q4/": {
-      "hash": "9d0149394d25ff61",
-      "changed": "2026-12-05"
+      "hash": "7e0c3dc396128fd5",
+      "changed": "2026-12-28"
     },
     "/compare/qwen3-coder-30b-a3b-q4-vs-qwen3-coder-next-q4/": {
       "hash": "7879823688638fb8",
@@ -1294,8 +1294,8 @@
       "changed": "2026-12-25"
     },
     "/local-llm-vs-api-cost/": {
-      "hash": "e9b0a0faf7b9253a",
-      "changed": "2026-12-27"
+      "hash": "5ad5bd3fc90442c6",
+      "changed": "2026-12-28"
     },
     "/models/apodex-1.1-mini-q4/": {
       "hash": "f5a369ea0f7871e2",
@@ -1334,8 +1334,8 @@
       "changed": "2026-12-27"
     },
     "/models/devstral-2-123b-q4/": {
-      "hash": "b2cb9d8007c5a63b",
-      "changed": "2026-12-24"
+      "hash": "da586c7f4504ac7e",
+      "changed": "2026-12-28"
     },
     "/models/devstral-small-2-24b-q4/": {
       "hash": "92ec4bee36699c05",
@@ -1422,8 +1422,8 @@
       "changed": "2026-12-24"
     },
     "/models/hunyuan-hy3-q4/": {
-      "hash": "2659c48f532a321a",
-      "changed": "2026-11-18"
+      "hash": "d48dde3eff0311db",
+      "changed": "2026-12-28"
     },
     "/models/hy-memory-30b-a3b-q4/": {
       "hash": "3b0654ca1a729a33",
@@ -1434,16 +1434,16 @@
       "changed": "2026-12-24"
     },
     "/models/inkling-small-ud-q4/": {
-      "hash": "925b400b951299e6",
-      "changed": "2026-12-24"
+      "hash": "90d0a2dc782cc6f5",
+      "changed": "2026-12-28"
     },
     "/models/kat-coder-v2.5-q4/": {
       "hash": "019fa774959ffe85",
       "changed": "2026-12-24"
     },
     "/models/laguna-xs-2.1-q4/": {
-      "hash": "80345da40d9d238e",
-      "changed": "2026-12-24"
+      "hash": "80f19c18f66d7d07",
+      "changed": "2026-12-28"
     },
     "/models/lfm2.5-2.6b-q4/": {
       "hash": "f97cb9acf83b8ba3",
@@ -1458,8 +1458,8 @@
       "changed": "2026-12-27"
     },
     "/models/ling-3.0-flash-q4/": {
-      "hash": "5b4dc4a93d775e00",
-      "changed": "2026-12-24"
+      "hash": "14c392b72034d9be",
+      "changed": "2026-12-28"
     },
     "/models/ling-3.0-tiny-q4/": {
       "hash": "6f7233baf772f6ee",

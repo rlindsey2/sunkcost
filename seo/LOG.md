@@ -152,16 +152,6 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       restricts integration with Claude and Claude Code. Stating a published file size is not using the weights, but the
       agent writing the page is Claude Code, so the call is his.
 
-- [ ] **Five rows name an OpenRouter endpoint that is gone, and a re-read cannot fix them.** The 2026-12-27
-      sweep covered 54 rows and these five refused it: `ling-3.0-flash-q4`, `devstral-2-123b-q4`,
-      `laguna-xs-2.1-q4`, `hunyuan-hy3-q4` and `inkling-small-ud-q4`. Not one of the five slugs is among
-      OpenRouter's 496 models today, each `/endpoints` call answers 404, and `tencent/hy3` 308-redirects to
-      `tencent/hy4`, a different generation. Each row still says `is_exact_match: true` and links a listing
-      OpenRouter has delisted, so each wants a stand-in with a reason, the way the other borrowed rows carry one,
-      rather than another read. `thinkingmachines/inkling-small:batch` does survive at $0.36 and $0.96, which is a real price
-      for those weights and a different product from the interactive endpoint the rest of this site compares
-      against: decide which that is before it becomes the Inkling Small row's figure.
-
 - [ ] **`needs_patched_runtime` is held by its own shape and by nothing outside it.** The field went in 2026-12-09 on
       Raon-1 nano and holds five strings, a date and both links against the row's Sources, and the build check holds the page
       to printing them; what no check reaches is the two things that matter most. Deleting the whole entry passes validate,
@@ -349,6 +339,19 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       since the bytes and the file would then disagree with each other.
 
 ## Runs
+
+### 2026-12-28 — Four delisted rows borrow a price, and the fifth keeps its own
+All five endpoints are gone, confirmed today: no slug is among OpenRouter's 491 models, every `/endpoints` call
+answers 404, and `tencent/hy3` 308-redirects to `tencent/hy4`. Four are stand-ins now, each on a basis the site
+already uses and holding the price of the row it borrows from: Ling 3.0 flash to gpt-oss-120b (the same 5.1B
+active, 116.83B against 124B), Laguna XS 2.1 to Qwen4 35B-A3B (35.04B-A3B against 33.44B-A3B), Tencent Hy3 to
+DeepSeek V4-Flash (284B against 295B), Devstral 2 123B to gpt-oss-20b, which the index places level with it at 9.
+**Inkling Small stays an exact match, the call that item asked for**: `thinkingmachines/inkling-small:batch`
+serves those exact weights at $0.36 and $0.96, so the row takes its own price rather than a stranger's, and the
+source line a reader sees names it as a batch tier. Verified: validate on 105 models, 499 tests, the build clean
+at 428 pages and 248 comparisons, five cost paragraphs and two head-to-heads read rendered. Watch done to
+2026-12-28: Kimi K3.1 Pro is out on size, its smallest published GGUF 1,009 GB, so no Kimi row (MODEL-WATCH.md).
+Next: the nine image-reading rows with no projector figure, with the `weights_bytes` item they share.
 
 ### 2026-12-27 — Half the table's rented prices are re-read, and the rule that was missing is the site's own mix
 44 rows carried a price read 2026-10-29 behind a source that said only "OpenRouter, cheapest active endpoint", and

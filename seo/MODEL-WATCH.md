@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-27
+Last checked: 2026-12-28
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,32 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-28 · Kimi K3.1 Pro is read and out on size, which is why the family has no row
+
+**Nothing was added today.** The searches turned up nothing the queue below does not already hold a ruling on,
+so the read went to the hub's own likes-this-week list, the third place to look since 2026-12-23. Two names on
+it were new to this watch.
+
+**[`moonshotai/Kimi-K3.1-Pro`](https://huggingface.co/moonshotai/Kimi-K3.1-Pro)** (2026-11-02, licence `other`
+named `kimi-k3.1-pro`, 2,746 likes and 175,893 downloads today) is Moonshot's current flagship, text and image
+in, published as MXFP4 across 96 safetensors shards under a `kimi_k31` architecture and custom modelling code.
+It is **out on size, and nothing else**. The one GGUF repository with traction,
+[`DevQuasar/moonshotai.Kimi-K3.1-Pro-GGUF`](https://huggingface.co/DevQuasar/moonshotai.Kimi-K3.1-Pro-GGUF)
+(10,239 downloads), publishes two rungs, read off the repository tree today: `Q2_K` at 1,009.32 GB over its
+shards and `MXFP4_MOE` at 1,508.90 GB. The smaller is 2.6 times the 384 GB the roomiest machine here holds, so
+no window and no quantiser on offer makes it fit. That answers a gap worth recording: Kimi is one of the
+families the watch script names and this site prices no Kimi row, and the reason is the size of the only
+generation currently published, not an architecture or a licence.
+
+**[`Sauers/daughter-eim1`](https://huggingface.co/Sauers/daughter-eim1)** (2026-12-24, 283 likes and 3,500
+downloads) is a character-level poetry model with its own `daughter.py`, a single `model.safetensors`, no
+licence stated and no GGUF. Not this site's subject.
+
+Everything else in the top forty is already a row, already ruled on in seo/LOG.md, or a third-party derivative
+of one: the Dory 2.0, DeepSeek V4.1-Flash, Hy4.1-flash, GLM-5.4, Pack-of-Pups, Loyal Puli, Neutrino-2,
+Cascade-3, INTELLECT-4 and Relic-Y2K repositories, and abliterated or distilled builds of Qwen4 35B-A3B,
+Muse Glimmer 1.5 and Ternary Bonsai 2.5, all of which this site prices or has ruled out by name.
 
 ### 2026-12-27 · GLM-5.4 is read in full, and the loop is not what rules it out
 
