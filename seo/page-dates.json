@@ -1290,8 +1290,8 @@
       "changed": "2026-12-27"
     },
     "/leaderboard/": {
-      "hash": "f02d2c7ac2560d36",
-      "changed": "2026-12-25"
+      "hash": "57d0cd28cc13b863",
+      "changed": "2026-12-29"
     },
     "/local-llm-vs-api-cost/": {
       "hash": "5ad5bd3fc90442c6",
@@ -1370,8 +1370,8 @@
       "changed": "2026-12-27"
     },
     "/models/gemma-4-12b-q4/": {
-      "hash": "bb3ad26fbf4e8e7d",
-      "changed": "2026-12-23"
+      "hash": "98d4db0401b25bda",
+      "changed": "2026-12-29"
     },
     "/models/gemma-4-26b-a4b-q4/": {
       "hash": "554344d01f658628",
@@ -1382,8 +1382,8 @@
       "changed": "2026-12-27"
     },
     "/models/gemma-4-e4b-q4/": {
-      "hash": "184300ac99e426f8",
-      "changed": "2026-12-26"
+      "hash": "52011459d9240c76",
+      "changed": "2026-12-29"
     },
     "/models/glm-4.5-air-q4/": {
       "hash": "3e40c98c6e36a5fd",
@@ -1630,16 +1630,16 @@
       "changed": "2026-12-27"
     },
     "/models/qwen3.5-4b-q4/": {
-      "hash": "8911196f26711eaa",
-      "changed": "2026-12-27"
+      "hash": "63706c8261350919",
+      "changed": "2026-12-29"
     },
     "/models/qwen3.5-9b-q4/": {
-      "hash": "2f63beef0eed8da2",
-      "changed": "2026-12-23"
+      "hash": "0c3616900f8fee0a",
+      "changed": "2026-12-29"
     },
     "/models/qwen3.6-27b-q4/": {
-      "hash": "e3f8eb486f7a0075",
-      "changed": "2026-12-27"
+      "hash": "8f6b27ebb3bdfa78",
+      "changed": "2026-12-29"
     },
     "/models/qwen3.6-35b-a3b-q4/": {
       "hash": "d9a9923072d5456e",

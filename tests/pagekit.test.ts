@@ -23,7 +23,7 @@ import {
   modelSoftware, otherQuantisations, pageGraph, pageShell, powerSourceLabel, powerWithSource, priceRivals, pricePerUsableGb,
   priceWithScope, priceWithScopeText, publishedPriceLine, rowFor, runnersFor, tokenCost, tokenCosts,
   runsOnNote, runsOnlyOn, runsOnlyThere, sharedHeadroom, shortHardwareLabel, shownTps, SIZE_BANDS, speedFrom, speedWithBasis, stack,
-  sourceLinks, sourceName, holdHyphens, hostedSpeedLine, splitCapabilityNote, splitHardwareNote, noteSentences, endStop, indexBasisNote, scoredModels, scoresReadLine, strongestShared, supersededIndexLine, tierLabel, tierName, titleHardwareLabel, unplacedIndexNote, verdictLine, lazyWeightsFleetLine, lazyWeightsSpec, patchedRuntimeFleetLine, patchedRuntimeLede, patchedRuntimeSpec, visionFleetLine, visionSpec, widestHeadroom, withModified, type LdNode,
+  sourceLinks, sourceName, holdHyphens, hostedSpeedLine, splitCapabilityNote, splitHardwareNote, noteSentences, endStop, indexBasisNote, scoredModels, scoresReadLine, strongestShared, supersededIndexLine, tierLabel, tierName, titleHardwareLabel, unplacedIndexNote, verdictLine, lazyWeightsFleetLine, lazyWeightsSpec, patchedRuntimeFleetLine, patchedRuntimeLede, patchedRuntimeSpec, visionFleetLine, visionSpec, weightsFileSpec, widestHeadroom, withModified, type LdNode,
 } from '../src/pagekit';
 import { fingerprint, mainOf } from '../src/page-dates';
 import {
@@ -3363,6 +3363,48 @@ describe('a count out of a set, at both ends of it', () => {
         for (const bad of ['undefined', 'NaN', 'null', ' .', '  ', ' ,'])
           expect([n, bad, said.includes(bad)]).toEqual([n, bad, false]);
       }
+  });
+});
+
+describe('the file a weights figure was read off', () => {
+  const pinned = (models as Model[]).filter((m) => m.weights_source);
+
+  it('names the file, links the repository and prints the bytes the gigabytes round to', () => {
+    expect(pinned.length).toBeGreaterThan(0);
+    for (const m of pinned) {
+      const w = m.weights_source!;
+      const said = weightsFileSpec(m)!;
+      expect([m.id, said.includes(w.file)]).toEqual([m.id, true]);
+      expect([m.id, said.includes(w.url)]).toEqual([m.id, true]);
+      expect([m.id, said.includes(w.bytes.toLocaleString('en-US'))]).toEqual([m.id, true]);
+      expect([m.id, said.endsWith('bytes.')]).toEqual([m.id, true]);
+      for (const bad of ['undefined', 'NaN', 'null', '  ']) {
+        expect([m.id, bad, said.includes(bad)]).toEqual([m.id, bad, false]);
+      }
+      // the rounded figure every sum on the site starts from is that byte count, less
+      // whatever the runtime leaves on disk, so a corrected file cannot leave it behind
+      const held = Math.round(w.bytes / 1e7) / 100 - (m.lazy_weights?.gb ?? 0);
+      expect([m.id, Math.abs(held - m.weights_gb!) < 0.006]).toEqual([m.id, true]);
+    }
+  });
+
+  it('says nothing of a file on a row where no run has read one', () => {
+    for (const m of models as Model[]) {
+      if (m.weights_source) continue;
+      expect([m.id, weightsFileSpec(m)]).toEqual([m.id, null]);
+    }
+  });
+
+  it('holds the quantisation label against the bits a parameter the bytes work out to', () => {
+    for (const m of pinned) {
+      const bits = (m.weights_source!.bytes * 8) / (m.params_b * 1e9);
+      // every four-bit build on this site lands between 4.3 and 5.5 bits a parameter,
+      // and bartowski's real Q4_K_M of Nemotron 3.5 Lightning reaches 6.45
+      if (/(^|[^0-9a-z])(q4|iq4|int4)/i.test(m.quantisation)) {
+        expect([m.id, bits > 3.4 && bits < 7]).toEqual([m.id, true]);
+      }
+      expect([m.id, bits > 1 && bits < 10]).toEqual([m.id, true]);
+    }
   });
 });
 

@@ -20,7 +20,7 @@ import {
   pricePerUsableGb, priceWithScope, priceWithScopeText, publishedPriceLine, rowFor, tokenCost, tokenCosts, type ModelCost, type TokenCost,
   runnersFor, runsOnNote, runsOnlyOn, runsOnlyThere, sameSilicon, sharedHeadroom, shortHardwareLabel, shownTps, SIZE_BANDS, slug,
   SECTIONS, sourceLinks, sourceName, speedFrom, speedWithBasis, splitCapabilityNote, splitHardwareNote, noteSentences, stack,
-  lazyWeightsFleetLine, lazyWeightsSpec, patchedRuntimeFleetLine, patchedRuntimeLede, patchedRuntimeSpec, scoredModels, scoresReadLine, strongestShared, supersededIndexLine, swapSentence, tierLabel, tierName, tierScale, titleHardwareLabel, TITLE_MAX, titleOf, unplacedIndexNote, verdictLine, visionFleetLine, visionSpec, widestHeadroom, withModified, type Runner,
+  lazyWeightsFleetLine, lazyWeightsSpec, patchedRuntimeFleetLine, patchedRuntimeLede, patchedRuntimeSpec, scoredModels, scoresReadLine, strongestShared, supersededIndexLine, swapSentence, tierLabel, tierName, tierScale, titleHardwareLabel, TITLE_MAX, titleOf, unplacedIndexNote, verdictLine, visionFleetLine, visionSpec, weightsFileSpec, weightsOnDisk, widestHeadroom, withModified, type Runner,
   type MissedMachine, type SharedMachine, type ShorterFit, type ShorterMachine,
 } from '../src/pagekit';
 import {
@@ -2312,6 +2312,42 @@ function checkIndexBasis() {
   );
 }
 
+/**
+ * A row that has pinned down the file behind its weights figure prints it.
+ *
+ * `weights_gb` is one rounded number and every sum on this site starts from it. Where a
+ * run has read the file it came from, the page names that file, links the repository
+ * and gives the byte count, so the figure can be checked in one request rather than by
+ * re-reading a ladder of a dozen rungs across three repositories. The check holds all
+ * three on the page, and holds the pages of the rows with no such read to printing
+ * nothing of the kind.
+ */
+function checkWeightsFiles() {
+  const problems: string[] = [];
+  const words = (html: string) => unesc(mainOf(html).replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ');
+  let pinned = 0;
+  for (const m of data.models) {
+    const page = meta.find((p) => p.path === `/models/${m.id}/`);
+    if (!page) continue;
+    const text = words(page.html);
+    const w = m.weights_source;
+    if (!w) {
+      if (/,\s[\d,]{9,}\sbytes\./.test(text)) problems.push(`${page.path} prints a file's byte count and the row has read no file behind its weights`);
+      continue;
+    }
+    if (!text.includes(w.file)) problems.push(`${page.path} prices ${fmtGb(m.weights_gb)} and does not name ${w.file}`);
+    if (!text.includes(w.bytes.toLocaleString('en-US'))) problems.push(`${page.path} names ${w.file} and not the ${w.bytes} bytes the figure is a rounding of`);
+    const anchored = new RegExp(`<a href="${esc(w.url).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*><code>[^<]*${w.file.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</code></a>`).test(page.html);
+    if (!anchored) problems.push(`${page.path} names ${w.file} and does not link it to the repository that publishes it`);
+    pinned++;
+  }
+  if (problems.length) {
+    console.error(problems.slice(0, 5).map((x) => `  ${x}`).join('\n'));
+    throw new Error(`${problems.length} fault${problems.length === 1 ? '' : 's'} in what the pages say about the files behind their weights`);
+  }
+  console.log(`  ${pinned} of ${data.models.length} model pages name the file their weights figure was read off, with its byte count`);
+}
+
 function checkVisionNotes() {
   const problems: string[] = [];
   const words = (html: string) => unesc(mainOf(html).replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ');
@@ -4300,7 +4336,7 @@ ${contextCostSection(m)}${measuredWithSection(m, perFamily)}${cheapest ? shorter
 <dl class="specs">
   <dt>Parameters</dt><dd>${fmtNum(m.params_b, 1)}B${m.active_params_b && m.active_params_b < m.params_b ? `, of which ${fmtNum(m.active_params_b, 1)}B are active per token` : ''}</dd>
   <dt>Quantisation</dt><dd>${esc(m.quantisation)}${alsoAt.map((o) => ` — also listed here at <a href="/models/${esc(o.id)}/">${esc(o.quantisation)}</a>, which is ${fmtGb(o.weights_gb)}`).join('')}</dd>
-  <dt>Weights on disk</dt><dd>${lazyWeightsSpec(m) ?? fmtGb(m.weights_gb)}</dd>${patchedRuntimeSpec(m) ? `\n  <dt>What loads it</dt><dd>${patchedRuntimeSpec(m)}</dd>` : ''}${visionSpec(m) ? `\n  <dt>Images</dt><dd>${visionSpec(m)}</dd>` : ''}
+  <dt>Weights on disk</dt><dd>${weightsOnDisk(m)}</dd>${patchedRuntimeSpec(m) ? `\n  <dt>What loads it</dt><dd>${patchedRuntimeSpec(m)}</dd>` : ''}${visionSpec(m) ? `\n  <dt>Images</dt><dd>${visionSpec(m)}</dd>` : ''}
   <dt>KV cache</dt><dd>${endStop(`${fmtGb(kvCacheGb(m, ctx))} at ${Math.round(ctx / 1024)}k context${m.architecture?.note ? ` — ${esc(m.architecture.note)}` : ''}`)} <a href="${SECTIONS.weightsAndCache}">How weights and cache add up</a>.</dd>
   <dt>Maximum context</dt><dd>${m.max_context_tokens ? `${ctxLabel(m.max_context_tokens)} tokens` : 'unknown'}${maxContextNote(m) ? ` (${esc(maxContextNote(m)!)})` : ''}</dd>
   <dt>Licence</dt><dd>${esc(m.license)}</dd>
@@ -11237,6 +11273,7 @@ checkFamilyReach();
 checkModelGenerations();
 checkIndexBasis();
 checkVisionNotes();
+checkWeightsFiles();
 checkLazyWeights();
 checkPatchedRuntime();
 checkLeaderboardLinks();

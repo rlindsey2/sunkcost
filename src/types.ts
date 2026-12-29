@@ -189,6 +189,24 @@ export interface ModelLazyWeights {
   checked: string;
 }
 
+export interface ModelWeightsSource {
+  /**
+   * The one file `weights_gb` is a rounding of, so the figure can be re-checked in a
+   * single request instead of by re-reading every repository a row cites.
+   *
+   * A row states one rounded number for the weights, and until this field it said
+   * nothing about where that number came from: the repository behind it was somewhere
+   * in `sources` among the card, the config and the GGUF, and the byte count was
+   * nowhere. `bytes` is the memory figure's own byte count — on a row with
+   * `lazy_weights` that is the download less the part the runtime leaves on disk, not
+   * the file on the hub — and `url` is the repository that publishes `file`.
+   */
+  file: string;
+  bytes: number;
+  url: string;
+  checked: string;
+}
+
 export interface ModelNeedsPatchedRuntime {
   /**
    * The file this row prices loads in no llama.cpp build a reader can install.
@@ -244,6 +262,8 @@ export interface Model {
   architecture?: ModelArchitecture;
   /** set on every row: an object where the model reads images, null where it is text only */
   vision?: ModelVision | null;
+  /** the file weights_gb was read off, with its byte count, where a run has pinned it down */
+  weights_source?: ModelWeightsSource | null;
   /** a part of the download the runtime leaves on disk, so weights_gb is less than the file */
   lazy_weights?: ModelLazyWeights | null;
   /** set where no installable llama.cpp build loads the file this row prices */

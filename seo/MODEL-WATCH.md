@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-28
+Last checked: 2026-12-29
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,57 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-29 · MiniCPM-o 5.5 is read off its own file, and the `src/fit.ts` line does not hold it
+
+**Nothing was added today**; the run went on the nine image-reading rows with no projector figure (seo/LOG.md).
+The searches turned up nothing the queue does not already hold a ruling on, so the read went to the hub's own
+likes-this-week list again. Three names on it were new to this watch and one of them is the front of the queue.
+
+**[`openbmb/MiniCPM-o-5_5`](https://huggingface.co/openbmb/MiniCPM-o-5_5)** (2026-12-28, Apache 2.0, 189 likes)
+is openbmb's full-duplex omni model, text, images, video and speech in and speech out, 16 safetensors shards
+under a `minicpmo` architecture whose `config.json` gives `text_model_type` `qwen3_5_moe_text`, 40 layers at
+hidden size 2048, 256 experts with 8 per token, `layer_types` three `linear_attention` to each `full_attention`,
+and `max_position_embeddings` 262144.
+
+- **The publisher ships the whole pipeline as GGUF**, at
+  [`openbmb/MiniCPM-o-5_5-gguf`](https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf) (created 2026-12-28, 47 likes,
+  nought downloads today): `MiniCPM-o-5_5-Q4_K_M.gguf` at **21,166,323,776 bytes**, Q8_0 at 36.90 GB and a BF16
+  pair at 69.38 GB, beside `vision/MiniCPM-o-5_5-vision-F16.gguf` at 1,106,898,496 bytes, an audio encoder at
+  630,791,392, a TTS head at 837,197,888 with a 4,331,808-byte projector, and five token2wav files.
+- **Geometry, off the Q4_K_M header by a ranged request for the first 20 MB, read today.**
+  `general.architecture` **`qwen35moe`**, which llama.cpp master carries in `src/llama-arch.cpp`;
+  `block_count` 40, `head_count` 16, `head_count_kv` 2, `key_length` and `value_length` 256,
+  `embedding_length` 2048, `feed_forward_length` and `expert_feed_forward_length` 512, `expert_count` 256 at
+  `expert_used_count` 8, `full_attention_interval` 4, `ssm.conv_kernel` 4, `ssm.state_size` 128,
+  `ssm.group_count` 16, `ssm.inner_size` 4096, `context_length` 262144, vocabulary 248,168. So 10 of 40 layers
+  cache 2,048 bytes a token, 20,480 across the model, **0.168 GB per 8k**, the same shape the Apodex 1.1 mini
+  and Qwen3.5 35B-A3B rows already carry. Its 733 tensor records count **34,659,988,096 parameters in
+  21,155,338,368 bytes**, 4.89 bits a parameter.
+- **`src/fit.ts` can price it, which the eight models on Ryan's line in seo/LOG.md cannot be.** The routed experts are 4.84 bits a
+  parameter and the trunk around them 5.31, not the Q8_0-over-two-bit split that holds eight models on Ryan's
+  line: a token reads 1.558 GB of this file against the 1.489 the formula gives it, 4.6% apart, which is inside
+  the 3.9% the Ling 3.2 flash row went in on and nowhere near the 38 to 66% that rules a file out.
+- **What is left is a card read and a judgement, not a figure.** The active count above is the tensor table's own
+  (the trunk plus 8 of 256 experts, 2.44B, embeddings aside) and the card's own specification has not been read;
+  nobody rents it, so the price would be a stand-in; and Artificial Analysis has no page for it yet. The
+  judgement is the one Haru-122B went out on 2026-12-12: a speech-to-speech model whose GGUF is its language
+  half alone is answering a question nobody typed. **This is that ruling from the other side** — the language
+  half is a plain `qwen35moe` file, the vision projector sits beside it, and the MiniCPM-V line it comes from is
+  exactly the "can my Mac run this" question — so the row would be the model a reader runs for text and
+  pictures, with the speech files named as what they cost. Re-read the GGUF repository for traction first: it is
+  a day old at nought downloads.
+
+**[`inclusionAI/Agent-Venus-35BA3B`](https://huggingface.co/inclusionAI/Agent-Venus-35BA3B)** (2026-12-22,
+Apache 2.0, 296 likes, 7,776 downloads) is a `qwen4_moe` finetune of
+[`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B), a row here, for computer use and GUI work,
+published as 141 safetensors shards with no GGUF of its own. Nothing to read that the base row does not hold.
+
+**[`Eas00000n/RepressedMouse`](https://huggingface.co/Eas00000n/RepressedMouse)** (2026-12-23, Apache 2.0, 314
+likes, 260,562 downloads) is a persona finetune of Gemma 4 12B with its own `Q4_K_M` and an `mmproj`. A
+character build of a row already here, so not a row.
+
+Everything else in the top forty is a row, a ruling in seo/LOG.md, or a third-party build of one.
 
 ### 2026-12-28 · Kimi K3.1 Pro is read and out on size, which is why the family has no row
 

@@ -1657,6 +1657,29 @@ export function patchedRuntimeFleetLine(data: Dataset): string | null {
   return `No llama.cpp release opens the files ${numberWord(rows.length)} of these rows price, because a released build stops on what each of those files declares before it loads a tensor; each page says what does load it.`;
 }
 
+/**
+ * Which file the weights figure is, where a run has pinned it down.
+ *
+ * Every sum on this site starts from one rounded number for the weights, and a
+ * reader has no way to check it against a ladder of a dozen rungs in three
+ * repositories unless the page says which file it is. So the sentence names the
+ * file, links the repository that publishes it and gives the byte count the
+ * gigabytes are a rounding of, which is one request to verify.
+ */
+export function weightsFileSpec(m: Model): string | null {
+  const w = m.weights_source;
+  if (!w) return null;
+  const n = (v: number) => v.toLocaleString('en-US');
+  return `That is <a href="${esc(w.url)}" rel="noopener"><code>${esc(w.file)}</code></a>, ${n(w.bytes)} bytes.`;
+}
+
+/** The weights line on a model page: what the machine holds, and which file that is. */
+export function weightsOnDisk(m: Model): string {
+  const held = lazyWeightsSpec(m) ?? fmtGb(m.weights_gb);
+  const file = weightsFileSpec(m);
+  return file ? `${held.replace(/\.?$/, '.')} ${file}` : held;
+}
+
 export function visionSpec(m: Model): string | null {
   const v = m.vision;
   if (!v) return null;

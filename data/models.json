@@ -2168,13 +2168,18 @@
     },
     "vision": {
       "reads_images": true,
-      "projector_gb": null,
-      "projector_bytes": null,
-      "projector_file": null,
-      "projector_source_url": null,
+      "projector_gb": 0.18,
+      "projector_bytes": 175115840,
+      "projector_file": "mmproj-F16.gguf",
+      "projector_source_url": "https://huggingface.co/unsloth/gemma-4-12B-it-GGUF",
       "source_url": "https://huggingface.co/google/gemma-4-12B-it",
-      "checked": "2026-11-09",
-      "projector_TODO": "no vision projector published in a repository this row cites"
+      "checked": "2026-12-29"
+    },
+    "weights_source": {
+      "file": "gemma-4-12b-it-Q4_K_M.gguf",
+      "bytes": 7121861440,
+      "url": "https://huggingface.co/unsloth/gemma-4-12B-it-GGUF",
+      "checked": "2026-12-29"
     },
     "capabilities": {
       "summarisation": "unknown",
@@ -2212,7 +2217,7 @@
     },
     "sources": [
       "https://huggingface.co/google/gemma-4-12B-it",
-      "https://huggingface.co/bartowski/google_gemma-4-12B-it-GGUF"
+      "https://huggingface.co/unsloth/gemma-4-12B-it-GGUF"
     ],
     "TODO": "Capability ratings needed."
   },
@@ -2239,13 +2244,18 @@
     },
     "vision": {
       "reads_images": true,
-      "projector_gb": null,
-      "projector_bytes": null,
-      "projector_file": null,
-      "projector_source_url": null,
+      "projector_gb": 0.99,
+      "projector_bytes": 991552256,
+      "projector_file": "gemma-4-E4B-it-mmproj.gguf",
+      "projector_source_url": "https://huggingface.co/google/gemma-4-E4B-it-qat-q4_0-gguf",
       "source_url": "https://huggingface.co/google/gemma-4-E4B-it",
-      "checked": "2026-11-09",
-      "projector_TODO": "no vision projector published in a repository this row cites"
+      "checked": "2026-12-29"
+    },
+    "weights_source": {
+      "file": "gemma-4-E4B_q4_0-it.gguf",
+      "bytes": 5154941280,
+      "url": "https://huggingface.co/google/gemma-4-E4B-it-qat-q4_0-gguf",
+      "checked": "2026-12-29"
     },
     "capabilities": {
       "summarisation": "unknown",
@@ -2282,7 +2292,8 @@
       "index_version": "v4.3"
     },
     "sources": [
-      "https://huggingface.co/google/gemma-4-E4B-it"
+      "https://huggingface.co/google/gemma-4-E4B-it",
+      "https://huggingface.co/google/gemma-4-E4B-it-qat-q4_0-gguf"
     ],
     "TODO": "Capability ratings needed."
   },
@@ -2516,13 +2527,18 @@
     },
     "vision": {
       "reads_images": true,
-      "projector_gb": null,
-      "projector_bytes": null,
-      "projector_file": null,
-      "projector_source_url": null,
+      "projector_gb": 0.92,
+      "projector_bytes": 918166080,
+      "projector_file": "mmproj-F16.gguf",
+      "projector_source_url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF",
       "source_url": "https://huggingface.co/Qwen/Qwen3.5-9B",
-      "checked": "2026-11-09",
-      "projector_TODO": "no vision projector published in a repository this row cites"
+      "checked": "2026-12-29"
+    },
+    "weights_source": {
+      "file": "Qwen3.5-9B-Q4_K_M.gguf",
+      "bytes": 5680522464,
+      "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF",
+      "checked": "2026-12-29"
     },
     "capabilities": {
       "summarisation": "unknown",
@@ -2556,7 +2572,8 @@
       "index_version": "v4.3"
     },
     "sources": [
-      "https://huggingface.co/Qwen/Qwen3.5-9B"
+      "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF"
     ],
     "TODO": "Capability ratings needed."
   },
@@ -2579,13 +2596,18 @@
     },
     "vision": {
       "reads_images": true,
-      "projector_gb": null,
-      "projector_bytes": null,
-      "projector_file": null,
-      "projector_source_url": null,
+      "projector_gb": 0.67,
+      "projector_bytes": 672423616,
+      "projector_file": "mmproj-F16.gguf",
+      "projector_source_url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF",
       "source_url": "https://huggingface.co/Qwen/Qwen3.5-4B",
-      "checked": "2026-11-09",
-      "projector_TODO": "no vision projector published in a repository this row cites"
+      "checked": "2026-12-29"
+    },
+    "weights_source": {
+      "file": "Qwen3.5-4B-Q4_K_M.gguf",
+      "bytes": 2740937888,
+      "url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF",
+      "checked": "2026-12-29"
     },
     "capabilities": {
       "summarisation": "unknown",
@@ -2622,7 +2644,8 @@
       "index_version": "v4.3"
     },
     "sources": [
-      "https://huggingface.co/Qwen/Qwen3.5-4B"
+      "https://huggingface.co/Qwen/Qwen3.5-4B",
+      "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF"
     ],
     "TODO": "Capability ratings needed. Index score is Artificial Analysis's estimate, not a measured run."
   },
@@ -2645,13 +2668,18 @@
     },
     "vision": {
       "reads_images": true,
-      "projector_gb": null,
-      "projector_bytes": null,
-      "projector_file": null,
-      "projector_source_url": null,
-      "source_url": "https://huggingface.co/Qwen/Qwen3.6-27B",
-      "checked": "2026-11-09",
-      "projector_TODO": "no vision projector published in a repository this row cites"
+      "projector_gb": 0.93,
+      "projector_bytes": 927607360,
+      "projector_file": "mmproj-F16.gguf",
+      "projector_source_url": "https://huggingface.co/unsloth/Qwen3.6-27B-GGUF",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.6-27B/raw/main/config.json",
+      "checked": "2026-12-29"
+    },
+    "weights_source": {
+      "file": "Qwen3.6-27B-Q4_K_M.gguf",
+      "bytes": 16817244384,
+      "url": "https://huggingface.co/unsloth/Qwen3.6-27B-GGUF",
+      "checked": "2026-12-29"
     },
     "capabilities": {
       "summarisation": "unknown",
@@ -2684,7 +2712,9 @@
       "index_version": "v4.3"
     },
     "sources": [
-      "https://huggingface.co/Qwen/Qwen3.6-27B"
+      "https://huggingface.co/Qwen/Qwen3.6-27B",
+      "https://huggingface.co/Qwen/Qwen3.6-27B/raw/main/config.json",
+      "https://huggingface.co/unsloth/Qwen3.6-27B-GGUF"
     ],
     "TODO": "Capability ratings needed."
   },

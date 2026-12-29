@@ -150,7 +150,13 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       no other candidate has**: `LoyalAI/Loyal-Puli-1.5-30B` and `Loyal-Puli-30B` are ternary builds of two models
       already priced here, with the publisher's own GGUF ladder, under a licence whose section 11 bars Anthropic and
       restricts integration with Claude and Claude Code. Stating a published file size is not using the weights, but the
-      agent writing the page is Claude Code, so the call is his.
+      agent writing the page is Claude Code, so the call is his. **The front of the queue is `openbmb/MiniCPM-o-5_5`**
+      (2026-12-28, Apache 2.0), read in full off its own `Q4_K_M` on 2026-12-29 (seo/MODEL-WATCH.md): 34.66B over
+      733 records in 21,166,323,776 bytes, `qwen35moe` on master, 0.168 GB of cache per 8k, and **a candidate the `src/fit.ts` line does not hold** — a token reads 1.558 GB against the formula's
+      1.489, 4.6% apart. What is left is the card's own active count, a stand-in price, and the judgement Haru-122B
+      went out on: this one ships its vision and speech halves as GGUF beside a plain language file, so the row
+      would be the model a reader runs for text and pictures. Its GGUF repository was a day old at nought
+      downloads, so check traction first.
 
 - [ ] **`needs_patched_runtime` is held by its own shape and by nothing outside it.** The field went in 2026-12-09 on
       Raon-1 nano and holds five strings, a date and both links against the row's Sources, and the build check holds the page
@@ -198,16 +204,22 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       `calc.test.ts` refuses a price borrowed from a legacy row, so 2.5 would go back to the base model's and the
       head-to-head between the two would print two different API bills for one pair of near-identical builds again.
 
-- [ ] **Nine of the 27 models that read images have no projector figure**, so their pages say a projector loads
-      beside the weights without saying what it costs: the six Qwen rows, GLM-5.3-Flash, KAT-Coder V2.5 and the two
-      Gemma 4 builds whose own GGUF repositories publish none this site cites. Each needs the repository its
-      `weights_gb` actually came from pinned down first, which is the same thing the `weights_bytes` item below
-      needs, so the two want doing together.
+- [ ] **Four of the 43 models that read images still have no projector figure**, so their pages say a projector
+      loads beside the weights without saying what it costs: Qwen3.5 122B-A10B, Qwen3.8 Flash Next, GLM-5.3-Flash
+      and KAT-Coder V2.5. Five of the nine went in on 2026-12-29 and these four did not, for the one reason the
+      `weights_source` item below is about: **no file published today matches what the row says the weights are**.
+      unsloth's ladders hold no UD-Q4_K_M of Qwen3.5 122B-A10B at 78.26 GB (UD-Q4_K_XL is 77.03, Q4_K_M 76.54), no
+      Q4_K_M of Qwen3.8 Flash Next at 119.6 (UD-Q4_K_XL is 111.33) and no UD-Q4_K_M of GLM-5.3-Flash at 188.99
+      (UD-Q4_K_XL is 199.71, UD-IQ4_XS 156.82); `Kwaipilot/KAT-Coder-V2.5-Dev-GGUF` answers 401. Each of the three
+      unsloth repositories does publish an `mmproj-F16` — 0.91, 0.90 and 1.13 GB — so the projector is one read
+      away once the weights figure is pinned to a file that exists, which means re-reading the weights first.
 
-- [ ] A cited source on a live page is gone: `bartowski/google_gemma-4-12B-it-GGUF`, in the Gemma 4 12B row's
-      `sources` and linked in its Sources line, now answers 401 to the Hugging Face API and to an anonymous fetch.
-      `checkSourceLinks()` reads the shape of a URL and never asks whether it resolves, so every one of the 295
-      source links on this site could rot the same way without a page saying so.
+- [ ] **A source link is held by its shape and never by whether it answers.** `checkSourceLinks()` reads the
+      shape of a URL, so any of the 295 source links on this site can rot without a page saying so. The one this
+      item was opened for is gone: `bartowski/google_gemma-4-12B-it-GGUF`, 401 to the API and to an anonymous
+      fetch, left the Gemma 4 12B row on 2026-12-29 for the unsloth file whose bytes are that row's figure
+      exactly. `Kwaipilot/KAT-Coder-V2.5-Dev-GGUF` answers 401 the same way and is cited by no row, which is how
+      that row has no projector figure. A pass that resolves all 295 is a run of its own.
 
 - [ ] **The version the index has moved to wants re-reading before anything else here.** It is **v5.1.1** as of
       2026-12-25, read off artificialanalysis.ai/models/ling-3-2-flash, which was **v5.1** on 2026-12-19 off
@@ -318,27 +330,35 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       `active_params_b` does not, and dropping two of its twenty windowed layers moved the derived cache by 1.3%, inside
       the 2% the `kv_cache_gb_per_8k` check allows, while its note went on saying twenty.
 
-- [ ] **A weights figure says 2.60 GB and nothing says which file it came from.** `weights_gb` is one rounded
-      number a row, the repository behind it is somewhere in `sources` among the card, the config and the GGUF,
-      and the byte count is nowhere. That is why the Spark-X2.6 4B figure stood for eleven days: re-checking it
-      meant re-reading every repository. A `weights_bytes` and the file's own URL beside it would make a figure
-      re-checkable in one request and let `validate-data.ts` hold the rounded GB against the bytes. It would also
-      make a plausibility check possible: every four-bit row here is 4.34 to 5.47 bits a parameter except Nemotron
-      3.5 Lightning at 6.45, which is bartowski's real Q4_K_M, where the two XHToken files that were wrong came
-      to 6.89 and 8.29. 67 rows to fill, so several runs; the field and the guard are one change. It would hold the
-      quantisation label with them: relabelling the row added 2026-11-29 from `Q4_K_M` to `Q8_0`, where its 8.79 GB
-      over 14.43B parameters is 4.87 bits a parameter and an eight-bit file is twice that, passed every check here, and
-      relabelling the row added 2026-12-08 from `IQ2_S` to `Q4_K_M` passed it too at 2.61 bits. **Two of that row's
-      prose figures want the same field.** Its opening paragraph states the file at 2.61 bits a parameter, which is
-      `weights_gb` over `params_b` and could be read back today; mutation moved it to 4.61 and nothing noticed. The
-      other is the size of a build the row does not price, the publisher's own 622 GB MXFP4, which is the figure that
-      explains why a two-bit file is what this page is about and has no field behind it at all: 422 GB passed
-      everything. A sibling build's size is a weights figure like any other and belongs beside the bytes. **The row added 2026-12-10 has a third of that shape**: half a gigabyte of its file is a multi-token-prediction block llama.cpp does not load, the page states the 0.48 GB in prose because `fmtGb` cannot print a difference that small, and moving it to 1.48 GB passed every check. The bytes are known — 476,956,672 of 21,621,065,440 — so the field would hold it. **The row added 2026-12-05 shows the same hole from the other side**: deleting its whole `lazy_weights`
-      entry passed validate, 492 tests and the build, which leaves 21.37 GB reading as the download of a 32.90 GB file
-      with nothing on the page to say otherwise. A `weights_bytes` and the file's URL beside it is what would catch that,
-      since the bytes and the file would then disagree with each other.
+- [ ] **`weights_source` is in and 100 of the 105 rows still have none.** The field went in 2026-12-29 with its
+      guard — the rounded GB against the byte count, the repository against the row's own Sources, the quantisation
+      label against the bits a parameter — and five image-reading rows carry it. The other 100 say one rounded
+      number and nothing about where it came from, which is why the Spark-X2.6 4B figure stood for eleven days and
+      why four image-reading rows above cannot be given a projector. Fill it row by row, newest reads first, since
+      a run that adds a model has the bytes in hand anyway. The bands it holds: every four-bit row here is 4.34 to
+      5.47 bits a parameter except Nemotron 3.5 Lightning at 6.45, bartowski's real Q4_K_M, where the two XHToken
+      files that were wrong came to 6.89 and 8.29. **Three prose figures still want a field of their own, and the
+      bytes alone do not reach them**: the 622 GB MXFP4 sibling build the 2026-12-08 row names and does not price,
+      which 422 GB passed; the 0.48 GB multi-token-prediction block in the 2026-12-10 row's file, known to the byte
+      as 476,956,672 of 21,621,065,440, which 1.48 GB passed; and a row's own bits a parameter written out in its
+      opening paragraph, which moved from 2.61 to 4.61 unnoticed. **One hole the field has now closed**: deleting the
+      2026-12-05 row's whole `lazy_weights` entry passed everything and left 21.37 GB reading as the download of a
+      32.90 GB file, and a `weights_source` on that row would make the bytes and the memory figure disagree.
 
 ## Runs
+
+### 2026-12-29 — Five image-reading rows name the file their weights figure came from, and the projector beside it
+`weights_source` holds the file, its byte count, the repository and the read date, and `validate-data.ts` holds
+three things with it: the rounded GB against the bytes, the repository against the row's own Sources, and the
+quantisation label against the bits a parameter the bytes work out to. Five of the nine image-reading rows with
+no projector figure are filled, each off the file whose bytes are its figure exactly — Qwen3.5 9B, Qwen3.5 4B,
+Qwen3.6 27B and Gemma 4 12B off unsloth, Gemma 4 E4B off Google's own QAT build — and each now prices the
+smallest projector that repository publishes, 0.18 to 0.99 GB. Those pages print the file, linked, with its
+bytes, and bartowski's 401 repository is cited by no row now. **The other four could not be pinned**: no file
+published today is Qwen3.5 122B-A10B's 78.26 GB, Qwen3.8 Flash Next's 119.6 or GLM-5.3-Flash's 188.99, and
+KAT-Coder V2.5's GGUF repository answers 401, which is this field's whole argument proved on four rows.
+Verified: validate on 105 models, 502 tests, the build clean at 428 pages, five specifics blocks read rendered.
+Next: MiniCPM-o 5.5, read in full in today's watch (seo/MODEL-WATCH.md); the `src/fit.ts` line misses it.
 
 ### 2026-12-28 — Four delisted rows borrow a price, and the fifth keeps its own
 All five endpoints are gone, confirmed today: no slug is among OpenRouter's 491 models, every `/endpoints` call
@@ -352,16 +372,3 @@ source line a reader sees names it as a batch tier. Verified: validate on 105 mo
 at 428 pages and 248 comparisons, five cost paragraphs and two head-to-heads read rendered. Watch done to
 2026-12-28: Kimi K3.1 Pro is out on size, its smallest published GGUF 1,009 GB, so no Kimi row (MODEL-WATCH.md).
 Next: the nine image-reading rows with no projector figure, with the `weights_bytes` item they share.
-
-### 2026-12-27 — Half the table's rented prices are re-read, and the rule that was missing is the site's own mix
-44 rows carried a price read 2026-10-29 behind a source that said only "OpenRouter, cheapest active endpoint", and
-10 more borrowed one from them. All 54 are re-read off OpenRouter's per-model endpoint API and each now names its
-endpoint and precision. **The hole the Qwen3.8 27B read opened on 2026-12-22 is closed**: where no endpoint is
-cheapest on both prices, the row takes the one that bills least at this site's own default of fifteen input tokens
-to each output, which `defaults.json` already assumes and the DeepSeek V4-Flash row already did. It decides two of
-the 30 listings, Gemma 4 31B it and Qwen3.8 27B. 24 rows move: Beam halves to $0.125/$0.40, Gemma 4 31B falls to
-$0.069/$0.116, DeepSeek V4-Flash rises to $0.07/$0.14, and MiniMax M2.7 is down to one endpoint at nearly three
-times the input price. Verified: validate on 105 models, 499 tests, the build clean at 428 pages and 248
-comparisons, six price lines read rendered. Watch done to 2026-12-27: GLM-5.4 is read in full and out on
-`src/fit.ts`, and the read settles that its loop is not the reason (seo/MODEL-WATCH.md).
-Next: the five rows below whose endpoint is gone.

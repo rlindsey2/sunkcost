@@ -169,6 +169,56 @@ for (const m of models) {
       if (!/\.gguf$/i.test(vis.projector_file ?? '')) errors.push(`${m.id}: vision.projector_file should be the GGUF the figure was read off, not "${vis.projector_file}"`);
     }
   }
+  // What `weights_gb` is a rounding of. A row states one number for the weights and the
+  // whole of this site's arithmetic starts from it; until a run pins the file down, the only
+  // way to re-check that number is to re-read every repository the row cites. Where the
+  // field is set it holds three things at once: the rounded GB against the byte count, the
+  // repository against the row's own Sources, and the quantisation label against the bits a
+  // parameter the bytes work out to, which is what catches a four-bit figure that was read
+  // off an eight-bit file or a label that was changed and left the size behind.
+  const ws = m.weights_source;
+  if (ws) {
+    for (const k of ['file', 'url'] as const) {
+      if (!ws[k]?.trim()) errors.push(`${m.id}: weights_source.${k} says nothing, and a figure with no file behind it cannot be re-checked`);
+    }
+    if (!/\.gguf$/i.test(ws.file ?? '')) errors.push(`${m.id}: weights_source.file should be the file the figure was read off, not "${ws.file}"`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(ws.checked ?? '')) errors.push(`${m.id}: weights_source.checked must be YYYY-MM-DD`);
+    if (!Number.isInteger(ws.bytes) || ws.bytes <= 0) errors.push(`${m.id}: weights_source.bytes must be a whole number of bytes`);
+    const repo = ws.url?.match(/^https:\/\/huggingface\.co\/([^/]+\/[^/]+)/)?.[1] ?? null;
+    if (!repo) errors.push(`${m.id}: weights_source.url "${ws.url}" is not a Hugging Face repository`);
+    else if (!(m.sources ?? []).some((u) => u.startsWith(`https://huggingface.co/${repo}`))) {
+      errors.push(`${m.id}: weights_source.url cites ${repo}, which is not in this row's sources`);
+    }
+    // The GB on every page is the byte count rounded, the same rule the projector and the
+    // lazy-weights figures already keep. On a row that leaves part of the download on disk
+    // the memory figure is the difference between those two, which lazy_weights holds, so
+    // the bytes here are the file's and the subtraction is checked above.
+    const rounded = Math.round((ws.bytes ?? 0) / 1e7) / 100;
+    const held = m.lazy_weights ? rounded - (m.lazy_weights.gb ?? 0) : rounded;
+    if (m.weights_gb != null && Math.abs(held - m.weights_gb) > 0.005) {
+      errors.push(`${m.id}: weights_gb ${m.weights_gb} is not ${ws.bytes} bytes rounded (${held.toFixed(2)})`);
+    }
+    // Bits a parameter, against what the label says the file is. The bands are wide on
+    // purpose: a four-bit GGUF runs 4.3 to 5.5 bits a parameter here depending on how much
+    // of it is embeddings and attention at a higher precision, and bartowski's real Q4_K_M
+    // of Nemotron 3.5 Lightning reaches 6.45. What they catch is a file read off the wrong
+    // rung of a ladder, which is a whole bit a parameter away in either direction.
+    const bands: { label: RegExp; low: number; high: number }[] = [
+      { label: /(^|[^0-9a-z])(q8|iq8)/i, low: 7.4, high: 9.6 },
+      { label: /(^|[^0-9a-z])(q6|iq6)/i, low: 5.6, high: 7.4 },
+      { label: /(^|[^0-9a-z])(q5|iq5)/i, low: 4.8, high: 6.4 },
+      { label: /(^|[^0-9a-z])(q4|iq4|int4|nvfp4|mxfp4)/i, low: 3.4, high: 7.0 },
+      { label: /(^|[^0-9a-z])(q3|iq3)/i, low: 2.6, high: 4.4 },
+      { label: /(^|[^0-9a-z])(q2|iq2)/i, low: 1.7, high: 3.4 },
+    ];
+    const band = bands.find((b) => b.label.test(m.quantisation ?? ''));
+    if (band && m.params_b) {
+      const bits = (ws.bytes * 8) / (m.params_b * 1e9);
+      if (bits < band.low || bits > band.high) {
+        errors.push(`${m.id}: ${ws.bytes} bytes over ${m.params_b}B parameters is ${bits.toFixed(2)} bits each, which is not a ${m.quantisation} file`);
+      }
+    }
+  }
   // A row whose runtime leaves part of the file on disk states both figures, and the three
   // hold each other: the download less what is left on disk is the memory figure the pages
   // add a cache to. Each gigabyte figure is its own byte count rounded, so a corrected file
