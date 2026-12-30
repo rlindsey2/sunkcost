@@ -6511,5 +6511,83 @@
       "https://openrouter.ai/nvidia/nemotron-3.5-lightning"
     ],
     "TODO": "Capability ratings needed. Weights are the publisher's own edama-petit-0.1-31b-a3b-Q4_K_M.gguf, 24,200,616,384 bytes read 2026-12-24 by a ranged request for the first 40 MB of it, which is the repository's own content-length, of which 24,197,748,480 is tensors and 2,867,904 the header, so the figure checks itself to the byte. Its 401 tensor records count 31,224,242,496 parameters, and 24,197,748,480 bytes over them is 6.20 bits a parameter. The base repository's safetensors index states total_size 62,448,490,880, which is the same count at bf16 plus 5,888 bytes, the 2,944 mamba A_log and D values held in float32 rather than bf16, so the two files agree on the parameter count exactly. The recipe is 110 Q5_0 tensors, 25 Q8_0, 29 Q4_K and 237 F32 norms: the expert matrices are 1,856 wide and the model 2,688, neither divisible by the 256-element block the K-quants need, so only the 4,096-wide attn_output and ssm_out tensors keep a K-quant, and the GGUF card states that mechanism in its own words. active_params_b is 3,050,905,920, which is 6 of 128 routed experts in each of the 23 MoE layers plus the shared expert, the attention and Mamba-2 trunk and the output head, read off the same tensor records; the card's 'about 3.2B' is that figure plus the whole 175,472,640-parameter token embedding, of which a decode step reads one row. A token therefore reads 2,317,901,568 bytes of the file where weights_gb times active over params gives 2,364,559,000, so the site's bandwidth estimate runs 2.0% fast here rather than the 50% and more that keeps the ternary and MXFP4 candidates off the site. The publisher's other builds in the same repository are Q4_0 at 17,765,780,928 bytes, NVFP4 at 19,583,069,632, Q5_K_M at 25,714,594,752 and Q8_0 at 33,204,663,744. The cache geometry is the priced file's own header: general.architecture nemotron_h_moe, block_count 52, embedding_length 2688, attention.head_count 32, attention.head_count_kv an array of 52 that is 2 on six layers and 0 on the rest, key_length and value_length both 128, expert_count 128, expert_used_count 6, expert_shared_count 1, expert_feed_forward_length 1856, context_length 262144, vocab_size 65280. config.json agrees on all of them and its layers_block_type counts 23 mamba, 23 moe and 6 attention with the attention layers at 5, 12, 19, 26, 33 and 42, which is where the GGUF's attn_k tensors sit. 6 layers at 2 by 2 KV heads by 128 by 2 bytes is 6,144 bytes a token, which is the 0.05 GB per 8k here. max_context_tokens is 65536 rather than the 262144 both files count, because the card says quality and stability were checked only to about 64k and that longer contexts are not supported in this preview. Text only: the card says the model does not accept image or video input, config.json has no vision config and the file carries no vision tensor. A stock build opens it: src/llama-arch.cpp on master registers nemotron_h_moe and src/models/nemotron-h-moe.cpp builds exactly the tensors this file carries, including ffn_up_exps and ffn_down_exps with no gate and ffn_exp_probs_b, both read 2026-12-24, and the GGUF card says the files were built and checked with commit a10292098171621ff1daae85e880f6db0c0aeea4. Artificial Analysis lists no page for it: /models/edama-petit-0-1-31b-a3b, /models/edama-petit, /models/edama-petit-31b and /models/edama all answered 404 on 2026-12-24. Nobody rents these weights: OpenRouter lists 489 models on 2026-12-24 and none of them is this one, and the repository is not deployed on Inference Providers. The stand-in price is the Nemotron 3.5 Lightning row, re-read off OpenRouter in the same run: five active endpoints, Darkbloom cheapest on both prices at $0.020 and $0.096 per million at int4, against the $0.025 and $0.12 that row carried from 2026-10-29. The card's benchmark tables are the publisher's own, run on their own harness, and no figure on this page comes from them."
+  },
+  {
+    "id": "minicpm-o-5.5-q4",
+    "display_name": "MiniCPM-o 5.5",
+    "family": "MiniCPM",
+    "generation": "current",
+    "params_b": 34.66,
+    "active_params_b": 3.0,
+    "quantisation": "Q4_K_M",
+    "weights_gb": 21.17,
+    "kv_cache_gb_per_8k": 0.168,
+    "architecture": {
+      "n_layers": 40,
+      "n_kv_heads": 2,
+      "head_dim": 256,
+      "full_attention_layers": 10,
+      "sliding_window_layers": 0,
+      "note": "Hybrid: three linear-attention layers to every full-attention one, so 10 of the 40 hold a growing cache and the other 30 keep a state of a fixed size however long the conversation runs. Each of the ten caches 2,048 bytes a token, at 2 KV heads by a 256-wide head, which is 20,480 bytes a token across the model: 0.67 GB at 32k, and the full 256k window costs about 5.37 GB against 21.17 GB of weights. The priced file's own GGUF header names those ten layers and config.json agrees on every count, as does Qwen3.5-35B-A3B's own text config."
+    },
+    "vision": {
+      "reads_images": true,
+      "projector_gb": 1.11,
+      "projector_bytes": 1106898496,
+      "projector_file": "vision/MiniCPM-o-5_5-vision-F16.gguf",
+      "projector_source_url": "https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf",
+      "source_url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+      "checked": "2026-12-30"
+    },
+    "weights_source": {
+      "file": "MiniCPM-o-5_5-Q4_K_M.gguf",
+      "bytes": 21166323776,
+      "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf",
+      "checked": "2026-12-30"
+    },
+    "capabilities": {
+      "summarisation": "unknown",
+      "translation": "unknown",
+      "everyday_coding": "unknown",
+      "complex_reasoning": "unknown",
+      "agentic": "unknown"
+    },
+    "capability_note": "Not yet rated: released after our last ratings pass. openbmb's omni model, which reads text and pictures, listens, and answers out loud: 34.66B of parameters in the file and about 3B of them read for each token, so a machine holds a 35B model and runs at closer to a 3B one's speed. The four-bit file is 21.17 GB and the cache is cheap, because only ten of the forty layers hold one: 32k of context costs 0.67 GB and the whole 256k window costs 5.37 GB, so the weights and the longest context the model takes come to about 26.54 GB together. The other thirty layers are linear attention and keep a state of a fixed size, so a long conversation costs what the ten charge for it and nothing more. The figures on this page are the language file, which is what a reader runs for text and pictures. openbmb publishes the whole pipeline as GGUF in one repository: the weights, the vision tower, an audio encoder of 0.63 GB, a speech head of 0.84 GB and 0.92 GB of vocoder files for the voice it answers in. A machine that runs the full duplex model, listening and talking, needs about 2.39 GB more than this page counts. The text half loads in a released llama.cpp with no patch: the weights declare qwen35moe, which master's architecture table carries. Pictures do not yet. The vision file names its projector type minicpmo5, master knows that one as minicpmo5_5, and llama.cpp matches the two by exact string, so a stock build stops at “unknown projector type: minicpmo5” and images need the llama.cpp-omni build openbmb points at until a file converted under master's own name exists. Three more files in the same repository are marked LCO: they hold the same quantised bytes with all 256 experts of a layer packed into one tensor, for openbmb's own lookahead expert scheduling, and they need that fork too, so this row prices the ordinary file. The language half is Qwen3.5-35B-A3B's geometry, compared field by field: forty layers at hidden size 2048, 256 experts with eight routed and one shared, the same split of linear and full attention, and a vocabulary 152 tokens smaller. Nobody rents these weights, so the rented side of every sum here is Qwen3.5-35B-A3B. The licence is Apache 2.0.",
+    "cloud_equivalent": {
+      "name": "Qwen3.5-35B-A3B",
+      "input_price_per_mtok": 0.065,
+      "output_price_per_mtok": 0.75,
+      "source": "OpenRouter, cheapest active endpoint: Darkbloom",
+      "source_url": "https://openrouter.ai/qwen/qwen3.5-35b-a3b",
+      "is_exact_match": false,
+      "checked": "2026-12-30",
+      "stand_in": true,
+      "stand_in_hosted": "Qwen3.5-35B-A3B",
+      "stand_in_basis": "nearest_size",
+      "note": "Nobody rents MiniCPM-o 5.5 by the token: it is on none of OpenRouter's 491 models today, and Artificial Analysis has no page for it to name a provider from. It is priced as Qwen3.5-35B-A3B, the nearest thing anybody rents: 34.66B of parameters against 35.04B, 3B active against 3B, and a text config this one matches on eighteen of the twenty-two fields both state. That is $0.065 and $0.75 per million tokens at Darkbloom, cheapest of seven endpoints on both prices. openbmb's own platform serves the model over an API and publishes no price per million, so there is nothing there to pay a machine back against."
+    },
+    "license": "Apache 2.0",
+    "max_context_tokens": 262144,
+    "max_context_note": "256k native, which config.json, the priced file's GGUF header and the card's own serving commands all state",
+    "frontier_equivalent": {
+      "tier": null,
+      "score": null,
+      "score_note": null,
+      "estimated": null,
+      "basis": "Not listed on the Artificial Analysis index.",
+      "url": null,
+      "checked": "2026-12-30",
+      "index_version": "v4.3"
+    },
+    "sources": [
+      "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+      "https://huggingface.co/openbmb/MiniCPM-o-5_5/raw/main/config.json",
+      "https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf",
+      "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/main/config.json",
+      "https://github.com/ggml-org/llama.cpp/blob/master/src/llama-arch.cpp",
+      "https://github.com/ggml-org/llama.cpp/blob/master/tools/mtmd/mtmd-impl.h",
+      "https://openrouter.ai/qwen/qwen3.5-35b-a3b"
+    ],
+    "TODO": "Capability ratings needed. Parameters are the 34,659,988,096 the priced file's own 733 tensor records count, which the card rounds to 35B; active parameters are the card's own 35B-A3B. The file's table puts that read at 2,437,870,208 outside the embedding and output tensors (the trunk, the shared expert and 8 of 256 routed experts) and 2,946,118,272 with the output head, so the card's 3B is the figure the speeds here are worked out from and the file reads about 1.98 GB a token where the formula on this site gives 1.83, which runs the estimate about 7% fast. Weights are openbmb's own MiniCPM-o-5_5-Q4_K_M.gguf, 21,166,323,776 bytes over 21,155,338,368 of tensor data, 4.88 bits a parameter, read 2026-12-30; the same repository publishes Q8_0 at 36.90 GB, a BF16 pair at 69.38 GB, a mix_q3gud_im at 15.50 GB and LCO copies of the first three for openbmb's own lookahead expert scheduling, whose headers carry les.moe.pipeline LES1.0, require moe.expert_major_packed_v1 and pack every layer's 256 experts into one blk.N.moe_exps_packed.weight, a tensor name no released llama.cpp carries. The cache geometry is the priced file's own GGUF header, read 2026-12-30 by a ranged request for 30 MB of it: general.architecture qwen35moe, block_count 40, attention.head_count 16, attention.head_count_kv 2, attention.key_length and value_length 256, embedding_length 2048, full_attention_interval 4, expert_count 256, expert_used_count 8, expert_feed_forward_length 512, ssm.conv_kernel 4, ssm.state_size 128, ssm.group_count 16, ssm.inner_size 4096, context_length 262144, vocabulary 248,168. Blocks 3, 7, 11 and every fourth to 39 carry attn_k and attn_v; the other 30 carry ssm_a, ssm_alpha, ssm_beta and a conv1d. config.json agrees on all of it, with model_type minicpmo, text_model_type qwen3_5_moe_text and max_position_embeddings 262144, and matches Qwen/Qwen3.5-35B-A3B's text_config on 18 of the 22 fields compared: two the Qwen file leaves to its defaults, tie_word_embeddings, and a vocabulary of 248,168 against 248,320. config.json also states mtp_num_hidden_layers 1 and the GGUF carries no such block, so nothing here prices one. llama.cpp master registers qwen35moe in src/llama-arch.cpp, read 2026-12-30, so a stock build opens the weights. The vision file is the publisher's own MiniCPM-o-5_5-vision-F16.gguf, 1,106,898,496 bytes over 459 tensor records, clip.projector_type minicpmo5, clip.minicpmv_version 100046, 27 blocks of 1,152 at patch 14; master's own table in tools/mtmd/mtmd-impl.h names that projector minicpmo5_5 and projector_type_from_string compares the strings whole, so tools/mtmd/mtmd-model.cpp throws “unknown projector type: minicpmo5” on the published file. The speech files beside them are an audio encoder of 630,791,392 bytes, a TTS head of 837,197,888 with a 4,331,808-byte adapter and five token2wav files of 917,944,256 in all, 2,390,265,344 bytes together, which this row does not price. Artificial Analysis lists no page for it: /models/minicpm-o-5-5 and /models/minicpm-o-5_5 both answered 404 on 2026-12-30. The card's benchmark tables are the publisher's own and no figure on this page comes from them."
   }
 ]

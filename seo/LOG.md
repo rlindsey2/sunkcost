@@ -150,13 +150,12 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       no other candidate has**: `LoyalAI/Loyal-Puli-1.5-30B` and `Loyal-Puli-30B` are ternary builds of two models
       already priced here, with the publisher's own GGUF ladder, under a licence whose section 11 bars Anthropic and
       restricts integration with Claude and Claude Code. Stating a published file size is not using the weights, but the
-      agent writing the page is Claude Code, so the call is his. **The front of the queue is `openbmb/MiniCPM-o-5_5`**
-      (2026-12-28, Apache 2.0), read in full off its own `Q4_K_M` on 2026-12-29 (seo/MODEL-WATCH.md): 34.66B over
-      733 records in 21,166,323,776 bytes, `qwen35moe` on master, 0.168 GB of cache per 8k, and **a candidate the `src/fit.ts` line does not hold** — a token reads 1.558 GB against the formula's
-      1.489, 4.6% apart. What is left is the card's own active count, a stand-in price, and the judgement Haru-122B
-      went out on: this one ships its vision and speech halves as GGUF beside a plain language file, so the row
-      would be the model a reader runs for text and pictures. Its GGUF repository was a day old at nought
-      downloads, so check traction first.
+      agent writing the page is Claude Code, so the call is his. **MiniCPM-o 5.5 went in on 2026-12-30 and the queue has no front now.** The three
+      names left on it are `vllm-sr/mobius-1-flash` (2026-12-28, a `qwen3_5` loop transformer that reads images,
+      safetensors only), `inclusionAI/LLaDA3.0-Live` (2026-12-28, speech to speech, no GGUF), and the `GSQ-RCO`
+      ladders `ISTA-DASLab` has begun publishing, which are a quantiser this watch has never read and cover two of
+      the models on Ryan's `src/fit.ts` line, so the precision split in one of those files is worth reading before
+      that line is quoted against NemoChonk Nano or DeepSeek V4.1-Flash again (seo/MODEL-WATCH.md, 2026-12-30).
 
 - [ ] **`needs_patched_runtime` is held by its own shape and by nothing outside it.** The field went in 2026-12-09 on
       Raon-1 nano and holds five strings, a date and both links against the row's Sources, and the build check holds the page
@@ -204,7 +203,7 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       `calc.test.ts` refuses a price borrowed from a legacy row, so 2.5 would go back to the base model's and the
       head-to-head between the two would print two different API bills for one pair of near-identical builds again.
 
-- [ ] **Four of the 43 models that read images still have no projector figure**, so their pages say a projector
+- [ ] **Four of the 44 models that read images still have no projector figure**, so their pages say a projector
       loads beside the weights without saying what it costs: Qwen3.5 122B-A10B, Qwen3.8 Flash Next, GLM-5.3-Flash
       and KAT-Coder V2.5. Five of the nine went in on 2026-12-29 and these four did not, for the one reason the
       `weights_source` item below is about: **no file published today matches what the row says the weights are**.
@@ -330,7 +329,7 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       `active_params_b` does not, and dropping two of its twenty windowed layers moved the derived cache by 1.3%, inside
       the 2% the `kv_cache_gb_per_8k` check allows, while its note went on saying twenty.
 
-- [ ] **`weights_source` is in and 100 of the 105 rows still have none.** The field went in 2026-12-29 with its
+- [ ] **`weights_source` is in and 100 of the 106 rows still have none.** The field went in 2026-12-29 with its
       guard — the rounded GB against the byte count, the repository against the row's own Sources, the quantisation
       label against the bits a parameter — and five image-reading rows carry it. The other 100 say one rounded
       number and nothing about where it came from, which is why the Spark-X2.6 4B figure stood for eleven days and
@@ -347,6 +346,19 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
 
 ## Runs
 
+### 2026-12-30 — MiniCPM-o 5.5 is a row, and the file that feeds it pictures needs a fork
+openbmb's omni model goes in at its own `Q4_K_M`, 21,166,323,776 bytes: 34.66B of parameters, 3B active off the
+card, 0.168 GB of cache per 8k from ten of forty layers, 256k native, Apache 2.0, priced as Qwen3.5-35B-A3B at
+Darkbloom because nobody rents it. Its GGUF repository is at 112 likes and 32,101 downloads, against 47 and nought
+when it was read. **The useful half of the read is a runtime split.** The weights declare `qwen35moe` and master
+carries it, so the words load in a released llama.cpp; the vision file declares `minicpmo5`, master's own table
+names that projector `minicpmo5_5` and compares whole strings, so a stock build throws on the published file and
+pictures want openbmb's llama.cpp-omni, as do the three `LCO-` files added today, which pack each layer's 256
+experts into one tensor. `/compare/qwen3-coder-30b-a3b-q4-vs-laguna-xs-2-1-q4/` retired with a 301: the new row
+needs 21.84 GB at 32k, between that pair's 21.78 and 21.86. Verified: validate on 106 models, 502 tests, the build
+clean at 430 pages and 249 comparisons, the model page read rendered. Watch done (seo/MODEL-WATCH.md).
+Next: the four image-reading rows with no projector figure, which want their weights re-pinned first.
+
 ### 2026-12-29 — Five image-reading rows name the file their weights figure came from, and the projector beside it
 `weights_source` holds the file, its byte count, the repository and the read date, and `validate-data.ts` holds
 three things with it: the rounded GB against the bytes, the repository against the row's own Sources, and the
@@ -359,16 +371,3 @@ published today is Qwen3.5 122B-A10B's 78.26 GB, Qwen3.8 Flash Next's 119.6 or G
 KAT-Coder V2.5's GGUF repository answers 401, which is this field's whole argument proved on four rows.
 Verified: validate on 105 models, 502 tests, the build clean at 428 pages, five specifics blocks read rendered.
 Next: MiniCPM-o 5.5, read in full in today's watch (seo/MODEL-WATCH.md); the `src/fit.ts` line misses it.
-
-### 2026-12-28 — Four delisted rows borrow a price, and the fifth keeps its own
-All five endpoints are gone, confirmed today: no slug is among OpenRouter's 491 models, every `/endpoints` call
-answers 404, and `tencent/hy3` 308-redirects to `tencent/hy4`. Four are stand-ins now, each on a basis the site
-already uses and holding the price of the row it borrows from: Ling 3.0 flash to gpt-oss-120b (the same 5.1B
-active, 116.83B against 124B), Laguna XS 2.1 to Qwen4 35B-A3B (35.04B-A3B against 33.44B-A3B), Tencent Hy3 to
-DeepSeek V4-Flash (284B against 295B), Devstral 2 123B to gpt-oss-20b, which the index places level with it at 9.
-**Inkling Small stays an exact match, the call that item asked for**: `thinkingmachines/inkling-small:batch`
-serves those exact weights at $0.36 and $0.96, so the row takes its own price rather than a stranger's, and the
-source line a reader sees names it as a batch tier. Verified: validate on 105 models, 499 tests, the build clean
-at 428 pages and 248 comparisons, five cost paragraphs and two head-to-heads read rendered. Watch done to
-2026-12-28: Kimi K3.1 Pro is out on size, its smallest published GGUF 1,009 GB, so no Kimi row (MODEL-WATCH.md).
-Next: the nine image-reading rows with no projector figure, with the `weights_bytes` item they share.

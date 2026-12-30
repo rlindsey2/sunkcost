@@ -8017,6 +8017,10 @@ const RETIRED_PAGES: [from: string, to: string][] = [
   // at 23.67 it had been paired with. Clover's own nearest was already Gemma 4 31B at 23.12
   // and it keeps that pair.
   ['/compare/clover-35b-a3b-q4-vs-flint-v1-1-40b-a2-5b-q4/', '/models/flint-v1.1-40b-a2.5b-q4/'],
+  // 2026-12-30: MiniCPM-o 5.5 needs 21.84 GB at 32k, between Qwen3-Coder 30B-A3B's 21.78 and
+  // Laguna XS 2.1's 21.86, so it is the nearest model of another family to each of them and
+  // the page that paired those two directly has come down.
+  ['/compare/qwen3-coder-30b-a3b-q4-vs-laguna-xs-2-1-q4/', '/models/qwen3-coder-30b-a3b-q4/'],
 ];
 const redirectLines = ([from, to]: [string, string]) => `${from.replace(/\/$/, '')} ${to} 301\n${from} ${to} 301`;
 const redirectsTxt = `${[...PARENT_REDIRECTS, ...RETIRED_PAGES].map(redirectLines).join('\n')}\n`;

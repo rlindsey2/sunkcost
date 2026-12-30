@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-29
+Last checked: 2026-12-30
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,47 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-30 · MiniCPM-o 5.5 is a row, and its pictures need a fork its words do not
+
+**[`openbmb/MiniCPM-o-5_5`](https://huggingface.co/openbmb/MiniCPM-o-5_5) went into `data/models.json`** at the
+publisher's own `Q4_K_M`, 21,166,323,776 bytes, the same count yesterday's read gave: the file is unchanged, and
+the traction that entry asked for is here. [`openbmb/MiniCPM-o-5_5-gguf`](https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf)
+is at **112 likes and 32,101 downloads** today, a day after it sat at 47 and nought, and the base repository is at
+676 likes. Three things the row settles that yesterday's read had not:
+
+- **The active count is the card's.** Its own first line calls the model **35B-A3B**, and the four rows already here
+  on the same Qwen3.5-35B-A3B geometry all carry 3.0, so this one does. The priced file's table counts 2,437,870,208
+  parameters outside the embedding and output tensors and 2,946,118,272 with the output head, so a token reads about
+  **1.98 GB** of the file against the **1.83** `weights_gb × active / params` gives it at 3B: the estimate runs about
+  **7% fast**, which is inside what this site's own ±20-30% estimate band already carries and nowhere near the
+  `src/fit.ts` line. Yesterday's 1.558 GB against 1.489 counted the output head out of both sides.
+- **The words load on master and the pictures do not.** The weights declare `qwen35moe`, which
+  `src/llama-arch.cpp` carries, so a released build opens them. The publisher's
+  `vision/MiniCPM-o-5_5-vision-F16.gguf`, 1,106,898,496 bytes over 459 records, declares
+  `clip.projector_type` **`minicpmo5`**; master's own table in `tools/mtmd/mtmd-impl.h` names that projector
+  **`minicpmo5_5`** and `projector_type_from_string()` compares whole strings, so `tools/mtmd/mtmd-model.cpp`
+  throws `unknown projector type: minicpmo5` on the file as published. Support for the model is on master; the
+  file is not the one master would have written. The row says so on its own page.
+- **The three `LCO-` files added today are the fork's.** `LCO-MiniCPM-o-5_5-Q4_K_M.gguf` holds the same 21.16 GB
+  of quantised bytes in **653 records rather than 733**, with every layer's 256 experts packed into one
+  `blk.N.moe_exps_packed.weight`, and carries `les.moe.pipeline LES1.0` and `les.moe.requires
+  moe.expert_major_packed_v1`. No released llama.cpp knows that tensor name. This row prices the ordinary file.
+
+**Three names on the hub's likes-this-week list were new to this watch and none is a row yet.**
+[`vllm-sr/mobius-1-flash`](https://huggingface.co/vllm-sr/mobius-1-flash) (2026-12-28, Apache 2.0, 208 likes, 828
+downloads) is a `qwen3_5` loop-transformer decision model that reads images, published as safetensors with no GGUF
+of its own; re-read it the week one has traction.
+[`inclusionAI/LLaDA3.0-Live`](https://huggingface.co/inclusionAI/LLaDA3.0-Live) (2026-12-28, Apache 2.0, 165 likes)
+is a full-duplex speech-to-speech diffusion mixture of experts with custom modelling code and no GGUF, so there is
+nothing here to price. And **`ISTA-DASLab` is publishing `GSQ-RCO` GGUF ladders** of NemoChonk Nano 95B-A7B
+(1,108,093 downloads), DeepSeek V4.1-Flash-1214 and Muse Glimmer 1.5 — a quantiser this watch has not read, and the
+first two of those are models the `src/fit.ts` line holds on the mixed precision of the builds read so far, so the
+precision split in a GSQ-RCO file is worth reading before that line is quoted against them again.
+
+The rest of the top forty is a row, a ruling in seo/LOG.md, or a derivative of one: `TelegramMessenger/TinyASR` is
+speech recognition, `facebook/stem-fission` music separation, `sand-ai/MAGI-2` video and `apple/FLiTo` 3D, none of
+them this site's subject.
 
 ### 2026-12-29 · MiniCPM-o 5.5 is read off its own file, and the `src/fit.ts` line does not hold it
 
