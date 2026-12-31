@@ -2865,8 +2865,8 @@ describe('what a reader gets for swapping the model they run for the current one
     expect(words(section('qwen3-32b-q4', 'qwen3.8-27b-q4'))).toContain(
       'Qwen3 32B is last generation. Qwen3.8 27B is the current dense Qwen model nearest it in size, 27.8B against 32.8B.',
     );
-    expect(words(section('qwen3-235b-a22b-2507-q4', 'qwen3.8-flash-next-q4'))).toContain(
-      'Qwen3.8 Flash Next is the current Qwen mixture of experts nearest it in size, 180B against 235.1B.',
+    expect(words(section('qwen3-30b-a3b-2507-q4', 'qwen3-coder-30b-a3b-q4'))).toContain(
+      'Qwen3-Coder 30B-A3B is the current Qwen mixture of experts of the same size, 30.5B.',
     );
   });
 
@@ -2910,9 +2910,11 @@ describe('what a reader gets for swapping the model they run for the current one
     const moved = words(section('qwen3-32b-q4', 'qwen3.8-27b-q4'));
     expect(moved).toContain('The cheapest that runs it is the Framework Desktop, 32GB at $1,269, where Qwen3 32B starts at the Radeon AI PRO R9700, 32GB at $1,299, card only.');
     expect(section('qwen3-32b-q4', 'qwen3.8-27b-q4')).toContain('href="/hardware/framework-desktop-385-32/"');
-    // and the three ways nothing changes are three sentences, not one with a number in it
+    // and the ways nothing changes are sentences of their own rather than one with a number
+    // in it. The third of them, for a single machine that runs either model, has no pair in
+    // the data since Qwen3.8 Flash Next was pinned to a published file and came down to
+    // 82.53 GB, so the two forms with pairs are the ones checked here
     expect(words(section('qwen3-8b-q4', 'qwen3.5-9b-q4'))).toContain('Every one of the 37 machines priced here runs both, from the Mac mini M6, 16GB at $899.');
-    expect(words(section('qwen3-235b-a22b-2507-q4', 'qwen3.8-flash-next-q4'))).toContain('One of the 37 machines priced here runs either of them, and it is the same one: the Mac Studio M5 Ultra, 256GB at $10,799.');
     expect(words(section('qwen3-30b-a3b-2507-q4', 'qwen3-coder-30b-a3b-q4'))).toContain('The same 28 of the 37 machines priced here run both, from the Framework Desktop, 32GB at $1,269.');
   });
 

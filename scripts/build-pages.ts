@@ -5592,7 +5592,13 @@ function strongestPlateau(ladder: Hardware[], ctx: number): { model: Model; from
   }
   if (!best || best.from.id === best.to.id) return null;
   const after = top.slice(ladder.indexOf(best.to) + 1).find((x) => x.m && x.m.id !== best!.model.id);
-  return { ...best, next: after?.m ?? null, nextHw: after?.hw ?? null };
+  // The rung where the answer first changes is not always the cheapest machine that holds
+  // the model it changes to. This ladder is one machine a memory size, so a dearer box that
+  // hands a model more of its memory comes first: on 2026-12-31 the rung above the plateau
+  // was the RTX PRO 6000 Blackwell at $18,000 for a model the $3,449 Framework Desktop,
+  // 128GB holds. The sentence says "cheapest", so it reads the whole list, not the rung.
+  const nextHw = after?.m ? cheapestThatHolds(footprintGb(after.m, ctx), data) ?? after.hw : null;
+  return { ...best, next: after?.m ?? null, nextHw };
 }
 
 function memoryRow(m: Model): string {
@@ -5772,7 +5778,7 @@ ${
     plateau
       ? `<p>Read the strongest-model column before you spend anything. From ${fmtGb1(plateau.from.usable_memory_gb)} of usable memory up to ${fmtGb1(plateau.to.usable_memory_gb)}, the strongest model on this list does not change: it is <a href="/models/${esc(plateau.model.id)}/">${esc(plateau.model.display_name)}</a> the whole way. More memory across that stretch buys more models, more context and more room to work, not a cleverer one.${
           plateau.next && plateau.nextHw
-            ? ` The next step up is <a href="/models/${esc(plateau.next.id)}/">${esc(plateau.next.display_name)}</a>, and the cheapest machine that holds it is the <a href="/hardware/${esc(plateau.nextHw.id)}/">${esc(hardwareLabel(plateau.nextHw))}</a> at ${fmtUsd(plateau.nextHw.price_usd)}.`
+            ? ` The next step up is <a href="/models/${esc(plateau.next.id)}/">${esc(plateau.next.display_name)}</a>, and the cheapest machine that holds it is the <a href="/hardware/${esc(plateau.nextHw.id)}/">${esc(hardwareLabel(plateau.nextHw))}</a> at ${priceWithScopeText(plateau.nextHw)}.`
             : ''
         }</p>`
       : ''
@@ -8021,6 +8027,16 @@ const RETIRED_PAGES: [from: string, to: string][] = [
   // Laguna XS 2.1's 21.86, so it is the nearest model of another family to each of them and
   // the page that paired those two directly has come down.
   ['/compare/qwen3-coder-30b-a3b-q4-vs-laguna-xs-2-1-q4/', '/models/qwen3-coder-30b-a3b-q4/'],
+  // 2026-12-31: Qwen3.8 Flash Next needs 83.54 GB at 32k now that its weights are the
+  // 82.53 GB a machine holds of unsloth's UD-Q4_K_XL, between Ling 3.2 air's 80.65 and the
+  // 86.71 Devstral 2 123B and Mistral Medium 3.5 128B both need, so it is the nearest model
+  // of another family to all three and the two pages those three made between them have come
+  // down. The same move takes it from 180B of parameters to 125.74B, which is 1.87 times
+  // Qwen3 235B-A22B Instruct 2507's 235.1B where the generation rule allows 1.5, so the page
+  // pairing that retired row with its successor has come down with them.
+  ['/compare/devstral-2-123b-q4-vs-ling-3-2-air-q4/', '/models/devstral-2-123b-q4/'],
+  ['/compare/ling-3-2-air-q4-vs-mistral-medium-3-5-128b-q4/', '/models/ling-3.2-air-q4/'],
+  ['/compare/qwen3-235b-a22b-2507-q4-vs-qwen3-8-flash-next-q4/', '/models/qwen3.8-flash-next-q4/'],
 ];
 const redirectLines = ([from, to]: [string, string]) => `${from.replace(/\/$/, '')} ${to} 301\n${from} ${to} 301`;
 const redirectsTxt = `${[...PARENT_REDIRECTS, ...RETIRED_PAGES].map(redirectLines).join('\n')}\n`;

@@ -203,15 +203,21 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       `calc.test.ts` refuses a price borrowed from a legacy row, so 2.5 would go back to the base model's and the
       head-to-head between the two would print two different API bills for one pair of near-identical builds again.
 
-- [ ] **Four of the 44 models that read images still have no projector figure**, so their pages say a projector
-      loads beside the weights without saying what it costs: Qwen3.5 122B-A10B, Qwen3.8 Flash Next, GLM-5.3-Flash
-      and KAT-Coder V2.5. Five of the nine went in on 2026-12-29 and these four did not, for the one reason the
-      `weights_source` item below is about: **no file published today matches what the row says the weights are**.
-      unsloth's ladders hold no UD-Q4_K_M of Qwen3.5 122B-A10B at 78.26 GB (UD-Q4_K_XL is 77.03, Q4_K_M 76.54), no
-      Q4_K_M of Qwen3.8 Flash Next at 119.6 (UD-Q4_K_XL is 111.33) and no UD-Q4_K_M of GLM-5.3-Flash at 188.99
-      (UD-Q4_K_XL is 199.71, UD-IQ4_XS 156.82); `Kwaipilot/KAT-Coder-V2.5-Dev-GGUF` answers 401. Each of the three
-      unsloth repositories does publish an `mmproj-F16` — 0.91, 0.90 and 1.13 GB — so the projector is one read
-      away once the weights figure is pinned to a file that exists, which means re-reading the weights first.
+- [ ] **Three of the 44 models that read images still have no projector figure**, so their pages say a projector
+      loads beside the weights without saying what it costs: Qwen3.5 122B-A10B, GLM-5.3-Flash and KAT-Coder V2.5.
+      Five of the nine went in on 2026-12-29 and these did not, for the one reason the `weights_source` item below
+      is about: **no file published today matches what the row says the weights are**. unsloth's ladders hold no
+      UD-Q4_K_M of Qwen3.5 122B-A10B at 78.26 GB (UD-Q4_K_XL is 77.03, Q4_K_M 76.54) and no UD-Q4_K_M of
+      GLM-5.3-Flash at 188.99 (UD-Q4_K_XL is 199.71, UD-IQ4_XS 156.82); `Kwaipilot/KAT-Coder-V2.5-Dev-GGUF`
+      answers 401. Both unsloth repositories do publish an `mmproj-F16`, 0.91 and 1.13 GB, so the projector is one
+      read away once the weights figure is pinned to a file that exists, which means re-reading the weights first.
+      **Qwen3.8 Flash Next came off this list on 2026-12-31 and what it cost is the next thing to fix**: its file
+      is four shards, `weights_source.file` is one name and `validate-data.ts` checks the row's GB against
+      `weights_source.bytes`, so a shard set can only be pinned by naming one shard and giving the whole set's
+      bytes, which is a sentence that would read wrong on the page. The row went in with `lazy_weights` holding
+      both byte counts and no `weights_source` at all. Every large model here is sharded, so the field cannot
+      pin any of them until it can name a set: a `shards` count beside the file, or the first shard's name with
+      the set's own total, held by the same check. GLM-5.3-Flash is six shards and Qwen3.5 122B-A10B three.
 
 - [ ] **A source link is held by its shape and never by whether it answers.** `checkSourceLinks()` reads the
       shape of a URL, so any of the 295 source links on this site can rot without a page saying so. The one this
@@ -346,6 +352,21 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
 
 ## Runs
 
+### 2026-12-31 — Qwen3.8 Flash Next is priced off a file that exists, and its n-gram table off disk
+The row's 119.6 GB at "Q4_K_M" matched no published file. It is unsloth's UD-Q4_K_XL now, four shards of
+111,334,654,778 bytes, of which the 28.80 GB `per_layer_token_embd.weight` shard is read from disk by
+`--lazy-mode auto`, on above 4 GiB by default (llama.cpp's own help, read today), so a machine holds 82.53 GB and
+the $3,449 Framework Desktop, 128GB runs it at 32k and at 256k where 119.6 wanted 192 GB. Two figures moved with
+it: `params_b` is the 125.74B the shards count outside that table, the card's own 125B and not 180B, and the
+indexer cache is 512 bytes a token on twelve layers off llama.cpp's `indexer_kpool_row`, not 12% on top. The
+projector prices at 0.90 GB, three head-to-heads retired with 301s and four opened, and /how-much-memory/ reads
+the whole list for the cheapest machine above its plateau rather than the dearer rung that first changes the
+answer. Commit "Pin Qwen3.8 Flash Next to a published file". Verified: validate on 106 models, 502 tests, the
+build clean at 431 pages and 250 comparisons, the page read rendered. Watch done: Agnes 3.1 Flash is out today and
+its GGUF declares `qwen4exp`, so a released llama.cpp opens it.
+Next: a `weights_source` that can name a shard set, which the other three unpinned rows wait on; and a token reads
+6.33 GB of this file against the formula's 3.94, so its speeds read 60% fast, on the `src/fit.ts` line.
+
 ### 2026-12-30 — MiniCPM-o 5.5 is a row, and the file that feeds it pictures needs a fork
 openbmb's omni model goes in at its own `Q4_K_M`, 21,166,323,776 bytes: 34.66B of parameters, 3B active off the
 card, 0.168 GB of cache per 8k from ten of forty layers, 256k native, Apache 2.0, priced as Qwen3.5-35B-A3B at
@@ -358,16 +379,3 @@ experts into one tensor. `/compare/qwen3-coder-30b-a3b-q4-vs-laguna-xs-2-1-q4/` 
 needs 21.84 GB at 32k, between that pair's 21.78 and 21.86. Verified: validate on 106 models, 502 tests, the build
 clean at 430 pages and 249 comparisons, the model page read rendered. Watch done (seo/MODEL-WATCH.md).
 Next: the four image-reading rows with no projector figure, which want their weights re-pinned first.
-
-### 2026-12-29 — Five image-reading rows name the file their weights figure came from, and the projector beside it
-`weights_source` holds the file, its byte count, the repository and the read date, and `validate-data.ts` holds
-three things with it: the rounded GB against the bytes, the repository against the row's own Sources, and the
-quantisation label against the bits a parameter the bytes work out to. Five of the nine image-reading rows with
-no projector figure are filled, each off the file whose bytes are its figure exactly — Qwen3.5 9B, Qwen3.5 4B,
-Qwen3.6 27B and Gemma 4 12B off unsloth, Gemma 4 E4B off Google's own QAT build — and each now prices the
-smallest projector that repository publishes, 0.18 to 0.99 GB. Those pages print the file, linked, with its
-bytes, and bartowski's 401 repository is cited by no row now. **The other four could not be pinned**: no file
-published today is Qwen3.5 122B-A10B's 78.26 GB, Qwen3.8 Flash Next's 119.6 or GLM-5.3-Flash's 188.99, and
-KAT-Coder V2.5's GGUF repository answers 401, which is this field's whole argument proved on four rows.
-Verified: validate on 105 models, 502 tests, the build clean at 428 pages, five specifics blocks read rendered.
-Next: MiniCPM-o 5.5, read in full in today's watch (seo/MODEL-WATCH.md); the `src/fit.ts` line misses it.

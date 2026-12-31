@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-30
+Last checked: 2026-12-31
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,44 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2026-12-31 · Agnes 3.1 Flash is a `qwen4exp` file, and the patch beside it is a converter's
+
+**Nothing was added from the watch today**; the run went on Qwen3.8 Flash Next, whose weights are pinned to a
+published file now and whose n-gram table is priced as what it is (seo/LOG.md). The searches and the hub's
+likes-this-week list turned up one name new to this watch, and it is the front of the queue.
+
+**[`Agnes-AI/Agnes-3.1-Flash`](https://huggingface.co/Agnes-AI/Agnes-3.1-Flash)** (2026-12-31, Apache 2.0, 141
+likes) went up this morning beside `Agnes-3.1-Pro`, as 37 safetensors shards of 127,244,626,680 bytes under an
+`agnes_moe` architecture with modelling code of its own. `config.json`, read today: 48 layers, 36 of them
+`agnes_delta_attention` and 12 `agnes_global_attention`, hidden size 2048, head_dim 256, 2 KV heads, 256 experts
+at 8 a token, an indexer at 4 query heads and 1 key head of 128 with a 2,048-token budget, a 10M-entry n-gram
+embedding, one MTP layer, and `max_position_embeddings` 1048576. The family's 3.0 generation has sat in this
+file unpriced since 2026-09-19 (below).
+
+- **The architecture question is settled and it is not the one it looked like.** `agnes` appears nowhere in
+  llama.cpp master's `src/llama-arch.cpp` (read today), and the one GGUF repository with files for it,
+  [`Preyazz/Agnes-3.1-Flash-GGUF`](https://huggingface.co/Preyazz/Agnes-3.1-Flash-GGUF), ships a
+  `llama-cpp-agnes-3.1-flash.patch` beside the weights, which is the shape GigaChat4-37B-A4B and
+  Solar-Open2-250B were ruled out on. **It is not that shape.** The patch is 3,037 bytes and its own card says
+  what it does: it registers `AgnesMoeForConditionalGeneration` on `Qwen4ExpTextModel` in the *converter* and
+  maps `agnes_delta_attention` to `linear_attention`, "no C++ runtime changes are required". A ranged read of the
+  published `Q4_K_M` bears that out: `general.architecture` is **`qwen4exp`**, the architecture llama.cpp master
+  carries and this site already prices twice, with `block_count` 49, `context_length` 1048576,
+  `embedding_length` 2048, `expert_count` 256 at `expert_used_count` 8, `full_attention_interval` 4,
+  `attention.indexer.key_length` 128 at `top_k` 2048, `nextn_predict_layers` 1 and
+  `embedding_length_per_layer_input` 128. So a released build opens this file. **The lesson is the one Ling 3.2
+  flash taught on 2026-12-25 from the other side**: a patch in a quantiser's repository is a claim about how the
+  file was written, not about what opens it, and the header is what answers.
+- **The figures are nearly all in hand.** The ladder is `IQ3_M` at 31,984,282,976 bytes, `IQ4_XS` at
+  35,778,882,912, `Q4_K_M` at **38,742,420,832**, `Q6_K` at 57,427,946,848 and `Q8_0` at 67,233,033,344, each
+  with `mmproj-Agnes-3.1-Flash-F16.gguf` at 899,283,328 bytes beside it. The card states the precision split
+  tensor by tensor, and the 20B n-gram table is `Q4_0` on the three lower rungs, about 10.5 GiB of the download,
+  which is the `per_layer_token_embd.weight` shape Qwen4 35B-A3B and Qwen3.8 Flash Next are both priced on.
+- **What it waits on is traction.** The repository is hours old at 5 likes and nought downloads, and the other
+  GGUF of it is at 3 and nought; `Agnes-3.1-Pro` has no four-bit build that fits here at all. Re-read it the week
+  one of them moves, and count the parameters and the cached layers off the file's own tensor records then: at
+  these sizes a 48 GB machine would hold it.
 
 ### 2026-12-30 · MiniCPM-o 5.5 is a row, and its pictures need a fork its words do not
 
