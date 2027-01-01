@@ -1665,12 +1665,20 @@ export function patchedRuntimeFleetLine(data: Dataset): string | null {
  * repositories unless the page says which file it is. So the sentence names the
  * file, links the repository that publishes it and gives the byte count the
  * gigabytes are a rounding of, which is one request to verify.
+ *
+ * A download of this size is usually a shard set, and there the byte count is the
+ * set's rather than the named file's, so the sentence counts the rest of the shards
+ * in. Without that a reader would read a 111 GB figure against a first shard of 10 MB.
  */
 export function weightsFileSpec(m: Model): string | null {
   const w = m.weights_source;
   if (!w) return null;
   const n = (v: number) => v.toLocaleString('en-US');
-  return `That is <a href="${esc(w.url)}" rel="noopener"><code>${esc(w.file)}</code></a>, ${n(w.bytes)} bytes.`;
+  const file = `<a href="${esc(w.url)}" rel="noopener"><code>${esc(w.file)}</code></a>`;
+  if (!w.shards) return `That is ${file}, ${n(w.bytes)} bytes.`;
+  const rest = w.shards - 1;
+  const beside = rest === 1 ? 'the shard beside it' : `the ${numberWord(rest)} shards beside it`;
+  return `That is ${file} and ${beside}, ${n(w.bytes)} bytes in all.`;
 }
 
 /** The weights line on a model page: what the machine holds, and which file that is. */

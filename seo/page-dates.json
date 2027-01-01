@@ -1662,8 +1662,8 @@
       "changed": "2026-12-30"
     },
     "/models/qwen3.8-flash-next-q4/": {
-      "hash": "a5e3d317a86c7903",
-      "changed": "2026-12-31"
+      "hash": "891328b4bf187860",
+      "changed": "2027-01-01"
     },
     "/models/qwen4-35b-a3b-q4/": {
       "hash": "6c24bf045ca8ef86",

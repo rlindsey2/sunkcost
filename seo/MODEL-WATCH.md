@@ -1,6 +1,6 @@
 # Model watch
 
-Last checked: 2026-12-31
+Last checked: 2027-01-01
 
 New open models come out faster than this site notices them. This file is the daily check for
 that: what was searched, what turned up, and what each candidate still needs before it can be a
@@ -79,6 +79,58 @@ bandwidth and says so. A measured row from a real benchmark is better, and `data
 but its absence is not what blocks a model from being added.
 
 ## Candidates
+
+### 2027-01-01 · Agent-Venus is the front of the queue, and GSQ-RCO settles NemoChonk Nano
+
+**Nothing was added from the watch today**; the run went on a `weights_source` that can name a shard set
+(seo/LOG.md). Searches for a new year's releases found nothing: it is 1 January and the most recent write-ups
+are December's. The hub's own likes-this-week list carried three names new to this watch, and one of them is
+better sourced than anything the queue holds.
+
+**[`inclusionAI/Agent-Venus-35BA3B`](https://huggingface.co/inclusionAI/Agent-Venus-35BA3B)** (2026-12-22,
+Apache 2.0, 445 likes, 11,356 downloads) is inclusionAI's agent and computer-use model on Qwen4-35B-A3B, which
+this site already prices. Its `config.json`, read today, gives `Qwen4MoeForConditionalGeneration` with
+`model_type` `qwen4_moe`, `language_model_only: false` and an image token, hidden size 2048, head_dim 256,
+`full_attention_interval` 4, an indexer at 4 query heads and 1 key head of 128 on a 2,048-token budget, and
+`heads_per_ngram` 8. So it is the priced row's geometry with a vision tower and a post-training on top.
+- **It has bartowski's ladder and the traction to go with it.**
+  [`bartowski/Agent-Venus-35BA3B-GGUF`](https://huggingface.co/bartowski/Agent-Venus-35BA3B-GGUF) (2026-12-24)
+  is at **329,841 downloads** against 25 likes, with `Agent-Venus-35BA3B-Q4_K_M.gguf` at **36,129,599,648 bytes**
+  and `mmproj-Agent-Venus-35BA3B-f16.gguf` at **899,283,648** beside it, both read today. A `125BA6B` sibling has
+  one too, at 52,045 downloads.
+- **The figure to read first is the n-gram table.** 36.13 GB over a 35B model is 8.26 bits a parameter, which is
+  no four-bit file; the Qwen4-35B-A3B row here is 32.90 GB of download less an 11.52 GB
+  `per_layer_token_embd.weight` that llama.cpp reads from disk, and this is the same shape one rung larger. So the
+  read that makes it a row is the tensor records: the table's own bytes, the parameters outside it, and the cached
+  layers. Everything else — licence, price basis, projector, architecture — follows the row it is built on.
+
+**[`riverai-org/River-1-Base`](https://huggingface.co/riverai-org/River-1-Base)** (2026-12-31, licence "other",
+364 likes, 15 downloads) is 254 safetensors shards under a `river_1` architecture with modelling code of its own
+and an `engram.json` beside the config. It is **out** on the ruling `allenai/Olmo-Research-Preview-72B-A4B-Base`
+already holds: base weights only, no instruction-tuned release, and an architecture no llama.cpp carries.
+
+**[`pewdsiepie/Ajax-9B-GGUF`](https://huggingface.co/pewdsiepie/Ajax-9B-GGUF)** (2026-12-29, Apache 2.0, 228 likes,
+574 downloads) publishes `ajax-base-Q4_K_M.gguf` and `ajax-base-Q8_0.gguf` on Qwen/Qwen3.5-9B, with
+`ajax-adapter-f32.gguf`, an `mmproj-ajax-f16.gguf` and a `router/` of two LoRA adapters and their readouts. The
+base file is the checkpoint the Cadence 9B row already prices; what the repository adds is the adapter and the
+router, and whether a released llama.cpp runs the three as one model is the read to do before it is a row.
+
+**The GSQ-RCO read the 2026-12-30 entry asked for is done, and the answer is no.**
+[`ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF`](https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF)
+(1,403,637 downloads) publishes a per-tensor allocation table beside every rung, which is the first quantiser here
+to state the precision split as a file rather than as prose. Read today, the `IQ3_S` table puts the routed experts
+at IQ2_S, IQ2_XXS, IQ3_S and IQ3_XXS, and keeps the trunk above them at Q8_0: all 56 `ffn_latent_*` tensors, the
+four dense layers' `ffn_up` and `ffn_down`, and 16 attention tensors, 80 in all, with 97 more at BF16 including
+`token_embd.weight`. **Those two counts are 80 and 97 on every rung of the ladder**, from `IQ3_S` at 3.2492 bits a
+parameter down to `IQ2_XXS` at 2.2470: the ladder moves the experts and never the trunk. So the mixed precision
+that holds NemoChonk Nano 95B-A7B off this site is in this build too, and further in the lower the rung goes. GSQ-RCO
+is not a way round the `src/fit.ts` line for it or for DeepSeek V4.1-Flash-1214, and the line need not be re-read
+against that quantiser again.
+
+**Agnes 3.1 Flash has moved a little and not enough.** [`Preyazz/Agnes-3.1-Flash-GGUF`](https://huggingface.co/Preyazz/Agnes-3.1-Flash-GGUF)
+is at 13 likes and 140 downloads today against 5 and nought yesterday, on a repository now carrying the full
+`IQ2_XXS` to `Q8_0` ladder. MiniCPM-o 5.5 went in at 112 likes and 32,101 downloads; this is two orders of
+magnitude short of that, so yesterday's entry stands and the figures in it keep.
 
 ### 2026-12-31 · Agnes 3.1 Flash is a `qwen4exp` file, and the patch beside it is a converter's
 

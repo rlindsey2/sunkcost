@@ -211,13 +211,9 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       GLM-5.3-Flash at 188.99 (UD-Q4_K_XL is 199.71, UD-IQ4_XS 156.82); `Kwaipilot/KAT-Coder-V2.5-Dev-GGUF`
       answers 401. Both unsloth repositories do publish an `mmproj-F16`, 0.91 and 1.13 GB, so the projector is one
       read away once the weights figure is pinned to a file that exists, which means re-reading the weights first.
-      **Qwen3.8 Flash Next came off this list on 2026-12-31 and what it cost is the next thing to fix**: its file
-      is four shards, `weights_source.file` is one name and `validate-data.ts` checks the row's GB against
-      `weights_source.bytes`, so a shard set can only be pinned by naming one shard and giving the whole set's
-      bytes, which is a sentence that would read wrong on the page. The row went in with `lazy_weights` holding
-      both byte counts and no `weights_source` at all. Every large model here is sharded, so the field cannot
-      pin any of them until it can name a set: a `shards` count beside the file, or the first shard's name with
-      the set's own total, held by the same check. GLM-5.3-Flash is six shards and Qwen3.5 122B-A10B three.
+      **`weights_source` names a shard set as of 2027-01-01**, so neither of these waits on the field
+      any more: GLM-5.3-Flash is six shards and Qwen3.5 122B-A10B three, and what they want now is the
+      weights re-read off a file that exists, after which the projector is one read away.
 
 - [ ] **A source link is held by its shape and never by whether it answers.** `checkSourceLinks()` reads the
       shape of a URL, so any of the 295 source links on this site can rot without a page saying so. The one this
@@ -335,9 +331,10 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       `active_params_b` does not, and dropping two of its twenty windowed layers moved the derived cache by 1.3%, inside
       the 2% the `kv_cache_gb_per_8k` check allows, while its note went on saying twenty.
 
-- [ ] **`weights_source` is in and 100 of the 106 rows still have none.** The field went in 2026-12-29 with its
+- [ ] **`weights_source` is in and 99 of the 106 rows still have none.** The field went in 2026-12-29 with its
       guard — the rounded GB against the byte count, the repository against the row's own Sources, the quantisation
-      label against the bits a parameter — and five image-reading rows carry it. The other 100 say one rounded
+      label against the bits a parameter — and it takes a shard set since 2027-01-01, first shard and count against
+      each other, which is what every row past about 50 GB needs. The other 100 say one rounded
       number and nothing about where it came from, which is why the Spark-X2.6 4B figure stood for eleven days and
       why four image-reading rows above cannot be given a projector. Fill it row by row, newest reads first, since
       a run that adds a model has the bytes in hand anyway. The bands it holds: every four-bit row here is 4.34 to
@@ -351,6 +348,20 @@ seo/archive/ and is not required reading; it grew to 10,000 lines, which is why 
       32.90 GB file, and a `weights_source` on that row would make the bytes and the memory figure disagree.
 
 ## Runs
+
+### 2027-01-01 — `weights_source` can name a shard set, and Qwen3.8 Flash Next is pinned to one
+Every model here past about 50 GB is published in shards, and the field could pin none of them: one file name
+against a byte count that belongs to four files would have read, on the page, as a 111 GB first shard. So
+`weights_source.shards` is in, `file` is the first shard, `bytes` is the set's own total, and
+`validate-data.ts` reads the count back out of llama.cpp's own `-00001-of-0000N.gguf` name, so a count and a
+file name cannot disagree and a shard name with no count is refused. The page says the set is a set, held by a
+build check. One guard moved with it: on a row that leaves part of the download on disk, the bits a parameter
+are worked out on the bytes the parameters are actually stored in, without which this row reads 7.08 bits and
+fails its own four-bit band. Qwen3.8 Flash Next is the first row pinned, four unsloth shards of
+111,334,654,778 bytes, each size read again today. Commit "Let weights_source name a shard set".
+Verified: validate on 106 models, 503 tests, the build clean at 431 pages and 250 comparisons, the page read
+rendered, and four mutations of the new fields each caught. Watch done (seo/MODEL-WATCH.md).
+Next: `inclusionAI/Agent-Venus-35BA3B`, which is the best-sourced candidate the queue has held in weeks.
 
 ### 2026-12-31 — Qwen3.8 Flash Next is priced off a file that exists, and its n-gram table off disk
 The row's 119.6 GB at "Q4_K_M" matched no published file. It is unsloth's UD-Q4_K_XL now, four shards of
@@ -366,16 +377,3 @@ build clean at 431 pages and 250 comparisons, the page read rendered. Watch done
 its GGUF declares `qwen4exp`, so a released llama.cpp opens it.
 Next: a `weights_source` that can name a shard set, which the other three unpinned rows wait on; and a token reads
 6.33 GB of this file against the formula's 3.94, so its speeds read 60% fast, on the `src/fit.ts` line.
-
-### 2026-12-30 — MiniCPM-o 5.5 is a row, and the file that feeds it pictures needs a fork
-openbmb's omni model goes in at its own `Q4_K_M`, 21,166,323,776 bytes: 34.66B of parameters, 3B active off the
-card, 0.168 GB of cache per 8k from ten of forty layers, 256k native, Apache 2.0, priced as Qwen3.5-35B-A3B at
-Darkbloom because nobody rents it. Its GGUF repository is at 112 likes and 32,101 downloads, against 47 and nought
-when it was read. **The useful half of the read is a runtime split.** The weights declare `qwen35moe` and master
-carries it, so the words load in a released llama.cpp; the vision file declares `minicpmo5`, master's own table
-names that projector `minicpmo5_5` and compares whole strings, so a stock build throws on the published file and
-pictures want openbmb's llama.cpp-omni, as do the three `LCO-` files added today, which pack each layer's 256
-experts into one tensor. `/compare/qwen3-coder-30b-a3b-q4-vs-laguna-xs-2-1-q4/` retired with a 301: the new row
-needs 21.84 GB at 32k, between that pair's 21.78 and 21.86. Verified: validate on 106 models, 502 tests, the build
-clean at 430 pages and 249 comparisons, the model page read rendered. Watch done (seo/MODEL-WATCH.md).
-Next: the four image-reading rows with no projector figure, which want their weights re-pinned first.

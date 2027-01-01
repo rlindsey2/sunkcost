@@ -184,6 +184,21 @@ for (const m of models) {
     if (!/\.gguf$/i.test(ws.file ?? '')) errors.push(`${m.id}: weights_source.file should be the file the figure was read off, not "${ws.file}"`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(ws.checked ?? '')) errors.push(`${m.id}: weights_source.checked must be YYYY-MM-DD`);
     if (!Number.isInteger(ws.bytes) || ws.bytes <= 0) errors.push(`${m.id}: weights_source.bytes must be a whole number of bytes`);
+    // A sharded download is pinned by its first file and its own total, and the count says
+    // so on the page. llama.cpp writes the count into every shard's name, so the name is
+    // what holds it: a row cannot claim four shards and cite the first of six, and a row
+    // that names a shard without a count would print one file's name against the whole
+    // set's bytes, which is the sentence this field exists to make checkable.
+    const named = ws.file?.match(/-(\d{5})-of-(\d{5})\.gguf$/i) ?? null;
+    if (ws.shards != null) {
+      if (!Number.isInteger(ws.shards) || ws.shards < 2) errors.push(`${m.id}: weights_source.shards must be a whole number of files, two or more, not ${ws.shards}`);
+      else if (!named) errors.push(`${m.id}: weights_source.shards says ${ws.shards} files and "${ws.file}" is not the first of a shard set`);
+      else if (Number(named[1]) !== 1 || Number(named[2]) !== ws.shards) {
+        errors.push(`${m.id}: weights_source.shards says ${ws.shards} and "${ws.file}" is ${Number(named[1])} of ${Number(named[2])}`);
+      }
+    } else if (named) {
+      errors.push(`${m.id}: weights_source.file "${ws.file}" is one shard of ${Number(named[2])} and the row gives no shards count, so its bytes would read as that file's`);
+    }
     const repo = ws.url?.match(/^https:\/\/huggingface\.co\/([^/]+\/[^/]+)/)?.[1] ?? null;
     if (!repo) errors.push(`${m.id}: weights_source.url "${ws.url}" is not a Hugging Face repository`);
     else if (!(m.sources ?? []).some((u) => u.startsWith(`https://huggingface.co/${repo}`))) {
@@ -211,11 +226,16 @@ for (const m of models) {
       { label: /(^|[^0-9a-z])(q3|iq3)/i, low: 2.6, high: 4.4 },
       { label: /(^|[^0-9a-z])(q2|iq2)/i, low: 1.7, high: 3.4 },
     ];
+    // On a row whose runtime leaves part of the download on disk, the parameters `params_b`
+    // counts are the ones in the rest of it: Qwen3.8 Flash Next's 125.74B is what its shards
+    // hold outside the n-gram table, whose own 51B sit in the 28.80 GB llama.cpp reads from
+    // disk. So the bits are worked out on the bytes those parameters are stored in.
     const band = bands.find((b) => b.label.test(m.quantisation ?? ''));
     if (band && m.params_b) {
-      const bits = (ws.bytes * 8) / (m.params_b * 1e9);
+      const stored = ws.bytes - (m.lazy_weights?.bytes ?? 0);
+      const bits = (stored * 8) / (m.params_b * 1e9);
       if (bits < band.low || bits > band.high) {
-        errors.push(`${m.id}: ${ws.bytes} bytes over ${m.params_b}B parameters is ${bits.toFixed(2)} bits each, which is not a ${m.quantisation} file`);
+        errors.push(`${m.id}: ${stored} bytes over ${m.params_b}B parameters is ${bits.toFixed(2)} bits each, which is not a ${m.quantisation} file`);
       }
     }
   }

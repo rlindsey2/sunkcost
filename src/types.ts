@@ -197,14 +197,26 @@ export interface ModelWeightsSource {
    * A row states one rounded number for the weights, and until this field it said
    * nothing about where that number came from: the repository behind it was somewhere
    * in `sources` among the card, the config and the GGUF, and the byte count was
-   * nowhere. `bytes` is the memory figure's own byte count — on a row with
-   * `lazy_weights` that is the download less the part the runtime leaves on disk, not
-   * the file on the hub — and `url` is the repository that publishes `file`.
+   * nowhere. `bytes` is the published download's own byte count, and on a row with
+   * `lazy_weights` the memory figure is that less the part the runtime leaves on disk.
+   * `url` is the repository that publishes `file`.
    */
   file: string;
   bytes: number;
   url: string;
   checked: string;
+  /**
+   * How many files the download is, where it is a shard set rather than one file.
+   *
+   * Every model here past about 50 GB is published in shards, and a shard set cannot
+   * be pinned by naming one file: the first shard's own size is a fraction of the
+   * download, and the figure a page prints is the whole set. So `file` is the first
+   * shard, `-00001-of-0000N.gguf` by llama.cpp's own convention, `bytes` is the set's
+   * total, and this is N. `validate-data.ts` reads N back out of the name, so a count
+   * and a file name cannot disagree, and the page says the set is a set. Absent on a
+   * row whose download is a single file, where `file` may not be a shard name.
+   */
+  shards?: number | null;
 }
 
 export interface ModelNeedsPatchedRuntime {

@@ -3379,7 +3379,14 @@ describe('the file a weights figure was read off', () => {
       expect([m.id, said.includes(w.file)]).toEqual([m.id, true]);
       expect([m.id, said.includes(w.url)]).toEqual([m.id, true]);
       expect([m.id, said.includes(w.bytes.toLocaleString('en-US'))]).toEqual([m.id, true]);
-      expect([m.id, said.endsWith('bytes.')]).toEqual([m.id, true]);
+      // a shard set's byte count is the set's, so the sentence says so rather than
+      // printing the whole download against the first shard's name
+      expect([m.id, said.endsWith(w.shards ? 'bytes in all.' : 'bytes.')]).toEqual([m.id, true]);
+      if (w.shards) {
+        const rest = w.shards - 1;
+        const beside = rest === 1 ? 'the shard beside it' : `the ${numberWord(rest)} shards beside it`;
+        expect([m.id, said.includes(`and ${beside}, `)]).toEqual([m.id, true]);
+      }
       for (const bad of ['undefined', 'NaN', 'null', '  ']) {
         expect([m.id, bad, said.includes(bad)]).toEqual([m.id, bad, false]);
       }
@@ -3397,9 +3404,23 @@ describe('the file a weights figure was read off', () => {
     }
   });
 
+  it('counts a shard set by its own first file, so a count and a name cannot disagree', () => {
+    for (const m of pinned) {
+      const w = m.weights_source!;
+      const named = w.file.match(/-(\d{5})-of-(\d{5})\.gguf$/i);
+      expect([m.id, w.shards == null ? named === null : named !== null]).toEqual([m.id, true]);
+      if (w.shards != null && named) {
+        expect([m.id, Number(named[1]), Number(named[2])]).toEqual([m.id, 1, w.shards]);
+        expect([m.id, w.shards >= 2 && Number.isInteger(w.shards)]).toEqual([m.id, true]);
+      }
+    }
+  });
+
   it('holds the quantisation label against the bits a parameter the bytes work out to', () => {
     for (const m of pinned) {
-      const bits = (m.weights_source!.bytes * 8) / (m.params_b * 1e9);
+      // on a row whose runtime leaves part of the download on disk, params_b counts the
+      // parameters in the rest of it, so the bits are the bytes those sit in
+      const bits = ((m.weights_source!.bytes - (m.lazy_weights?.bytes ?? 0)) * 8) / (m.params_b * 1e9);
       // every four-bit build on this site lands between 4.3 and 5.5 bits a parameter,
       // and bartowski's real Q4_K_M of Nemotron 3.5 Lightning reaches 6.45
       if (/(^|[^0-9a-z])(q4|iq4|int4)/i.test(m.quantisation)) {

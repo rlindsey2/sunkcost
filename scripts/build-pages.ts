@@ -2337,6 +2337,12 @@ function checkWeightsFiles() {
     }
     if (!text.includes(w.file)) problems.push(`${page.path} prices ${fmtGb(m.weights_gb)} and does not name ${w.file}`);
     if (!text.includes(w.bytes.toLocaleString('en-US'))) problems.push(`${page.path} names ${w.file} and not the ${w.bytes} bytes the figure is a rounding of`);
+    // Where the download is a shard set, the byte count belongs to the set and not to the
+    // one file the page names, so the page has to say there are more files. A page that
+    // named the first shard alone would read as a 111 GB figure against a 10 MB file.
+    if (w.shards && !/shards? beside it, [\d,]+ bytes in all\./.test(text)) {
+      problems.push(`${page.path} names one of ${w.shards} shards and does not say the byte count is the whole set's`);
+    }
     const anchored = new RegExp(`<a href="${esc(w.url).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*><code>[^<]*${w.file.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</code></a>`).test(page.html);
     if (!anchored) problems.push(`${page.path} names ${w.file} and does not link it to the repository that publishes it`);
     pinned++;
